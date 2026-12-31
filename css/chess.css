@@ -5,7 +5,9 @@
     --coral: #ff8080;     /* 체스판 진한 칸 */
     --night: #17100e;     /* 첫 화면 사진 아래의 어두운 색 */
     --bar: clamp(60px, 5vw, 76px); /* 분야 줄의 높이 */
+    --paper: #fdfcf9;     /* 첫 화면 아래의 바탕색: 아주 연한 아이보리 */
     --side: clamp(20px, 3.4vw, 64px);
+    --edge: max(var(--side), calc(50% - 680px)); /* 첫 화면 아래의 양옆 여백: 내용은 가운데 1360px 까지만 */
     --text: clamp(17px, 16px + .2vw, 20px);
 }
 
@@ -14,11 +16,11 @@ html {
 }
 
 body {
-    font-family: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", sans-serif;
+    font-family: "Noto Sans KR Variable", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
     font-size: var(--text);
     line-height: 1.6;
     color: var(--plum);
-    background: #fff;
+    background: var(--paper);
     word-break: keep-all;
     overflow-x: hidden;
 }
@@ -44,7 +46,7 @@ h2 {
     font-size: clamp(36px, 4.6vw, 80px);
     font-weight: 700;
     line-height: 1.25;
-    letter-spacing: -.06em;
+    letter-spacing: -.035em;
 }
 
 
@@ -81,14 +83,6 @@ h2 {
     border-color: currentColor;
 }
 
-.fields.bright:not(.stuck) button {
-    border-color: #3d142059;
-}
-
-.fields.bright .time {
-    background: currentColor;
-}
-
 /* 작품 칸: 한 번에 하나만 보입니다 */
 .slides,
 .slide {
@@ -121,6 +115,36 @@ h2 {
     object-position: 60% 50%;
 }
 
+/* 장면: 사진과 영상은 오른쪽 위에 작게 놓고, 남는 자리는 장면마다 정한 배경색(index.html 의 --back)으로 채웁니다 */
+.scene {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: var(--back);
+}
+
+/* 왼쪽과 아래는 배경색으로 서서히 이어집니다. 세로로 긴 화면(휴대폰)은 자리가 좁아 줄이지 않습니다 */
+@media (min-aspect-ratio: 301/400) {
+    .scene .cover {
+        inset: 0 0 auto auto;
+        width: 74%;
+        height: 82%;
+        --left: linear-gradient(90deg, #0000 1%, #0003 10%, #000c 26%, #000 36%);
+        --low: linear-gradient(0deg, #0000 1%, #0003 9%, #000c 24%, #000 34%);
+        -webkit-mask: var(--left) no-repeat, var(--low) no-repeat;
+        -webkit-mask-composite: source-in;
+        mask: var(--left) no-repeat, var(--low) no-repeat;
+        mask-composite: intersect;
+        clip-path: inset(0 0 4px 4px);
+    }
+
+    /* 스트로커스: 영상 속 흰 글자가 제목과 겹쳐 보이지 않게 더 길게 이어 줍니다 */
+    .strokus .scene .cover {
+        --left: linear-gradient(90deg, #0000 4%, #0002 18%, #0008 34%, #000 50%);
+        --low: linear-gradient(0deg, #0000 1%, #0003 16%, #000a 34%, #000 50%);
+    }
+}
+
 /* 스트로커스: 로고가 가운데 있어 가운데를 맞춥니다 */
 .slide .film {
     object-position: 50% 50%;
@@ -128,7 +152,7 @@ h2 {
 
 /* 한입조선 */
 .hanip {
-    background: #1b2540;
+    background: #1c243a; /* 한입조선 대표 색 네이비 */
 }
 
 .hanip-logo {
@@ -140,7 +164,7 @@ h2 {
     translate: -50% -50%;
 }
 
-.hanip .cover {
+.hanip .scene {
     opacity: 0;
 }
 
@@ -225,7 +249,17 @@ h2 {
     to { transform: rotateY(180deg); }
 }
 
-/* 오늘 한끼 */
+/* 오늘 한끼: 사진 바탕이 배경색과 같아 그대로 이어집니다 */
+@media (min-aspect-ratio: 301/400) {
+    .hankki .scene .cover {
+        top: 5%;
+        width: 64%; /* 제목과 겹치지 않는 크기 */
+        height: 70%;
+        -webkit-mask: none;
+        mask: none;
+    }
+}
+
 .hankki .cover {
     object-position: 78% 50%;
 }
@@ -275,12 +309,12 @@ h2 {
     }
 }
 
-/* 글자가 또렷하도록 사진의 위와 아래를 어둡게 */
+/* 메뉴 글자가 또렷하도록 사진의 위를 어둡게 */
 .hero::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(#17100ea6, #17100e00 24%, #17100e00 38%, #17100ee6 90%);
+    background: linear-gradient(#17100e80, #17100e00 20%);
     transition: opacity .4s;
 }
 
@@ -350,7 +384,7 @@ h2 {
     font-size: var(--h1);
     font-weight: 700;
     line-height: 1.04;
-    letter-spacing: -.045em;
+    letter-spacing: -.035em;
 }
 
 .slogan p {
@@ -389,14 +423,20 @@ h2 {
         height: 50%;
     }
 
-    .hanip .gift {
+    .gift .cover {
         object-position: 52% 50%;
     }
 
     /* 밝은 바탕은 글자 뒤까지 끝까지 채웁니다 */
-    .slide.tainan {
+    .slide.tainan,
+    .slide.hankki {
         bottom: auto;
         height: calc(100% / .72);
+    }
+
+    .hankki .cover {
+        inset: 13% 0 auto;
+        height: 40%;
     }
 
     /* 큰 카드 한 장 옆에 작은 카드 두 장. 메뉴와 제목 사이 한가운데에 놓습니다 */
@@ -454,54 +494,32 @@ h2 {
     display: flex;
     height: var(--bar);
     margin-top: calc(var(--bar) * -1);
-    padding-inline: var(--side);
+    --pad: 20px; /* 칸 안쪽 여백. 글자는 제목, 사진과 왼쪽을 맞춥니다 */
+    padding-inline: calc(var(--side) - var(--pad)) var(--side);
     color: #fff;
-    transition: background .25s, color .25s;
+    transition: background .25s, color .25s, padding .25s;
 }
 
 /* 위에 붙었을 때 (js/chess.js) */
 .fields.stuck {
-    background: #fff;
-    color: var(--plum);
+    padding-inline: calc(var(--edge) - var(--pad)) var(--edge);
+    background: var(--paper);
+    color: #6f6266;
 }
 
 .fields button {
-    position: relative;
     flex: 1;
-    border-top: 1px solid #ffffff73;
-    font-size: clamp(16px, 1.45vw, 23px);
-    font-weight: 650;
+    padding-left: var(--pad);
+    font-size: clamp(16px, 1.3vw, 21px);
+    font-weight: 700;
     text-align: left;
     white-space: nowrap;
+    transition: background .25s, color .25s;
 }
 
-.fields.stuck button {
-    border-color: #5b233333;
-}
-
-/* 고른 분야는 위에 분홍 선 */
-.fields button[aria-pressed="true"] {
-    background: linear-gradient(var(--coral) 0 0) top / 100% 3px no-repeat;
-}
-
-/* 첫 화면에서는 분홍 선이 지금 보이는 작품의 남은 시간을 보여 줍니다 (js/hero.js) */
-.fields .time {
-    position: absolute;
-    left: 0;
-    top: -1px;
-    width: 100%;
-    height: 3px;
-    background: var(--coral);
-    transform: scaleX(0);
-    transform-origin: 0 0;
-}
-
-.fields.playing:not(.stuck) button[aria-pressed="true"] {
-    background: none;
-}
-
-.fields.stuck .time {
-    visibility: hidden;
+/* 고른 분야는 진한 색 글자 */
+.fields.stuck button[aria-pressed="true"] {
+    color: var(--plum);
 }
 
 .fields button:focus-visible {
@@ -509,40 +527,48 @@ h2 {
     outline-offset: -4px;
 }
 
+/* 마우스를 올리거나(컴퓨터) 누르는 동안(휴대폰): 글자색이 바뀌고 반투명한 분홍 바탕이 깔립니다 */
 @media (hover: hover) {
     .fields button:hover {
-        background: linear-gradient(currentColor 0 0) top / 100% 3px no-repeat;
+        background: #ff808033;
+        color: #ff9a9a;
     }
+
+    .fields.stuck button:hover {
+        color: #b3303c;
+    }
+
+    .fields.bright:not(.stuck) button:hover {
+        background: #ffffff59;
+        color: #8f1f33;
+    }
+}
+
+.fields button:active {
+    background: #ff808033;
 }
 
 
 /* ========== 작업 목록 ========== */
-/* 한 줄을 12칸으로 나눠 big 은 7칸, mid 는 5칸, small 은 4칸을 씁니다 (js/chess.js 의 ROWS) */
+/* 모든 작품이 같은 크기입니다. 컴퓨터는 한 줄에 셋, 태블릿과 휴대폰은 둘 */
 .board {
     display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    gap: clamp(40px, 4vw, 72px) clamp(16px, 2vw, 40px);
-    padding: clamp(40px, 5vw, 96px) var(--side) 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(36px, 3.4vw, 64px) clamp(20px, 2.6vw, 48px);
+    padding: clamp(32px, 3vw, 56px) var(--edge) 0;
 }
 
 .work {
     min-width: 0;
+    background: #fff;
     color: var(--night);
+    box-shadow: 0 1px 3px #3c142317, 0 6px 18px #3c142314;
 }
-
-.work.big { grid-column: span 7; }
-.work.mid { grid-column: span 5; }
-.work.small { grid-column: span 4; }
 
 .work .photo {
     display: block;
-    height: clamp(240px, 36vw, 680px);
+    aspect-ratio: 5 / 4;
     overflow: hidden;
-}
-
-.work.small .photo {
-    height: auto;
-    aspect-ratio: 1;
 }
 
 .work img {
@@ -554,23 +580,23 @@ h2 {
 
 .work .name {
     display: block;
-    padding-top: clamp(12px, 1.3vw, 22px);
+    padding: clamp(14px, 1.2vw, 20px) clamp(14px, 1.3vw, 24px) clamp(16px, 1.4vw, 24px);
 }
 
 .work b {
     display: block;
-    font-size: clamp(20px, 2vw, 36px);
+    font-size: clamp(19px, 1.35vw, 25px);
     font-weight: 700;
-    line-height: 1.25;
-    letter-spacing: -.035em;
+    line-height: 1.35;
+    letter-spacing: -.02em;
 }
 
 .work small {
     display: block;
-    margin-top: 4px;
+    margin-top: 5px;
     color: #5c5250;
-    font-size: var(--text);
-    line-height: 1.45;
+    font-size: clamp(16px, .9vw, 17px);
+    line-height: 1.5;
 }
 
 @media (hover: hover) {
@@ -579,43 +605,40 @@ h2 {
     }
 }
 
+@media (max-width: 991.98px) {
+    .board {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
 @media (max-width: 767.98px) {
     /* 글자 길이만큼 자리를 나눕니다 */
+    .fields,
+    .fields.stuck {
+        padding-inline: 8px;
+    }
+
     .fields button {
         flex: 1 1 auto;
+        padding: 0 4px;
         text-align: center;
     }
 
-    /* 휴대폰: 한 줄에 하나씩. half 는 한 줄에 둘씩 */
     .board {
-        gap: 32px 14px;
-        padding-top: 28px;
-    }
-
-    .work:nth-child(n) {
-        grid-column: span 12;
-    }
-
-    .work.half:nth-child(n) {
-        grid-column: span 6;
+        gap: 20px 14px;
+        padding-top: 24px;
     }
 
     .work .photo {
-        height: auto;
-        aspect-ratio: 3 / 2;
-    }
-
-    .work.half .photo {
         aspect-ratio: 1;
     }
 
-    .work.half b {
-        font-size: 18px;
+    .work .name {
+        padding: 12px 12px 16px;
     }
 
-    .work small {
-        font-size: 16px;
-        line-height: 1.4;
+    .work b {
+        font-size: 17px;
     }
 }
 
@@ -625,7 +648,7 @@ h2 {
     display: grid;
     grid-template-columns: 1fr 1.2fr;
     gap: 28px 60px;
-    padding: clamp(64px, 8vw, 140px) var(--side);
+    padding: clamp(64px, 8vw, 140px) var(--edge);
 }
 
 .about dl {
@@ -655,7 +678,7 @@ h2 {
     grid-template-columns: 1fr 1.2fr; /* 소개와 같은 비율 */
     align-items: end;
     gap: 36px 60px;
-    padding: clamp(56px, 6vw, 110px) var(--side);
+    padding: clamp(56px, 6vw, 110px) var(--edge);
     background: var(--night);
     color: #fff;
 }
@@ -663,8 +686,8 @@ h2 {
 .contact h2 {
     margin-bottom: 18px;
     font-family: inherit;
-    line-height: 1.16;
-    letter-spacing: -.045em;
+    line-height: 1.2;
+    letter-spacing: -.035em;
 }
 
 .contact p {

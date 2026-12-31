@@ -4,9 +4,8 @@
     const name = document.getElementById("nowName");
     const pause = document.getElementById("pause");
     const bar = document.getElementById("fields");
-    const lines = slides.map((slide) => bar.querySelector(`[data-field="${slide.dataset.field}"] .time`));
     let now = -1;        // 지금 보이는 칸
-    let line = null;     // 분홍 선의 움직임. 끝까지 차면 다음 작품으로 넘어갑니다
+    let line = null;     // 작품을 보여 주는 시간. 다 지나면 다음 작품으로 넘어갑니다
     let stopped = false; // 방문자가 멈춤 단추를 눌렀는지
     let away = false;    // 화면을 내려 첫 화면이 안 보이는지
 
@@ -82,10 +81,7 @@
         }
 
         line?.cancel();
-        line = lines[i].animate(
-            [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
-            { duration: next.dataset.time * 1000, fill: "forwards" }
-        );
+        line = bar.animate([], { duration: next.dataset.time * 1000 });
         line.onfinish = () => show((i + 1) % slides.length);
         run();
     }
@@ -109,7 +105,6 @@
 
     // 움직임을 줄이도록 설정한 기기에서는 첫 작품만 보여 줍니다
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        bar.classList.add("playing");
         show(0);
         document.addEventListener("visibilitychange", run);
         new IntersectionObserver(([entry]) => {

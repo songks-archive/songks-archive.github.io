@@ -5,59 +5,58 @@ const works = document.getElementById("works");
 const fieldButtons = [...document.querySelectorAll("#fields button")];
 
 // 작업 목록에 어울리는 사진입니다. 적지 않은 작업은 js/works.js 의 대표 이미지를 씁니다
-// ["파일", "사진에서 보여 줄 가로 위치", "휴대폰에서 대신 쓸 파일(없어도 됨)"]
+// ["파일", "사진에서 보여 줄 가로 위치", "바탕색(적으면 사진을 자르지 않고 다 보여 주고, 남는 자리를 이 색으로 채웁니다)"]
 const PHOTO = {
-    hanip: ["chess/hero_hanip", "62%"],
+    hanip: ["chess/thumb_hanip", "62%"],
     soleil: ["chess/gelato", "50%"],
     character: ["chess/friends_group", "50%"],
     always: ["chess/always_photo", "50%"],
-    tainan: ["chess/tainan_wide", "50%", "tainan"],
-    book: ["chess/book", "50%"],
-    samsung: ["samsung", "50%"],
-    kombucha: ["chess/kombucha", "50%"],
+    tainan: ["chess/thumb_tainan", "15%"],
+    book: ["chess/thumb_book", "50%"],
+    samsung: ["chess/samsung_full", "85%"],
+    kombucha: ["chess/kombucha_center", "50%"],
     hankki: ["chess/hankki_wide", "50%"],
-    tteok: ["chess/tteok", "50%"],
-    "hanip-web": ["chess/hanip_web", "50%", "chess/hanip_web_phone"],
+    tteok: ["chess/tteok", "50%", "#3e2c27"],
+    "hanip-web": ["chess/hanip_web", "50%", "#ebdec9"],
     daesung: ["chess/v_daesung", "68%"],
     strokus: ["chess/v_strokus", "50%"],
     drg: ["chess/v_drg", "50%"],
     "hanip-film": ["chess/v_jam", "50%"],
     cinema: ["chess/v_cinema", "50%"],
-    coffee: ["chess/v_coffee", "50%"],
+    coffee: ["chess/thumb_coffee", "50%"],
     keirin: ["chess/v_keirin", "50%"],
-    centum: ["chess/v_centum", "50%"],
+    centum: ["chess/thumb_centum", "50%"],
 };
 
 // 분야마다 보여 줄 작품과 차례 (적지 않은 분야는 works.js 그대로)
 const ORDER = {
+    // 처음에 보이는 전체 목록: 한 줄이 화면의 한 줄(세 개)입니다. 차례를 바꾸면 화면도 바뀝니다
+    all: ["hanip", "soleil", "always",      // 브랜딩
+        "tainan", "kombucha", "samsung",    // 카드뉴스. samsung 자리에 새 카드뉴스를 넣으면 됩니다
+        "daesung", "keirin", "character",   // 캐릭터가 나오는 작업
+        "strokus", "drg", "hanip-film",     // 영상
+        "cinema", "coffee", "centum",
+        "book", "tteok",                    // 그래픽
+        "hankki", "hanip-web"],             // 앱과 웹
     branding: ["hanip", "soleil", "always", "character"],
     video: ["daesung", "strokus", "drg", "hanip-film", "cinema", "coffee", "keirin", "centum"],
     graphic: ["tainan", "book", "kombucha", "samsung", "tteok"],
     uiux: ["hankki", "hanip-web"], // 앱과 웹을 한 분야로 보여 줍니다
 };
 
-// 작품 수에 따른 자리: 7은 넓은 사진(big), 5는 좁은 사진(mid), 4는 작은 사진(small). 한 줄의 합은 12입니다
-const ROWS = { 2: "75", 4: "7557", 5: "75444", 6: "755775", 8: "75444444" };
-const SIZE = { 7: "big", 5: "mid", 4: "small" };
-
 // ========== 작업 목록 그리기 ==========
 function drawBoard(field) {
     const order = ORDER[field];
     const list = WORKS.filter((work) => (order ? order.includes(work.id) : work.th === field));
     if (order) list.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
-    const row = (ROWS[list.length] || "7557".repeat(list.length)).slice(0, list.length);
 
-    board.innerHTML = list.map((work, i) => {
-        const [photo, spot, phonePhoto] = PHOTO[work.id] || [work.t, "50%"];
-        // 휴대폰에서 둘씩 놓을 작품: 작은 사진들. 작품이 홀수면 두 번째부터 모두
-        const half = row[i] === "4" || (list.length % 2 && i > 0);
-        const look = SIZE[row[i]] + (half ? " half" : "");
+    board.innerHTML = list.map((work) => {
+        const [photo, spot, back] = PHOTO[work.id] || [work.t, "50%"];
         return `
-            <a class="work ${look}" href="${work.link}">
-                <span class="photo"><picture>
-                    ${phonePhoto ? `<source media="(max-width: 767.98px)" srcset="images/${phonePhoto}.webp">` : ""}
-                    <img src="images/${photo}.webp" style="object-position: ${spot} 50%" alt="">
-                </picture></span>
+            <a class="work" href="${work.link}">
+                <span class="photo"${back ? ` style="background: ${back}"` : ""}>
+                    <img src="images/${photo}.webp" style="object-position: ${spot} 50%${back ? "; object-fit: contain" : ""}" alt="">
+                </span>
                 <span class="name"><b>${work.n}</b><small>${work.s}</small></span>
             </a>`;
     }).join("");
@@ -85,7 +84,7 @@ fieldButtons.forEach((button) => {
 // 소개 페이지에서 돌아오면 보던 분야를 다시 엽니다
 const saved = location.hash.slice(1).replace(/^web$/, "uiux"); // 예전 웹 주소도 앱·웹으로 엽니다
 const known = fieldButtons.some((button) => button.dataset.field === saved);
-drawBoard(known ? saved : "branding");
+drawBoard(known ? saved : "all");
 if (known) addEventListener("load", () => works.scrollIntoView({ behavior: "auto" }));
 
 // ========== 맨 위로 ==========
