@@ -134,10 +134,10 @@ const tones = [
     ["Pistachio", "#C5C77B", "#462920", 5, "젤라또, 맛 표시", "gelato", "50% 8%"],
     ["Strawberry", "#EAA3A5", "#462920", 5, "젤라또, 맛 표시", "gelato", "50% 26%"],
 ];
-$("tones").innerHTML = tones.map(([name, color, , , text, img, at], i) => `
+$("tones").innerHTML = tones.map(([name, color, ink, , text, img, at], i) => `
     <button type="button" data-n="${i}">
         <img src="images/${img}.webp" alt="" loading="lazy" style="object-position:${at}">
-        <i style="background:${color}"></i>
+        <i style="background:${color};color:${ink}"></i>
         <span><b>${name}</b>${color}<br>${text}</span>
     </button>`).join("");
 $("bar").innerHTML = tones.map(([, color, ink, n]) => `<span style="--n:${n};background:${color};color:${ink}">${n}</span>`).join("");
