@@ -9,6 +9,7 @@
     --top-bg: var(--deep);
     --top-ink: #fff;
     --gap: clamp(62px, 7.4vw, 112px);
+    --edge: max(4vw, 24px, calc((100vw - 1200px) / 2 + 4vw)); /* 양쪽 여백: 모든 내용이 같은 폭 안에 들어갑니다 */
     --eng: "Archivo Black", sans-serif;
 }
 
@@ -104,59 +105,96 @@ h1 {
 }
 
 /* ========== 여덟 장 ========== */
+/* 위의 설명 칸과 나뉘도록 배경색을 다르게 */
 #cards {
-    padding-top: 0;
+    background: #e5c8bd;
+    padding-block: clamp(40px, 3.6vw, 72px); /* 노트북에서도 제목부터 카드 이름까지 한 화면에 */
+}
+
+#cards h2 {
+    text-align: center;
+}
+
+/* 가운데 한 장이 크고 양옆으로 갈수록 작아집니다 (js/app.js 의 placeCards) */
+#cards {
+    --card: clamp(236px, 25vw, 340px);
 }
 
 .reel {
-    padding-inline: max(4vw, 22px, calc((100vw - 1200px) / 2 + 4vw));
+    margin-inline: var(--edge);
+    padding-block: 12px 44px;
+    /* 양쪽 끝은 배경으로 서서히 사라집니다 */
+    --fade: linear-gradient(90deg, #0000, #000 9%, #000 91%, #0000);
+    -webkit-mask: var(--fade);
+    mask: var(--fade);
 }
 
 .reel button {
-    width: clamp(236px, 25vw, 340px);
+    width: var(--card);
     padding: 0;
     border: 0;
     background: none;
-    color: inherit;
-    text-align: left;
+    transition: transform, opacity;
+    transition-duration: 0ms;
 }
 
 .reel img {
     display: block;
     width: 100%;
-    margin-bottom: 14px;
-}
-
-.reel b {
-    display: block;
-    color: var(--wine);
-    font-size: clamp(18px, 16.62px + 0.38vw, 24px);
+    height: auto;
+    box-shadow: 0 1px 8px rgb(42 23 29 / .18), 0 18px 30px -12px rgb(42 23 29 / .4);
 }
 
 .move {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-top: 28px;
+    position: relative;
+    text-align: center;
 }
 
-.move button {
-    width: 54px;
-    height: 54px;
-    border: 2px solid var(--deep);
-    border-radius: 50%;
-    background: none;
-    color: var(--deep);
+.move p {
+    margin: 0;
+    line-height: 1.5;
+}
+
+.move b {
+    display: block;
+    color: var(--wine);
     font-size: clamp(20px, 18.62px + 0.38vw, 26px);
 }
 
-.move .swiper-button-disabled {
-    opacity: .35;
+/* 화살표: 가운데 카드의 양옆 가장자리에 걸칩니다 */
+.move button {
+    position: absolute;
+    top: calc(var(--card) * -.625 - 44px);
+    left: calc(50% - var(--card) / 2);
+    z-index: 10;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--wine);
+    font-size: 24px;
+    box-shadow: 0 4px 18px rgb(42 23 29 / .35);
+    translate: -50% -50%;
+    transition: background .25s, color .25s;
 }
 
-.move button:hover {
-    background: var(--deep);
-    color: #fff;
+.move #next {
+    left: calc(50% + var(--card) / 2);
+}
+
+.move i::before {
+    -webkit-text-stroke: 1px;
+}
+
+@media (hover: hover) {
+    .move button:hover {
+        background: var(--wine);
+        color: #fff;
+    }
 }
 
 /* ========== 온도 ========== */
@@ -164,7 +202,7 @@ h1 {
     --track: #ffffff99;
     display: grid;
     grid-template-columns: auto 1fr;
-    padding: 0;
+    padding: clamp(40px, 4.4vw, 76px) var(--edge);
     background: var(--hot, #7a2234);
     color: #fff;
     transition: background .4s;
@@ -172,7 +210,7 @@ h1 {
 
 .thermo {
     position: relative;
-    height: min(88vh, 720px);
+    height: clamp(620px, 78vh, 660px);
     aspect-ratio: 435 / 1350;
     overflow: hidden;
 }
@@ -197,12 +235,12 @@ h1 {
     transition: top .12s;
 }
 
+/* 설명 칸: 뒤의 배경보다 어둡게 해서 사진 옆에 한 칸으로 붙입니다 */
 .talk {
-    align-self: center;
-    width: 100%;
-    max-width: 760px;
-    margin: auto;
-    padding: 40px clamp(20px, 6vw, 90px);
+    display: grid;
+    align-content: center;
+    padding: 24px clamp(20px, 6vw, 90px);
+    background: rgb(42 23 29 / .42);
 }
 
 .num {
@@ -439,6 +477,7 @@ footer .btn:hover {
 
     #heat {
         grid-template-columns: 34% 1fr;
+        padding: 0;
     }
 
     .thermo {

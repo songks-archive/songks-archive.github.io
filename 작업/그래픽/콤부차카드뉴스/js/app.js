@@ -16,27 +16,71 @@ const cards = [
     ["행동", "지금 시작하기"],
 ];
 const reel = $("reel");
-reel.firstElementChild.innerHTML = cards.map(([name, text], i) => `<button type="button" class="swiper-slide" data-n="${i + 1}"><img src="images/card${i + 1}.webp" width="900" height="1125" style="height:auto" alt=""><b>${name}</b>${text}</button>`).join("");
-// 손을 놓으면 미끄러지듯 멈추는 Swiper
+// 끝없이 이어지도록 여덟 장을 두 번 넣습니다
+reel.firstElementChild.innerHTML = [...cards, ...cards].map((_, i) => `<button type="button" class="swiper-slide" data-n="${i % 8 + 1}"><img src="images/card${i % 8 + 1}.webp" width="900" height="1125" alt=""></button>`).join("");
+
+// 가운데에서 멀어질수록 작고 흐리게. 작아진 만큼 가운데로 당겨 간격을 고르게 맞춥니다
+function placeCards(swiper) {
+    const width = swiper.slides[0].offsetWidth;
+    swiper.slides.forEach((slide) => {
+        const far = Math.min(Math.abs(slide.progress), 4);
+        const pull = Math.sign(slide.progress) * width * 0.08 * far * far;
+        slide.style.transform = `translateX(${pull}px) scale(${1 - 0.16 * far})`;
+        slide.style.opacity = Math.max(0, 1 - 0.07 * far - 0.045 * far * far);
+        slide.style.zIndex = 9 - Math.round(far);
+    });
+}
+
+// 가운데 카드의 이름을 아래에 보여 주고, 키보드로는 가운데 카드만 고르게 합니다
+function nameCard(swiper) {
+    const [name, text] = cards[swiper.realIndex % 8];
+    $("cardName").innerHTML = `<b>${name}</b>${text}`;
+    swiper.slides.forEach((slide, i) => {
+        const center = i === swiper.activeIndex;
+        slide.tabIndex = center ? 0 : -1;
+        slide.ariaHidden = String(!center);
+        slide.ariaLabel = `${cards[slide.dataset.n - 1].join(", ")} 크게 보기`;
+    });
+}
+
+const big = new bootstrap.Modal($("big"));
+function openCard(slide) {
+    $("bigImg").src = `images/card${slide.dataset.n}.webp`;
+    $("bigImg").alt = cards[slide.dataset.n - 1].join(", ");
+    big.show();
+}
 new Swiper(reel, {
     slidesPerView: "auto",
-    spaceBetween: 14,
-    breakpoints: { 992: { spaceBetween: 22 } },
+    centeredSlides: true,
+    loop: true,
+    watchSlidesProgress: true,
     speed: matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 500,
-    freeMode: { enabled: true, sticky: true },
     grabCursor: true,
     mousewheel: { forceToAxis: true },
     navigation: { prevEl: "#prev", nextEl: "#next" },
     a11y: { prevSlideMessage: "이전 카드", nextSlideMessage: "다음 카드", slideRole: "" },
+    on: {
+        setTranslate: placeCards,
+        setTransition: (swiper, time) => swiper.slides.forEach((slide) => (slide.style.transitionDuration = `${time}ms`)),
+        afterInit: nameCard,
+        slideChange: nameCard,
+        // 가운데 카드를 누르면 크게 보이고, 옆 카드를 누르면 가운데로 옵니다
+        click(swiper, e) {
+            const slide = e.target.closest(".swiper-slide");
+            if (!slide) return;
+            const step = -Math.round(slide.progress);
+            if (step) {
+                swiper.loopFix({ direction: step > 0 ? "next" : "prev" });
+                swiper.slideTo(swiper.activeIndex + step);
+                return;
+            }
+            openCard(slide);
+        },
+    },
 });
-
-const big = new bootstrap.Modal($("big"));
+// 키보드(엔터, 스페이스)로도 크게 볼 수 있게
 reel.addEventListener("click", (e) => {
-    const btn = e.target.closest("button");
-    if (!btn) return;
-    $("bigImg").src = `images/card${btn.dataset.n}.webp`;
-    $("bigImg").alt = cards[btn.dataset.n - 1].join(", ");
-    big.show();
+    if (e.detail === 0) openCard(e.target.closest("button"));
 });
 
 // ========== 온도: 30도를 넘으면 기다리고, 30도 아래면 스코비를 넣습니다 ==========
