@@ -1,0 +1,444 @@
+/* 센텀직업전문학교 홍보영상: 켜지는 모니터 */
+:root {
+    --blue: #0b5a9e;     /* 학교 로고의 파랑 */
+    --sky: #9fd8ea;      /* 학교 로고의 하늘색 */
+    --ink: #14263a;
+    --wall: #eef1f9;     /* 보정한 뒤의 흰 벽 */
+    --sage: #a9bbae;     /* 휴게공간 벽 */
+    --case: #1b1e23;     /* 모니터 테두리 */
+    --gap: clamp(52px, 5.8vw, 92px);
+}
+
+body {
+    background: #fff;
+    color: var(--ink);
+    font: clamp(16px, 15.08px + .26vw, 20px)/1.8 "IBM Plex Sans KR", "Malgun Gothic", sans-serif;
+    word-break: keep-all;
+    overflow-x: clip;
+}
+
+body:focus {
+    outline: 0;
+}
+
+section {
+    padding-block: var(--gap);
+}
+
+.container {
+    max-width: 1240px;
+    padding-inline: max(4vw, 24px);
+}
+
+h1,
+h2 {
+    font-weight: 700;
+    letter-spacing: -.045em;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(40px, 5.6vw, 92px);
+    line-height: 1.14;
+}
+
+h2 {
+    margin-bottom: 20px;
+    font-size: clamp(30px, 3.7vw, 54px);
+    line-height: 1.28;
+}
+
+p {
+    margin: 0;
+}
+
+figure,
+dl,
+dd {
+    margin: 0;
+}
+
+img {
+    max-width: 100%;
+}
+
+button {
+    font: inherit;
+}
+
+/* ========== 첫 화면 ========== */
+.hero {
+    padding: clamp(44px, 5.5vw, 90px) 0 clamp(30px, 3.6vw, 58px);
+    background: var(--wall);
+}
+
+@keyframes power {
+    0% { opacity: 0; clip-path: inset(49% 0); filter: brightness(3); }
+    45% { opacity: 1; clip-path: inset(48% 0); filter: brightness(3); }
+    100% { opacity: 1; clip-path: inset(0); filter: none; }
+}
+
+/* 설명과 메모 사이의 영상 기획 버튼 */
+.pick .brief-btn {
+    margin: 24px 0 0;
+    border-color: var(--blue);
+    border-radius: 6px;
+    background: var(--blue);
+    color: #fff;
+}
+
+.pick .brief-fold {
+    scroll-margin-top: calc(var(--site-h) + 16px);
+}
+
+.pick .brief-centum-close {
+    margin-top: 40px;
+}
+
+/* ========== 영상 ========== */
+/* 모니터가 밝은 벽과 파란 바탕에 걸쳐 놓입니다 */
+.play {
+    padding-top: 0;
+    background: linear-gradient(var(--wall) clamp(90px, 18vw, 300px), var(--blue) 0);
+    color: #fff;
+}
+
+.film {
+    position: relative;
+    padding: clamp(6px, .9vw, 14px);
+    border-radius: clamp(6px, .9vw, 14px);
+    background: var(--case);
+}
+
+.film video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    animation: power .8s .2s both;
+}
+
+.sound {
+    position: absolute;
+    top: clamp(16px, 2vw, 30px);
+    right: clamp(16px, 2vw, 30px);
+    z-index: 2;
+    min-height: 46px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 6px;
+    background: #fff;
+    color: var(--blue);
+    font-weight: 700;
+}
+
+.cuts {
+    display: flex;
+    margin-top: 22px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.cuts button {
+    flex: 1 0 auto;
+    min-height: 48px;
+    padding: 0 clamp(4px, .4vw, 10px);
+    font-size: clamp(16px, 1.05vw, 18px);
+    border: 0;
+    border-bottom: 4px solid #ffffff40;
+    background: none;
+    color: #fff;
+    white-space: nowrap;
+}
+
+.cuts button[aria-current] {
+    border-color: var(--sky);
+    color: var(--sky);
+    font-weight: 700;
+}
+
+/* ========== 기획: 메모와 장면 ========== */
+.note {
+    margin-top: 24px;
+}
+
+.note ol {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* 세 묶음으로 나눠 위에서 아래로 읽습니다 */
+@media (min-width: 768px) {
+    .note ol {
+        grid-template-rows: repeat(5, auto);
+        grid-template-columns: repeat(3, 1fr);
+        grid-auto-flow: column;
+        column-gap: clamp(20px, 3vw, 44px);
+    }
+}
+
+/* 줄이 그어진 메모지 */
+.note li {
+    border-bottom: 1px solid #c6cfe0;
+}
+
+.note button {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 46px;
+    padding: 6px 10px;
+    border: 0;
+    background: none;
+    color: inherit;
+    text-align: left;
+    line-height: 1.6;
+    transition: background .3s;
+}
+
+.note button[aria-current] {
+    background: var(--sky);
+    font-weight: 700;
+}
+
+.shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    padding: clamp(5px, .7vw, 10px);
+    border-radius: clamp(5px, .7vw, 10px);
+    background: var(--case);
+}
+
+/* ========== 자막의 네 자리 ========== */
+.spot {
+    background: var(--sage);
+}
+
+.frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: 6px;
+}
+
+.frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* 고른 자리만 밝게 남깁니다 */
+.frame i {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--w);
+    height: var(--h);
+    border: 3px solid #fff;
+    border-radius: 6px;
+    box-shadow: 0 0 0 200vmax #14263ab8;
+    transition: left .5s, top .5s, width .5s, height .5s;
+}
+
+.spots button {
+    display: block;
+    width: 100%;
+    padding: 16px 0;
+    border: 0;
+    border-bottom: 2px solid #14263a40;
+    background: none;
+    color: inherit;
+    text-align: left;
+}
+
+.spots b {
+    display: block;
+    font-size: clamp(20px, 1.8vw, 26px);
+    line-height: 1.4;
+    letter-spacing: -.03em;
+}
+
+.spots span {
+    display: block;
+    line-height: 1.6;
+}
+
+.spots button[aria-pressed="true"] {
+    border-color: var(--ink);
+}
+
+.spots button[aria-pressed="false"] b {
+    font-weight: 500;
+}
+
+/* ========== 보정 전후 ========== */
+.tone {
+    background: var(--wall);
+}
+
+.compare {
+    --cut: 50%;
+    position: relative;
+    overflow: hidden;
+    border-radius: 6px;
+    touch-action: pan-y;
+}
+
+.compare img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+#before {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 calc(100% - var(--cut)) 0 0);
+}
+
+.tag {
+    position: absolute;
+    bottom: 0;
+    padding: 8px 16px;
+    background: var(--ink);
+    color: #fff;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.compare > b {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--cut);
+    display: grid;
+    place-content: center;
+    width: 4px;
+    margin-left: -2px;
+    background: #fff;
+}
+
+.compare > b i {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--blue);
+    font-size: 26px;
+    box-shadow: 0 4px 16px #14263a59;
+}
+
+.compare input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+}
+
+.compare:focus-within {
+    outline: 3px solid var(--blue);
+    outline-offset: 3px;
+}
+
+.rooms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.rooms button {
+    min-height: 48px;
+    padding: 0 22px;
+    border: 2px solid var(--blue);
+    border-radius: 6px;
+    background: none;
+    color: var(--blue);
+    font-weight: 700;
+}
+
+.rooms button[aria-pressed="true"] {
+    background: var(--blue);
+    color: #fff;
+}
+
+/* ========== 끝 ========== */
+footer {
+    padding: clamp(56px, 7vw, 100px) 0;
+}
+
+footer .btn {
+    --bs-btn-font-size: inherit;
+    --bs-btn-font-weight: 700;
+    --bs-btn-padding-y: 12px;
+    --bs-btn-padding-x: 24px;
+    --bs-btn-border-radius: 6px;
+    --bs-btn-bg: var(--blue);
+    --bs-btn-color: #fff;
+    --bs-btn-hover-bg: var(--ink);
+    --bs-btn-hover-color: #fff;
+    margin-top: 20px;
+}
+
+:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 3px;
+}
+
+.play :focus-visible {
+    outline-color: var(--sky);
+}
+
+/* ========== 휴대폰 ========== */
+@media (max-width: 767.98px) {
+    /* 책상을 풀고 한 줄에 세 대씩 */
+    .cuts {
+        margin-inline: calc(max(4vw, 24px) * -1);
+        padding-inline: max(4vw, 24px);
+    }
+
+    .cuts button {
+        padding: 0 14px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    html {
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ========== PC: 문장마다 줄을 바꿉니다 (모바일은 그대로) ========== */
+@media (min-width: 992px) {
+    body {
+        text-wrap: balance;
+    }
+
+    .sentence {
+        display: block;
+    }
+}
+
+/* ========== 노트북: 다른 부분과 왼쪽 줄을 맞춥니다 ========== */
+@media (min-width: 1200px) and (max-width: 1479.98px) {
+    :is(.hero, .play) .container {
+        max-width: 1480px;
+        padding-inline: 160px;
+    }
+}

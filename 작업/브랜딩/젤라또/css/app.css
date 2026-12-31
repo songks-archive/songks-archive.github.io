@@ -1,0 +1,873 @@
+/* SOLEIL GLACÉ: 버터색 햇살과 하늘색 그늘 */
+:root {
+    --butter: #ead091;
+    --sky: #98b4cf;
+    --espresso: #462920;
+    --waffle: #aa7a52;
+    --milk: #fffdf6;
+    --point: #462920;
+    --top-bg: var(--espresso);
+    --top-ink: var(--butter);
+    --gap: clamp(56px, 6.4vw, 104px);
+}
+
+html {
+    scroll-padding-top: 56px;
+}
+
+body {
+    background: var(--milk);
+    color: var(--espresso);
+    font: clamp(16px, 15.08px + 0.26vw, 20px)/1.8 "Gothic A1", sans-serif;
+}
+
+section {
+    padding-block: var(--gap);
+}
+
+h2,
+h3 {
+    font-family: "Hahmlet", serif;
+    font-weight: 600;
+    letter-spacing: -.04em;
+}
+
+h2 {
+    margin-bottom: 24px;
+    font-size: clamp(30px, 3.7vw, 54px);
+    line-height: 1.3;
+}
+
+.lead {
+    max-width: 34em;
+    font-size: clamp(16px, 14.62px + 0.38vw, 22px);
+    font-weight: 400;
+}
+
+/* 로고는 벡터라서 아무리 키워도 선명하고, 글자색을 따라갑니다 */
+.lg {
+    display: block;
+    width: 100%;
+    fill: currentColor;
+}
+
+/* 스크롤해서 보이면 떠오릅니다. js가 .wait를 붙입니다 */
+.wait {
+    opacity: 0;
+    transform: translateY(28px);
+}
+
+[data-in] {
+    transition: opacity .7s, transform .7s cubic-bezier(.2, .8, .2, 1);
+}
+
+/* ========== 첫 화면 ========== */
+.hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(calc(100svh - var(--site-h)));
+    padding: 30px 24px 40px;
+    overflow: hidden;
+    background: var(--sky);
+    text-align: center;
+}
+
+.sun {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(74vh, 64vw);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--butter);
+    animation: rise 1.6s cubic-bezier(.2, .8, .2, 1);
+    transform: translate(calc(-50% + var(--x, 0) * 3vw), calc(-50% + var(--sun, 0) * 90vh + var(--y, 0) * 3vh));
+}
+
+.hero h1,
+.hero p {
+    position: relative;
+    margin: 0;
+}
+
+.logo {
+    width: min(74vw, 62vh, 540px);
+    aspect-ratio: 562.6 / 421.6;
+}
+
+@keyframes rise {
+    from {
+        translate: 0 100vh;
+    }
+}
+
+.hero p {
+    margin-top: clamp(22px, 3.5vh, 40px);
+    font-size: clamp(16px, 14.62px + 0.38vw, 22px);
+    font-weight: 500;
+}
+
+/* 왼쪽 아래의 브랜딩 기획 버튼: 바로 밑 영상과 왼쪽 줄을 맞춥니다 */
+.hero .brief-btn {
+    position: absolute;
+    left: max(4vw, 24px, 50% - 600px + 4vw);
+    bottom: clamp(20px, 3.2vh, 36px);
+    margin: 0;
+    border-color: var(--espresso);
+    background: var(--espresso);
+    color: var(--butter);
+}
+
+.planbook {
+    padding: 0;
+    background: var(--espresso);
+}
+
+.planbook .brief-fold {
+    padding-top: clamp(28px, 4vw, 60px);
+    scroll-margin-top: var(--site-h);
+}
+
+.planbook .brief {
+    margin: 0;
+}
+
+.brief-soleil-close {
+    margin-top: 40px;
+}
+
+/* ========== 영상 ========== */
+#film {
+    padding-top: clamp(40px, 5vw, 80px);
+    background: var(--espresso);
+    color: var(--milk);
+}
+
+video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+}
+
+.scenes {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2px;
+    margin-top: 20px;
+}
+
+.scenes button {
+    padding: 14px 12px 14px 0;
+    border: 0;
+    border-top: 4px solid #fffdf64d;
+    background: none;
+    color: inherit;
+    text-align: left;
+    transition: border-color .3s;
+}
+
+/* 버튼 글을 모두 위쪽부터 맞춥니다 */
+.scenes button,
+.kinds button {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.scenes b {
+    display: block;
+    font-size: clamp(16px, 14.62px + 0.38vw, 22px);
+}
+
+.scenes button:hover,
+.scenes .on {
+    border-color: var(--butter);
+    color: var(--butter);
+}
+
+/* ========== 개요 ========== */
+.facts div {
+    padding-block: 16px;
+    border-top: 1px solid #46292055;
+}
+
+.facts dt {
+    font-weight: 700;
+}
+
+/* ========== 콘셉트 ========== */
+#concept {
+    background: var(--butter);
+    transition: background .6s;
+}
+
+#concept[data-tone="1"] {
+    background: var(--sky);
+}
+
+#concept[data-tone="2"] {
+    background: #dcb68f;
+}
+
+.cone {
+    width: min(36%, 210px);
+    height: auto;
+    transform-origin: 50% 100%;
+    rotate: calc(var(--lean, 0) * 1deg);
+    transition: rotate .3s ease-out;
+}
+
+.words {
+    margin-top: 32px;
+}
+
+.words > div {
+    border-top: 1px solid #46292066;
+}
+
+.words button {
+    width: 100%;
+    padding: 12px 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: 600 clamp(28px, 3.6vw, 48px)/1.3 "Hahmlet", serif;
+    letter-spacing: -.03em;
+    text-align: left;
+}
+
+.words small {
+    margin-left: .3em;
+    font: 500 clamp(17px, 1.5vw, 21px) "Gothic A1", sans-serif;
+    letter-spacing: 0;
+}
+
+.words p {
+    max-width: 32em;
+    margin: 0;
+    max-height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    transition: max-height .5s, padding .5s, visibility .5s;
+}
+
+.words .on p {
+    max-height: 12em;
+    padding-bottom: 20px;
+    visibility: visible;
+}
+
+/* ========== 로고 ========== */
+.stage {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px #46292022;
+    transition: background .5s, color .5s;
+}
+
+.stage[data-kind="round"] {
+    background: var(--espresso);
+    color: var(--butter);
+}
+
+.stage[data-kind="mark"] {
+    background: var(--sky);
+}
+
+.logo-show {
+    display: grid;
+    place-items: center;
+    height: clamp(240px, 28vw, 420px);
+    padding: 24px;
+}
+
+.logo-show .lg {
+    grid-area: 1 / 1;
+    width: var(--w, 300px);
+    opacity: 0;
+    transition: opacity .3s;
+}
+
+.logo-show .lg:nth-child(1) {
+    aspect-ratio: 562.6 / 421.6;
+}
+
+.logo-show .lg:nth-child(2) {
+    aspect-ratio: 1;
+}
+
+.logo-show .lg:nth-child(3) {
+    aspect-ratio: 252 / 278;
+}
+
+.stage[data-kind="logo"] .lg:nth-child(1),
+.stage[data-kind="round"] .lg:nth-child(2),
+.stage[data-kind="mark"] .lg:nth-child(3) {
+    opacity: 1;
+}
+
+.size {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 16px clamp(18px, 3vw, 36px);
+    border-top: 1px solid;
+}
+
+.size span {
+    flex: none;
+    min-width: 9.5em;
+}
+
+.form-range {
+    height: 32px;
+}
+
+.form-range::-webkit-slider-runnable-track {
+    height: 2px;
+    background: currentColor;
+}
+
+.form-range::-webkit-slider-thumb {
+    width: 28px;
+    height: 28px;
+    margin-top: -13px;
+    background: var(--waffle);
+}
+
+.form-range::-moz-range-track {
+    height: 2px;
+    background: currentColor;
+}
+
+.form-range::-moz-range-thumb {
+    width: 28px;
+    height: 28px;
+    background: var(--waffle);
+}
+
+.kinds {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(16px, 3vw, 40px);
+}
+
+.logo-row {
+    display: grid;
+    gap: 24px;
+    margin-top: 32px;
+}
+
+/* PC: 로고 칸 옆에 세 가지 설명 */
+@media (min-width: 992px) {
+    .logo-row {
+        grid-template-columns: 2fr 1fr;
+        gap: clamp(28px, 4vw, 56px);
+    }
+
+    .logo-row .kinds {
+        grid-template-columns: 1fr;
+        align-content: space-between;
+        gap: 12px;
+    }
+}
+
+.kinds button {
+    padding: 14px 0;
+    border: 0;
+    border-top: 4px solid #46292026;
+    background: none;
+    color: inherit;
+    text-align: left;
+    vertical-align: top;
+    transition: border-color .3s;
+}
+
+.kinds b {
+    display: block;
+    font-size: clamp(19px, 1.7vw, 24px);
+}
+
+.kinds button:hover,
+.kinds .on {
+    border-color: var(--espresso);
+}
+
+/* ========== 캐릭터 ========== */
+#who {
+    background: #eeeeec;
+}
+
+.who-row {
+    display: grid;
+    gap: 40px;
+    margin-top: 32px;
+}
+
+/* 칸 너비를 사진 비율에 맞춰, 자르지 않아도 세 사람의 키가 같습니다 */
+.walk {
+    display: grid;
+    grid-template-columns: 1fr 1.03fr 1.76fr 1.9fr;
+    gap: 14px;
+    align-content: start;
+}
+
+.walk > figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+figcaption {
+    margin-top: 8px;
+    font-size: clamp(16px, 1.3vw, 18px);
+    line-height: 1.5;
+}
+
+.things {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    align-content: space-between;
+}
+
+.things img {
+    display: block;
+    width: 100%;
+    height: clamp(120px, 13.6vw, 190px);
+    object-fit: cover;
+}
+
+/* 태블릿: 얼굴, 이름, 여덟 표정을 한 줄에 */
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .who-row .mood {
+        grid-template-columns: 180px auto 1fr;
+    }
+
+    .who-row .faces {
+        grid-column: auto;
+    }
+}
+
+/* 고른 표정과 이름을 나란히, 그 아래에 여덟 표정 */
+.mood {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 24px;
+    align-items: center;
+    align-content: center;
+}
+
+@media (min-width: 992px) {
+    .who-row {
+        grid-template-columns: 1.7fr 1fr;
+        gap: clamp(32px, 4vw, 60px);
+    }
+}
+
+#face {
+    display: block;
+    width: min(100%, 260px);
+    aspect-ratio: 492 / 545;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.mood h3 {
+    font-size: clamp(34px, 3.4vw, 50px);
+}
+
+.mood p {
+    font-size: clamp(17px, 15.62px + 0.38vw, 23px);
+}
+
+.faces {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-column: 1 / -1;
+    gap: 12px;
+    max-width: 400px;
+}
+
+.faces button {
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    overflow: hidden;
+    outline-offset: 3px;
+}
+
+.faces img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: top;
+}
+
+.faces .on {
+    box-shadow: 0 0 0 5px var(--waffle);
+}
+
+/* ========== 색 ========== */
+#color {
+    background: var(--bg, var(--butter));
+    color: var(--ink, var(--espresso));
+    transition: background .4s, color .4s;
+}
+
+#color h3 {
+    margin-top: clamp(28px, 3vw, 44px);
+    font-size: clamp(22px, 2.2vw, 32px);
+}
+
+/* 브랜드 컬러와 로고 색을 바꿔 보는 단추. 고른 색을 따라갑니다 */
+.picks {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 32px;
+}
+
+.picks button {
+    min-height: 48px;
+    padding: 8px 22px;
+    border: 1px solid;
+    border-radius: 50px;
+    background: none;
+    color: inherit;
+    font-weight: 700;
+}
+
+.picks .active {
+    border-color: var(--ink, var(--espresso));
+    background: var(--ink, var(--espresso));
+    color: var(--bg, var(--butter));
+}
+
+/* 로고 색을 볼 때는 밝은 바탕으로 */
+#color:has(#panePair.active) {
+    background: var(--milk);
+    color: var(--espresso);
+}
+
+#color:has(#panePair.active) .active {
+    border-color: var(--espresso);
+    background-color: var(--espresso);
+    color: var(--milk);
+}
+
+#color:has(#panePair.active) #panePair {
+    background: none;
+    color: inherit;
+}
+
+.tones {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    margin-top: 40px;
+}
+
+.tones button {
+    padding: 0;
+    border: 0;
+    background: var(--milk);
+    color: var(--espresso);
+    text-align: left;
+    transition: transform .4s cubic-bezier(.2, .8, .2, 1);
+}
+
+.tones button:hover,
+.tones .on {
+    transform: translateY(-10px);
+}
+
+.tones img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1.4;
+    object-fit: cover;
+}
+
+.tones i {
+    display: block;
+    height: clamp(56px, 6vw, 96px);
+}
+
+.tones span {
+    display: block;
+    padding: 12px 12px 16px;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.tones b {
+    display: block;
+}
+
+.bar {
+    display: flex;
+    margin-top: 16px;
+    background: var(--milk);
+    padding: 3px;
+}
+
+.bar span {
+    flex: var(--n) 0 0;
+    padding: 12px 0 12px clamp(4px, 1vw, 14px);
+    font-size: clamp(16px, 1.5vw, 20px);
+    font-weight: 700;
+    line-height: 1.4;
+    transition: flex-grow 1.2s cubic-bezier(.2, .8, .2, 1);
+}
+
+.bar.wait {
+    opacity: 1;
+    transform: none;
+}
+
+.bar.wait span {
+    flex-grow: 16;
+}
+
+/* ========== 바탕에 따른 로고 색 ========== */
+.pairs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px 14px;
+    margin-top: 32px;
+}
+
+.pairs div {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 2.1;
+}
+
+.pairs figure:nth-child(4) div {
+    box-shadow: inset 0 0 0 1px #46292033;
+}
+
+.pairs .lg {
+    width: 40%;
+    aspect-ratio: 562.6 / 421.6;
+    transition: width .5s cubic-bezier(.2, .8, .2, 1);
+}
+
+.pairs figure:hover .lg {
+    width: 46%;
+}
+
+figcaption b {
+    display: block;
+}
+
+/* ========== 시트에서 영상으로 ========== */
+.versus {
+    display: grid;
+    grid-template-columns: 1fr 1.45fr;
+    gap: 14px;
+}
+
+.versus img {
+    display: block;
+    width: 100%;
+    height: clamp(210px, 29vw, 380px);
+    object-fit: cover;
+}
+
+#sheet .facts {
+    margin-top: 28px;
+}
+
+#sheet h2 {
+    font-size: clamp(28px, 2.9vw, 46px);
+}
+
+/* ========== 적용 ========== */
+#use {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 0;
+}
+
+#use figure > div {
+    overflow: hidden;
+}
+
+#use img {
+    display: block;
+    width: 100%;
+    height: clamp(240px, 36vw, 620px);
+    object-fit: cover;
+    scale: calc(1.14 - var(--p, 1) * .14);
+}
+
+#use figcaption {
+    margin: 0;
+    padding: 18px max(2vw, 20px) 26px;
+}
+
+footer {
+    padding: clamp(60px, 7vw, 100px) 0 120px;
+    background: var(--sky);
+}
+
+footer .btn {
+    margin-top: 12px;
+    padding: 12px 24px;
+    border-radius: 50px;
+    background: var(--espresso);
+    color: var(--milk);
+    font-size: clamp(16px, 15.08px + 0.26vw, 20px);
+}
+
+footer .btn:hover {
+    background: var(--milk);
+    color: var(--espresso);
+}
+
+@media (max-width: 991.98px) {
+    .tones {
+        grid-template-columns: repeat(3, 1fr);
+        row-gap: 24px;
+    }
+
+    .things img {
+        height: 23vw;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .scenes {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .scenes button:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .size {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+    }
+
+    .kinds {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+
+    .pairs {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .tones {
+        gap: 18px 8px;
+    }
+
+    .tones span {
+        padding: 10px 8px 12px;
+    }
+
+    .walk {
+        grid-template-columns: 1fr 1.03fr 1.76fr;
+        gap: 8px;
+    }
+
+    .things {
+        grid-column: 1 / -1;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+    }
+
+    .things img {
+        height: 20vw;
+    }
+
+    #use {
+        grid-template-columns: 1fr;
+    }
+
+    #use img {
+        height: 72vw;
+    }
+}
+
+.film {
+    position: relative;
+}
+
+.sound {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 2;
+    min-height: 46px;
+    padding: 0 18px;
+    border: 0;
+    background: var(--top-bg);
+    color: var(--top-ink);
+    font-size: clamp(16px, 15.31px + 0.19vw, 19px);
+    font-weight: 700;
+}
+
+/* ========== 공통 ========== */
+body {
+    word-break: keep-all;
+    overflow-x: clip;
+}
+
+body:focus {
+    outline: 0;
+}
+
+img {
+    max-width: 100%;
+}
+
+figure,
+dl,
+dd {
+    margin: 0;
+}
+
+.container {
+    max-width: 1200px;
+    padding-inline: max(4vw, 24px);
+}
+
+:focus-visible {
+    outline: 3px solid var(--point);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    html {
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ========== PC: 문장마다 줄을 바꾸고 줄 길이를 고르게 (모바일은 그대로) ========== */
+@media (min-width: 992px) {
+    body {
+        text-wrap: balance;
+    }
+
+    .sentence {
+        display: block;
+    }
+}

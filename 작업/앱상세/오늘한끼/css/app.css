@@ -1,0 +1,504 @@
+/* 오늘 한끼: 눌러 보는 앱 */
+:root {
+    --orange: #fd7d36;
+    --apricot: #f5a373;
+    --cream: #fef4ed;
+    --ink: #2b1407;
+    --star: #fbca04;
+    --point: #2b1407;
+    --top-bg: var(--ink);
+    --top-ink: #fff;
+    --gap: clamp(56px, 6.6vw, 104px);
+    --round: "Dongle", "Noto Sans KR", sans-serif;
+}
+
+body {
+    padding-bottom: 72px;
+    background: var(--cream);
+    color: var(--ink);
+    font: clamp(16px, 15.08px + 0.26vw, 20px)/1.75 "Noto Sans KR", sans-serif;
+}
+
+section {
+    padding-block: var(--gap);
+}
+
+/* Dongle은 글자가 작게 나오는 글꼴이라 크게 씁니다 */
+h1,
+h2,
+h3 {
+    font-family: var(--round);
+    font-weight: 700;
+    letter-spacing: -.01em;
+}
+
+h2 {
+    margin-bottom: 20px;
+    font-size: clamp(50px, 6.6vw, 88px);
+    line-height: .95;
+}
+
+h3 {
+    margin-bottom: 4px;
+    font-size: clamp(36px, 33.23px + 0.77vw, 48px);
+    line-height: 1;
+}
+
+.lead {
+    max-width: 30em;
+    font-size: clamp(16px, 14.62px + 0.38vw, 22px);
+    font-weight: 500;
+}
+
+/* ========== 첫 화면 ========== */
+.hero {
+    padding-block: clamp(30px, 4vw, 50px);
+    background: var(--orange);
+}
+
+h1 {
+    margin-bottom: 12px;
+    font-size: clamp(76px, 10vw, 146px);
+    line-height: 1.08;
+}
+
+.now {
+    min-height: 112px;
+    margin-top: 24px;
+    padding: 16px 22px 18px;
+    border-radius: 26px;
+    background: var(--cream);
+}
+
+.now b {
+    display: block;
+    font: 700 clamp(32px, 29.46px + 0.71vw, 43px)/1.1 var(--round);
+}
+
+.path {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.path button {
+    min-height: 44px;
+    padding: 8px 17px;
+    border: 2px solid var(--ink);
+    border-radius: 50px;
+    background: none;
+    color: var(--ink);
+    font-weight: 500;
+}
+
+.path .on {
+    background: var(--ink);
+    color: #fff;
+}
+
+/* 화면 바로 가기 아래의 앱 기획 버튼 */
+.hero .brief-btn {
+    margin-top: 22px;
+    border: 2px solid var(--ink);
+    border-radius: 50px;
+    background: var(--cream);
+    font-weight: 700;
+}
+
+.hero .brief-btn:hover { background: #fff; }
+
+/* 펼쳐지는 앱 기획서 */
+.planbook {
+    padding: 0;
+    background: var(--orange);
+}
+
+.brief-fold { scroll-margin-top: calc(var(--site-h) + 12px); }
+
+.brief.brief-hankki {
+    margin: 0 0 clamp(30px, 4vw, 50px);
+    border-radius: 30px;
+}
+
+.brief-hankki .brief-hankki-close { border: 2px solid var(--ink); border-radius: 50px; font-weight: 700; }
+.brief-hankki .brief-tabs button { border-radius: 16px 16px 0 0; }
+.brief-hankki .brief-person > img { border-radius: 24px; }
+.brief.brief-hankki .brief-line { max-width: 14em; font-size: clamp(46px, 5.6vw, 80px); line-height: 1; }
+.brief.brief-hankki h3 { font-size: clamp(36px, 3.2vw, 46px); line-height: 1.05; }
+
+.phone {
+    max-width: 100%;
+    width: clamp(262px, calc((calc(100svh - var(--site-h)) - 190px) * .47), 350px);
+    margin: auto;
+    padding: 11px;
+    border-radius: 46px;
+    background: #17100c;
+    box-shadow: 0 28px 60px #7a2e0688;
+}
+
+.inner {
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: 780 / 1760;
+}
+
+.screen {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden auto;
+    border-radius: 36px 36px 0 0;
+    background: var(--cream);
+    scrollbar-width: none;
+}
+
+.screen.end {
+    border-radius: 36px;
+}
+
+.page {
+    position: relative;
+}
+
+.page img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.page.in {
+    animation: come .32s ease-out;
+}
+
+@keyframes come {
+    from { transform: translateX(34%); opacity: .2; }
+}
+
+/* 앱 아래 메뉴는 화면이 스크롤되어도 제자리에 둡니다 */
+.tab {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0 0 36px 36px;
+}
+
+.tab img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.spot {
+    position: absolute;
+    padding: 0;
+    border: 0;
+    border-radius: 14px;
+    background: none;
+}
+
+.spot:hover {
+    background: #fd7d3626;
+}
+
+.show .spot,
+.spot:focus-visible {
+    outline: 3px dashed #1d6fe0;
+    outline-offset: -2px;
+}
+
+.spot.picked {
+    outline: 4px solid var(--orange);
+    outline-offset: -3px;
+}
+
+.tip {
+    margin: 18px 0 0;
+    font-weight: 500;
+    text-align: center;
+}
+
+.tip button {
+    min-height: 40px;
+    margin-left: 6px;
+    padding: 0 6px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+
+/* ========== 기획 ========== */
+.less {
+    margin-top: 34px;
+}
+
+/* PC와 태블릿: 세 장을 나란히 놓습니다 */
+.less .swiper-wrapper {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(24px, 4vw, 56px);
+}
+
+.less .swiper-slide {
+    width: auto;
+    height: auto;
+}
+
+.less .swiper-pagination {
+    display: none;
+}
+
+.less img {
+    display: block;
+    width: 100%;
+    height: clamp(190px, 20vw, 260px);
+    margin-bottom: 18px;
+    padding: 18px;
+    border-radius: 30px;
+    background: #fff;
+    object-fit: contain;
+}
+
+/* ========== 호랑이 ========== */
+#tiger {
+    background: #ffe0c4;
+}
+
+.face {
+    display: block;
+    width: min(100%, 350px);
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #fff;
+    transition: transform .2s;
+}
+
+.face:active {
+    transform: scale(.94);
+}
+
+.face img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+.say {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 26px;
+    padding: 6px 28px 10px;
+    border-radius: 26px;
+    background: #fff;
+    font: 700 clamp(38px, 35.23px + 0.77vw, 50px)/1.15 var(--round);
+}
+
+/* ========== 화면 규칙 ========== */
+.parts {
+    display: grid;
+    grid-template-columns: .8fr 1fr;
+    gap: clamp(20px, 4vw, 56px);
+    align-items: center;
+    margin-top: 36px;
+}
+
+.parts img {
+    display: block;
+    width: 100%;
+}
+
+.parts > div {
+    display: grid;
+    gap: 18px;
+}
+
+.dots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px 34px;
+    margin-top: 36px;
+}
+
+#rule .row { --bs-gutter-y: 1.5rem; }
+
+/* PC: 설명은 왼쪽, 앱 그림은 오른쪽에 조금 작게 놓습니다 */
+@media (min-width: 992px) {
+    #rule .container {
+        display: grid;
+        grid-template-columns: 5fr 6fr;
+        grid-template-rows: auto 1fr;
+        column-gap: 64px;
+    }
+
+    #rule h2 { font-size: clamp(50px, 5.4vw, 76px); }
+    #rule .row > div { width: 100%; }
+
+    #rule .parts {
+        grid-area: 1 / 2 / 3 / 3;
+        align-self: center;
+        margin: 0;
+        gap: 28px;
+    }
+
+    #rule .dots { grid-column: 1 / -1; }
+}
+
+.dots div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.dots i {
+    width: 58px;
+    height: 58px;
+    border: 2px solid #2b140722;
+    border-radius: 50%;
+}
+
+/* ========== 시연 영상 ========== */
+#demo {
+    background: var(--orange);
+}
+
+video {
+    display: block;
+    width: min(100%, 310px);
+    margin: auto;
+    aspect-ratio: 9 / 16;
+    border-radius: 30px;
+}
+
+footer {
+    padding: clamp(56px, 7vw, 90px) 0;
+}
+
+footer .btn {
+    padding: 12px 24px;
+    border-radius: 50px;
+    background: var(--ink);
+    color: #fff;
+    font-size: clamp(16px, 15.08px + 0.26vw, 20px);
+}
+
+footer .btn:hover {
+    background: var(--orange);
+    color: var(--ink);
+}
+
+@media (max-width: 767.98px) {
+    .phone {
+        width: 290px;
+    }
+
+    /* 휴대폰: 카드 세 장을 옆으로 밀어서 넘깁니다 */
+    .less { margin-inline: calc(-1 * max(4vw, 24px)); }
+    .less .swiper-wrapper { display: flex; gap: 0; }
+    .less .swiper-slide { width: 80%; }
+    .less img { height: 230px; }
+
+    .less .swiper-pagination {
+        --swiper-pagination-color: var(--ink);
+        --swiper-pagination-bullet-size: 10px;
+        --swiper-pagination-bullet-horizontal-gap: 6px;
+        position: static;
+        display: block;
+        margin-top: 14px;
+    }
+
+    #rule .row { --bs-gutter-y: 1rem; }
+
+    .parts {
+        grid-template-columns: 1fr;
+    }
+
+    .parts > img {
+        width: 76%;
+        margin: auto;
+    }
+}
+
+.film {
+    position: relative;
+}
+
+.sound {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 2;
+    min-height: 46px;
+    padding: 0 18px;
+    border: 0;
+    background: var(--top-bg);
+    color: var(--top-ink);
+    font-size: clamp(16px, 15.31px + 0.19vw, 19px);
+    font-weight: 700;
+}
+
+/* ========== 공통 ========== */
+body {
+    word-break: keep-all;
+    overflow-x: clip;
+}
+
+body:focus {
+    outline: 0;
+}
+
+img {
+    max-width: 100%;
+}
+
+figure,
+dl,
+dd {
+    margin: 0;
+}
+
+.container {
+    max-width: 1200px;
+    padding-inline: max(4vw, 24px);
+}
+
+:focus-visible {
+    outline: 3px solid var(--point);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    html {
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ========== PC: 문장마다 줄을 바꾸고 줄 길이를 고르게 (모바일은 그대로) ========== */
+@media (min-width: 992px) {
+    body {
+        text-wrap: balance;
+    }
+
+    .sentence {
+        display: block;
+    }
+}
+
+/* 마무리 제목: 이 글씨체는 작게 보여서 키웁니다 */
+footer .done h2 {
+    margin-bottom: 10px;
+    font-size: clamp(44px, 4.8vw, 76px);
+    line-height: 1;
+}

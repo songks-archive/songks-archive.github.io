@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Leafy Leafy Friends · 캐릭터 디자인 | 송경서</title>
+    <meta name="author" content="송경서">
+    <meta name="description" content="모모찌, 뽀리, 박하, 설기. 송경서가 만든 캐릭터 네 마리를 소개합니다.">
+    <meta name="keywords" content="송경서, html,css, 영상, 캐릭터">
+    <meta name="robots" content="noindex, nofollow">
+
+    <link rel="icon" href="../../../images/fav-48.png" sizes="48x48" type="image/png">
+    <link rel="icon" href="../../../images/fav.svg" sizes="any" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../../../images/fav-180.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="../../../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../../../css/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../../../css/brief.css">
+    <link rel="stylesheet" href="css/friends.css">
+    <link rel="stylesheet" href="../../../css/menu.css">
+</head>
+<body>
+    <!-- ========== 포트폴리오 헤더 (모든 페이지 공통, css/menu.css) ========== -->
+    <header class="sh">
+        <div>
+            <a class="sh-me" href="../../../index.html" lang="en">Song KyeongSeo</a>
+            <nav aria-label="포트폴리오 메뉴"><ul lang="en">
+                <li><a href="../../../index.html#home">Home</a></li>
+                <li><a href="../../../index.html#branding" aria-current="true">Branding</a></li>
+                <li><a href="../../../index.html#video">Film</a></li>
+                <li><a href="../../../index.html#graphic">Graphic</a></li>
+                <li><a href="../../../index.html#uiux">App &amp; Web</a></li>
+                <li><a href="../../../index.html#about">About</a></li>
+                <li><a href="../../../index.html#contact">Contact</a></li>
+            </ul></nav>
+        </div>
+    </header>
+
+
+<!-- ========== 네 캐릭터 피크닉: 이름을 누르면 그 캐릭터 기획으로 갑니다 ========== -->
+<main class="friends">
+    <div class="fr-scene">
+        <img id="fr-still" src="images/friends/scene.jpg" width="2720" height="1530" alt="개울가 돗자리에 앉아 피크닉을 즐기는 모모찌, 뽀리, 박하, 설기" fetchpriority="high">
+        <canvas id="fr-gl" aria-hidden="true"></canvas>
+    </div>
+    <div class="container-fluid fr-head">
+        <div>
+            <h1 class="fr-title" lang="en">Leafy Leafy</h1>
+            <p class="fr-sub" lang="en"><b>Friends</b> Character Design</p>
+        </div>
+        <a class="fr-back" href="../../../index.html#branding"><i class="bi bi-arrow-left" aria-hidden="true"></i> 포트폴리오</a>
+    </div>
+    <div class="container-fluid fr-foot">
+        <ul class="row row-cols-1 row-cols-sm-2 row-cols-md-4 list-unstyled" id="fr-names">
+            <li class="col" style="--c:#a9dd9b">
+                <a class="fr-name" href="모모찌.html">
+                    <span class="fr-label"><span class="en" lang="en">Momozzi</span><span class="ko">모모찌 기획 보기 <i class="bi bi-arrow-right" aria-hidden="true"></i></span></span>
+                    <img src="images/friends/momozzi.webp" alt="">
+                </a>
+            </li>
+            <li class="col" style="--c:#ffb98a">
+                <a class="fr-name" href="뽀리.html">
+                    <span class="fr-label"><span class="en" lang="en">Ppori</span><span class="ko">뽀리 기획 보기 <i class="bi bi-arrow-right" aria-hidden="true"></i></span></span>
+                    <img src="images/friends/ppori.webp" alt="">
+                </a>
+            </li>
+            <li class="col" style="--c:#a5ecd2">
+                <a class="fr-name" href="박하.html">
+                    <span class="fr-label"><span class="en" lang="en">Bakha</span><span class="ko">박하 기획 보기 <i class="bi bi-arrow-right" aria-hidden="true"></i></span></span>
+                    <img src="images/friends/bakha.webp" alt="">
+                </a>
+            </li>
+            <li class="col" style="--c:#ffc0b0">
+                <a class="fr-name" href="설기.html">
+                    <span class="fr-label"><span class="en" lang="en">Seolgi</span><span class="ko">설기 기획 보기 <i class="bi bi-arrow-right" aria-hidden="true"></i></span></span>
+                    <img src="images/friends/seolgi.webp" alt="">
+                </a>
+            </li>
+        </ul>
+    </div>
+    <!-- 그림 왼쪽 아래: 누르면 바로 밑에 브랜딩 기획서가 펼쳐집니다 -->
+    <button type="button" class="brief-btn fr-plan-btn" data-bs-toggle="collapse" data-bs-target="#brief" aria-expanded="false" aria-controls="brief"><i class="bi bi-plus-lg when-closed" aria-hidden="true"></i><i class="bi bi-dash-lg when-open" aria-hidden="true"></i><span>브랜딩 기획 <span class="when-closed">보기</span><span class="when-open">접기</span></span></button>
+</main>
+
+<!-- ========== 접어 둔 브랜딩 기획서 (css/brief.css) ========== -->
+<section class="fr-plan" aria-label="브랜딩 기획">
+    <div class="container">
+            <div class="collapse brief-fold" id="brief">
+            <div class="brief brief-friends">
+                <h2 class="brief-line">누구나 자기를 닮은 친구를 한 명은 만나도록</h2>
+                <p class="brief-why">Leafy Leafy Friends는 앞으로 어린이를 위한 유튜브 영상을 만들어 보려고 기획한 캐릭터입니다. 네 친구의 성격을 서로 다르게 정해, 영상을 보는 아이가 자기와 닮은 친구를 찾을 수 있게 했습니다. 아래는 그 채널을 준비하는 계획입니다.</p>
+                <div class="brief-tabs" role="tablist" aria-label="기획서 차례">
+                    <button type="button" role="tab" id="briefTab1" class="active" data-bs-toggle="tab" data-bs-target="#briefPane1" aria-controls="briefPane1" aria-selected="true">시장</button>
+                    <button type="button" role="tab" id="briefTab2" class="" data-bs-toggle="tab" data-bs-target="#briefPane2" aria-controls="briefPane2" aria-selected="false" tabindex="-1">고객</button>
+                    <button type="button" role="tab" id="briefTab3" class="" data-bs-toggle="tab" data-bs-target="#briefPane3" aria-controls="briefPane3" aria-selected="false" tabindex="-1">전략</button>
+                    <button type="button" role="tab" id="briefTab4" class="" data-bs-toggle="tab" data-bs-target="#briefPane4" aria-controls="briefPane4" aria-selected="false" tabindex="-1">실행</button>
+                    <button type="button" role="tab" id="briefTab5" class="" data-bs-toggle="tab" data-bs-target="#briefPane5" aria-controls="briefPane5" aria-selected="false" tabindex="-1">성과</button>
+                </div>
+                <div class="tab-content">
+                    <div class="tab-pane active" id="briefPane1" role="tabpanel" aria-labelledby="briefTab1" tabindex="0">
+                        <h3>시장, 경쟁, 우리</h3>
+                        <p class="brief-note">기획 단계에서 세운 가설입니다. 첫 영상을 어린이와 보호자에게 보여 주고 고칩니다.</p>
+                        <ol class="brief-steps" style="--n:3">
+                            <li><i style="--c:#7fb886"></i><b>시장</b><p>어린이는 좋아하는 영상을 여러 번 다시 보고, 무엇을 볼지는 보호자가 함께 정합니다.</p></li>
+                            <li><i style="--c:#eda358"></i><b>경쟁</b><p>노래와 장난감 영상이 많고, 이미 잘 알려진 캐릭터도 많습니다.</p></li>
+                            <li><i style="--c:#f2ad9b"></i><b>우리</b><p>네 친구의 서로 다른 성격으로 마음을 다루는 이야기를 만듭니다.</p></li>
+                        </ol>
+                        <h3>강점과 약점, 기회와 위협</h3>
+                        <ul class="brief-swot">
+                            <li><b>강점</b><p>생김새가 단순하고 성격이 뚜렷해 어린이가 구별하기 쉽습니다.</p></li>
+                            <li><b>약점</b><p>움직이는 영상은 만드는 데 오래 걸리고, 목소리와 노래도 필요합니다.</p></li>
+                            <li><b>기회</b><p>화내고 겁내는 마음을 다루는 이야기는 보호자도 함께 보고 싶어 합니다.</p></li>
+                            <li><b>위협</b><p>어린이용 영상은 댓글과 맞춤 광고가 제한되어 알리는 방법이 다릅니다.</p></li>
+                        </ul>
+                        <p class="brief-big">그래서 화려한 영상보다 짧고 꾸준한 이야기로 시작하고, 보호자가 믿고 틀어 줄 수 있는 채널을 목표로 합니다.</p>
+                    </div>
+                    <div class="tab-pane" id="briefPane2" role="tabpanel" aria-labelledby="briefTab2" tabindex="0">
+                        <h3>보는 사람 나누기</h3>
+                        <p class="brief-note">영상을 즐기는 어린이를 첫 번째로 두고, 고르는 보호자를 함께 생각합니다.</p>
+                        <ul class="brief-rows">
+                            <li class="head"><span>바라는 것</span><span>먼저 보여 줄 것</span></li>
+                            <li class="first"><b>4~7세 어린이</b><p>따라 하고 웃을 수 있는 이야기</p><p>3분 안팎의 짧은 이야기</p></li>
+                            <li><b>보호자</b><p>안심하고 틀어 줄 영상</p><p>마음 이름을 알려 주는 이야기</p></li>
+                            <li><b>어린이집과 유치원 선생님</b><p>함께 이야기 나눌 거리</p><p>인사, 양보, 화해를 다룬 묶음</p></li>
+                        </ul>
+                        <h3>대표 가족</h3>
+                        <div class="brief-person no-pic"><div><p class="brief-quote">“재미있어하면서, 보고 나서 이야기할 게 있으면 좋겠어요.”</p><p>다섯 살 아이와 저녁마다 영상을 하나씩 보는 보호자 (가상 인물)</p><ul><li><b>불편한 점</b>너무 빠르고 시끄러운 영상은 틀어 주기 망설여집니다.</li><li><b>보는 이유</b>아이가 “나도 설기처럼 무서웠어” 하고 말합니다.</li><li><b>망설이는 이유</b>처음 보는 채널이라 내용을 미리 확인해야 합니다.</li></ul></div></div>
+                        <h3>친구가 되는 순서</h3>
+                        <ol class="brief-steps" style="--n:4">
+                            <li><i style="--c:#7fb886"></i><b>처음 봅니다</b><p>추천 영상에서 둥근 얼굴과 색으로 눈에 띕니다.</p></li>
+                            <li><i style="--c:#8fd0b8"></i><b>닮은 친구를 찾습니다</b><p>겁 많은 설기, 솔직한 뽀리처럼 나와 닮은 친구를 고릅니다.</p></li>
+                            <li><i style="--c:#f2ad9b"></i><b>다시 봅니다</b><p>자기 전이나 밥 먹기 전에 이어서 봅니다.</p></li>
+                            <li><i style="--c:#eda358"></i><b>따라 합니다</b><p>인사와 화해하는 말을 놀이에서 써 봅니다.</p></li>
+                        </ol>
+                    </div>
+                    <div class="tab-pane" id="briefPane3" role="tabpanel" aria-labelledby="briefTab3" tabindex="0">
+                        <p class="brief-big">마음을 말로 표현하기 어려운 어린이에게 Leafy Leafy Friends는 대신 화내고, 겁내고, 화해해 보는 네 친구입니다.</p>
+                        <div class="brief-two">
+                        <div>
+                        <h3>네 친구의 성격 자리</h3>
+                        <div class="brief-map"><span>활발해요</span><span>조용해요</span><span>속마음을 숨겨요</span><span>다 드러나요</span><b class="here" style="--x:24%;--y:24%">모모찌</b><b class="here" style="--x:74%;--y:76%">뽀리</b><b class="here" style="--x:25%;--y:77%">박하</b><b class="here" style="--x:73%;--y:26%">설기</b></div></div>
+                        <div>
+                        <h3>친구들이 말하는 방식</h3>
+                        <ul class="brief-say">
+                            <li><b>“천천히 해도 괜찮아. 나도 그래.”</b>재촉하지 않고 옆에 있어 줍니다.</li>
+                            <li><b>“나 지금 속상해.”</b>마음의 이름을 쉬운 말로 말합니다.</li>
+                            <li class="no"><b>“이것도 못 해?”</b>서툰 모습을 놀림거리로 쓰지 않습니다.</li>
+                            <li class="no"><b>“엄마한테 사 달라고 해!”</b>어린이에게 물건을 사라고 하지 않습니다.</li>
+                        </ul></div>
+                        </div>
+                        <h3>영상이 주는 가치 세 가지</h3>
+                        <ol class="brief-steps" style="--n:3">
+                            <li><i style="--c:#7fb886"></i><b>재미</b><p>겉과 속이 다른 친구들이 엉뚱한 일을 벌입니다.</p></li>
+                            <li><i style="--c:#8fd0b8"></i><b>마음</b><p>화나고 무서운 마음도 괜찮다는 것을 봅니다.</p></li>
+                            <li><i style="--c:#eda358"></i><b>대화</b><p>보고 난 뒤 가족이 함께 이야기합니다.</p></li>
+                        </ol>
+                    </div>
+                    <div class="tab-pane" id="briefPane4" role="tabpanel" aria-labelledby="briefTab4" tabindex="0">
+                        <h3>영상, 만드는 비용, 보는 곳, 알리기 (4P)</h3>
+                        <ol class="brief-steps" style="--n:4">
+                            <li><i style="--c:#7fb886"></i><b>영상</b><p>3분 이야기를 중심으로 짧은 노래와 움직임을 더합니다.</p></li>
+                            <li><i style="--c:#8fd0b8"></i><b>비용</b><p>만들어 둔 그림과 3D 모습을 다시 써서 줄입니다.</p></li>
+                            <li><i style="--c:#f2ad9b"></i><b>보는 곳</b><p>유튜브에서 시작하고 어린이용으로 알맞게 설정합니다.</p></li>
+                            <li><i style="--c:#eda358"></i><b>알리기</b><p>보호자가 보는 인스타그램에 주제와 내용을 먼저 소개합니다.</p></li>
+                        </ol>
+                        <h3>첫 이야기 네 편</h3>
+                        <ol class="brief-steps" style="--n:4">
+                            <li><i style="--c:#7fb886"></i><b>1편, 승부가 붙은 날</b><p>지고 싶지 않은 모모찌가 끝까지 해내는 마음을 배웁니다.</p></li>
+                            <li><i style="--c:#8fd0b8"></i><b>2편, 비밀이 생긴 날</b><p>시치미 떼는 박하와 표정에 다 드러나는 뽀리가 솔직해집니다.</p></li>
+                            <li><i style="--c:#f2ad9b"></i><b>3편, 천둥이 친 밤</b><p>겁먹은 설기가 무섭다고 말하는 용기를 냅니다.</p></li>
+                            <li><i style="--c:#eda358"></i><b>4편, 화해하는 날</b><p>뽀리가 아끼던 대나무잎을 건네며 먼저 사과합니다.</p></li>
+                        </ol>
+                        <h3>채널마다 맡은 일</h3>
+                        <ul class="brief-rows">
+                            <li class="head"><span>맡은 일</span><span>올리는 것</span></li>
+                            <li><b>유튜브 본편</b><p>이야기로 정들게 하기</p><p>일주일에 한 편, 3분 이야기</p></li>
+                            <li><b>유튜브 쇼츠</b><p>처음 만나게 하기</p><p>친구들의 버릇을 담은 짧은 장면</p></li>
+                            <li><b>인스타그램</b><p>보호자가 믿게 하기</p><p>이번 주 주제와 함께 나눌 질문</p></li>
+                            <li><b>색칠 그림</b><p>화면 밖에서 놀게 하기</p><p>내려받아 색칠하는 친구들</p></li>
+                        </ul>
+                        <h3>채널을 여는 12주 일정</h3>
+                        <ol class="brief-steps" style="--n:4">
+                            <li><i style="--c:#7fb886"></i><b>1~4주, 준비</b><p>목소리와 움직임을 정하고 네 편의 대본을 씁니다.</p></li>
+                            <li><i style="--c:#8fd0b8"></i><b>5~6주, 시험</b><p>첫 편을 어린이와 보호자에게 보여 주고 고칩니다.</p></li>
+                            <li><i style="--c:#f2ad9b"></i><b>7~10주, 공개</b><p>한 주에 한 편씩 같은 요일에 올립니다.</p></li>
+                            <li><i style="--c:#eda358"></i><b>11~12주, 돌아보기</b><p>끝까지 본 이야기를 골라 다음 네 편을 정합니다.</p></li>
+                        </ol>
+                    </div>
+                    <div class="tab-pane" id="briefPane5" role="tabpanel" aria-labelledby="briefTab5" tabindex="0">
+                        <h3>단계마다 확인할 숫자 (KPI)</h3>
+                        <p class="brief-note">어린이용 영상은 댓글을 쓸 수 없어 보호자 의견은 인스타그램과 시사회에서 듣습니다.</p>
+                        <ul class="brief-rows">
+                            <li class="head"><span>보는 지표</span><span>낮으면 바꿀 것</span></li>
+                            <li><b>만나기</b><p>추천 화면에서 눌러 본 비율</p><p>대표 그림의 표정과 제목</p></li>
+                            <li><b>끝까지 보기</b><p>평균 시청 시간, 그만 본 지점</p><p>첫 10초와 이야기 속도</p></li>
+                            <li><b>다시 보기</b><p>다음 편까지 이어 본 비율, 다시 찾은 사람 수</p><p>재생 순서와 올리는 요일</p></li>
+                            <li><b>믿기</b><p>구독자 수, 보호자가 남긴 의견</p><p>주제 소개와 영상 설명</p></li>
+                        </ul>
+                        <h3>친구들을 넓히는 계획</h3>
+                        <ol class="brief-steps" style="--n:3">
+                            <li><i style="--c:#1f1a17"></i><b>영상으로 만나기</b><p>네 편으로 시작해 반응이 좋은 주제를 이어 갑니다.</p></li>
+                            <li><i style="--c:#1f1a17"></i><b>책과 놀이로 넓히기</b><p>이야기를 그림책과 색칠 놀이로 옮깁니다.</p></li>
+                            <li><i style="--c:#1f1a17"></i><b>곁에 두는 물건</b><p>아이와 보호자가 찾을 때 인형과 문구를 만듭니다.</p></li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== 마무리: 다른 브랜딩 작업(js/more.js)과 작업 정보 ========== -->
+<footer class="fr-end">
+    <div class="container">
+        <div class="done">
+            <h2>작업 정보</h2>
+            <dl>
+                <div><dt>작업</dt><dd>개인 프로젝트, 굿즈는 목업</dd></div>
+                <div><dt>맡은 일</dt><dd>캐릭터 기획, 성격 설정, 2D 일러스트, 3D 이미지, 굿즈 목업</dd></div>
+                <div><dt>도구</dt><dd>AI, Illustrator</dd></div>
+                <div><dt>AI 사용 범위</dt><dd>시안과 3D 이미지는 AI로 만들고, 마무리는 Illustrator로 했습니다.</dd></div>
+            </dl>
+        </div>
+        <a class="fr-back" href="../../../index.html#branding"><i class="bi bi-arrow-left" aria-hidden="true"></i> 포트폴리오로 돌아가기</a>
+    </div>
+</footer>
+
+<script src="../../../js/bootstrap.bundle.min.js"></script>
+<!-- 파일을 더블클릭해서 열 때만 쓰는 그림 자료 -->
+<script>if (location.protocol === "file:") document.write('<script src="js/data-friends.js"><\/script>');</script>
+<script src="js/friends.js"></script>
+<script src="../../../js/more.js"></script>
+
+</body>
+</html>

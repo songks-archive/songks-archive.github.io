@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>스트로커스 브랜드 필름 | 송경서</title>
+    <meta name="author" content="송경서">
+    <meta name="description" content="배드민턴 브랜드 스트로커스의 33초 브랜드 필름을 소개하는 포트폴리오입니다. 경기와 제품이 번갈아 나오는 구성, 여섯 가지 옷과 장비, 손으로 밀어 보는 모션 효과를 담았습니다. 공식 광고가 아닌 개인 작업입니다.">
+    <meta name="keywords" content="송경서, html,css, 영상, 스트로커스">
+    <meta name="robots" content="noindex, nofollow">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="icon" href="../../../images/fav-48.png" sizes="48x48" type="image/png">
+    <link rel="icon" href="../../../images/fav.svg" sizes="any" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../../../images/fav-180.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Gothic+A1:wght@400;700;800;900&display=swap">
+    <!-- 부트스트랩 5, 부트스트랩 아이콘, 내가 쓴 CSS 순서 -->
+    <link rel="stylesheet" href="../../../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../../../css/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../../../vendor/swiper/swiper-bundle.min.css">
+    <link rel="stylesheet" href="css/app.css">
+    <!-- 모든 작업 페이지 공통 헤더와 메뉴 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="../../../css/menu.css">
+    <link rel="stylesheet" href="../../../css/brief.css">
+</head>
+
+<body>
+    <!-- ========== 포트폴리오 헤더 (모든 페이지 공통, css/menu.css) ========== -->
+    <header class="sh">
+        <div>
+            <a class="sh-me" href="../../../index.html" lang="en">Song KyeongSeo</a>
+            <nav aria-label="포트폴리오 메뉴"><ul lang="en">
+                <li><a href="../../../index.html#home">Home</a></li>
+                <li><a href="../../../index.html#branding">Branding</a></li>
+                <li><a href="../../../index.html#video" aria-current="true">Film</a></li>
+                <li><a href="../../../index.html#graphic">Graphic</a></li>
+                <li><a href="../../../index.html#uiux">App &amp; Web</a></li>
+                <li><a href="../../../index.html#about">About</a></li>
+                <li><a href="../../../index.html#contact">Contact</a></li>
+            </ul></nav>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- ========== 첫 화면: 제목 뒤로 영상이 커집니다 ========== -->
+        <section class="hero" id="hero">
+            <h1><span lang="en">STROKUS</span>경기는 짧게, 제품은 또렷하게</h1>
+            <div class="film" id="film">
+                <video id="video" data-auto src="../../../video/strokus.mp4" poster="images/open.webp" controls muted playsinline preload="metadata" aria-label="스트로커스 브랜드 필름 33초"></video>
+                <button type="button" class="sound"></button>
+            </div>
+            <div class="container">
+                <div class="tape" id="tape"></div>
+                <p class="key"><i class="play"></i>경기 <i class="item"></i>제품과 로고 <span>칸을 누르면 그 장면부터 재생됩니다.</span></p>
+                <p class="note">개인 작업이며 스트로커스의 공식 광고가 아닙니다.</p>
+                <button type="button" class="brief-btn brief-strokus-btn" data-bs-toggle="collapse" data-bs-target="#brief" aria-expanded="false" aria-controls="brief"><i class="bi bi-plus-lg when-closed" aria-hidden="true"></i><i class="bi bi-dash-lg when-open" aria-hidden="true"></i><span>영상 기획 <span class="when-closed">보기</span><span class="when-open">접기</span></span></button>
+            </div>
+        </section>
+
+        <!-- ========== 위의 버튼으로 여는 영상기획서 (css/brief.css) ========== -->
+        <section class="planbook">
+            <div class="container">
+                <div class="collapse brief-fold" id="brief">
+                <div class="brief brief-strokus">
+                    <h2 class="brief-line">코트에서도, 코트&nbsp;밖에서도 스트로커스</h2>
+                    <p class="brief-why">옷과 장비를 고르는 동호인의 눈높이에서 기획한 개인 작업입니다. 33초 영상을 만든 의도를 먼저 정리하고, 실제 브랜드가 이 영상을 내보낸다면 어떻게 할지 배포 계획을 더했습니다.</p>
+                    <div class="brief-tabs" role="tablist" aria-label="영상기획서 차례">
+                        <button type="button" role="tab" id="briefTab1" class="active" data-bs-toggle="tab" data-bs-target="#briefPane1" aria-controls="briefPane1" aria-selected="true">목적</button>
+                        <button type="button" role="tab" id="briefTab2" class="" data-bs-toggle="tab" data-bs-target="#briefPane2" aria-controls="briefPane2" aria-selected="false" tabindex="-1">시청자</button>
+                        <button type="button" role="tab" id="briefTab3" class="" data-bs-toggle="tab" data-bs-target="#briefPane3" aria-controls="briefPane3" aria-selected="false" tabindex="-1">구성</button>
+                        <button type="button" role="tab" id="briefTab4" class="" data-bs-toggle="tab" data-bs-target="#briefPane4" aria-controls="briefPane4" aria-selected="false" tabindex="-1">제작</button>
+                        <button type="button" role="tab" id="briefTab5" class="" data-bs-toggle="tab" data-bs-target="#briefPane5" aria-controls="briefPane5" aria-selected="false" tabindex="-1">배포</button>
+                    </div>
+                    <div class="tab-content">
+                        <div class="tab-pane active" id="briefPane1" role="tabpanel" aria-labelledby="briefTab1" tabindex="0">
+                            <h3>이 영상이 맡은 일</h3>
+                            <p class="brief-note">기획 단계에서 세운 가설입니다. 실제 광고라면 동호인 인터뷰로 먼저 확인합니다.</p>
+                            <ol class="brief-steps" style="--n:3">
+                                <li><i style=--c:#bcab97></i><b>문제</b><p>라켓은 성능을 따져 고르지만, 옷과 가방은 떠오르는 브랜드가 많지 않습니다.</p></li>
+                                <li><i style=--c:#0b0a0a></i><b>목표</b><p>영상을 본 사람이 옷 한 벌과 브랜드 이름을 함께 떠올리게 합니다.</p></li>
+                                <li><i style=--c:#c72c42></i><b>핵심 메시지</b><p>운동할 때 입는 옷이 코트를 나선 뒤에도 어울립니다.</p></li>
+                            </ol>
+                            <h3>영상에 맡길 것과 맡기지 않을 것</h3>
+                            <ul class="brief-rows">
+                                <li class="head"><span>맡는 곳</span><span>이유</span></li>
+                                <li><b>첫인상</b><p>영상</p><p>움직임과 옷맵시는 사진보다 영상에서 잘 보입니다.</p></li>
+                                <li><b>소재와 치수</b><p>상품 상세페이지</p><p>천천히 비교하며 읽어야 하는 정보입니다.</p></li>
+                                <li><b>가격과 할인</b><p>판매 페이지</p><p>자주 바뀌어 영상에 넣으면 금방 낡습니다.</p></li>
+                            </ul>
+                            <p class="brief-big">그래서 영상 하나로 모든 것을 설명하지 않고, 이름과 옷차림을 기억시키는 데만 집중합니다.</p>
+                        </div>
+                        <div class="tab-pane" id="briefPane2" role="tabpanel" aria-labelledby="briefTab2" tabindex="0">
+                            <h3>누구에게 보여 줄까</h3>
+                            <p class="brief-note">장비를 자주 바꾸고 주변에 추천도 하는 사람을 첫 번째로 정했습니다.</p>
+                            <ul class="brief-rows">
+                                <li class="head"><span>관심 있는 것</span><span>볼 장면</span></li>
+                                <li class=first><b>클럽에서 꾸준히 치는 사람</b><p>남들과 겹치지 않는 유니폼</p><p>앞뒤가 모두 보이는 유니폼</p></li>
+                                <li><b>이제 막 시작한 사람</b><p>무엇부터 사야 하는지</p><p>옷과 가방을 함께 갖춘 모습</p></li>
+                                <li><b>운동복을 일상에서도 입는 사람</b><p>코트 밖에서도 어색하지 않은 옷</p><p>데일리 티셔츠와 토트백</p></li>
+                            </ul>
+                            <h3>대표 시청자 한 사람</h3>
+                            <div class="brief-person"><img src="images/team.webp" alt="" loading="lazy"><div><p class="brief-quote">“라켓은 바꿨는데, 옷은 늘 입던 것만 입어요.”</p><p>퇴근하고 일주일에 두 번 클럽에 나가는 30대 직장인 (가상 인물)</p><ul><li><b>보는 곳</b>운동하러 가는 길에 휴대폰으로 봅니다.</li><li><b>멈추는 이유</b>자기도 해 본 동작이 나오면 눈길이 갑니다.</li><li><b>넘기는 이유</b>선수 자랑이나 긴 기능 설명은 건너뜁니다.</li></ul></div></div>
+                            <h3>보기 전과 본 뒤에 달라질 생각</h3>
+                            <ol class="brief-steps" style="--n:3">
+                                <li><i style=--c:#bcab97></i><b>보기 전</b><p>운동복은 편하면 된다고 생각합니다.</p></li>
+                                <li><i style=--c:#0b0a0a></i><b>보는 동안</b><p>내가 치는 모습에 저 옷을 입혀 봅니다.</p></li>
+                                <li><i style=--c:#c72c42></i><b>본 뒤</b><p>브랜드 이름을 검색하거나 클럽 사람에게 보여 줍니다.</p></li>
+                            </ol>
+                        </div>
+                        <div class="tab-pane" id="briefPane3" role="tabpanel" aria-labelledby="briefTab3" tabindex="0">
+                            <h3>보는 사람의 마음이 움직이는 길</h3>
+                            <p class="brief-note">의도한 흐름을 그린 것으로, 실제로 측정한 값은 아닙니다.</p>
+                            <figure class="brief-curve">
+                                <p><span class="one">긴장</span><span class="two">제품에 가는 관심</span><span class="band">제품이 나오는 때</span></p>
+                                <svg viewBox="0 0 1000 300" preserveAspectRatio="none" role="img" aria-label="경기 장면에서는 긴장이 오르고, 제품 장면에서는 긴장이 내려가며 제품에 가는 관심이 오르는 그래프">
+                                    <rect x="172.7" width="87.9" height="300"/><rect x="527.3" width="96.9" height="300"/><rect x="775.8" width="224.2" height="300"/>
+                                    <path class="one" d="M0.0 135C60.6 135 60.6 42 121.2 42C166.65 42 166.65 186 212.1 186C303.0 186 303.0 30 393.9 30C484.84999999999997 30 484.84999999999997 174 575.8 174C636.4 174 636.4 15 697.0 15C787.9 15 787.9 198 878.8 198C939.4 198 939.4 228 1000.0 228"/>
+                                    <path class="two" d="M0.0 276C60.6 276 60.6 252 121.2 252C166.65 252 166.65 144 212.1 144C303.0 144 303.0 198 393.9 198C484.84999999999997 198 484.84999999999997 90 575.8 90C636.4 90 636.4 156 697.0 156C787.9 156 787.9 48 878.8 48C939.4 48 939.4 21 1000.0 21"/>
+                                </svg>
+                                <div><span style="left:0.0%">0초</span><span style="left:30.3%">10초</span><span style="left:60.6%">20초</span><span style="left:90.9%">30초</span></div>
+                            </figure>
+                            <ul class="brief-rows">
+                                <li class="head"><span>느끼게 할 것</span><span>이유</span></li>
+                                <li><b>도입</b><p>“나도 아는 순간이다”</p><p>설명 없이 아는 동작부터 보여야 넘기지 않습니다.</p></li>
+                                <li><b>전개</b><p>빨라지다가 숨을 고르는 느낌</p><p>긴장이 풀리는 순간에 본 것이 오래 남습니다.</p></li>
+                                <li><b>마무리</b><p>“저대로 입고 나가고 싶다”</p><p>운동이 끝난 뒤의 모습으로 옷의 쓰임을 넓힙니다.</p></li>
+                            </ul>
+                            <h3>장면을 고른 기준</h3>
+                            <ul class="brief-say">
+                                <li><b>치는 순간이 보이는가</b>공을 기다리는 장면보다 맞는 장면을 남깁니다.</li>
+                                <li><b>한 화면에 볼 것이 하나인가</b>옷이 나올 때는 옷만, 라켓이 나올 때는 라켓만 봅니다.</li>
+                                <li class=no><b>점수와 승패</b>이기는 이야기가 되면 제품이 뒤로 밀립니다.</li>
+                                <li class=no><b>얼굴을 가까이 잡은 표정</b>사람보다 입은 옷이 기억나야 합니다.</li>
+                            </ul>
+                        </div>
+                        <div class="tab-pane" id="briefPane4" role="tabpanel" aria-labelledby="briefTab4" tabindex="0">
+                            <h3>화면, 글자, 소리의 약속</h3>
+                            <ul class="brief-rows">
+                                <li class="head"><span>약속</span><span>피할 것</span></li>
+                                <li><b>화면</b><p>경기는 움직임, 제품은 멈춤</p><p>경기와 제품을 같은 속도로 보여 주기</p></li>
+                                <li><b>글자</b><p>한 번에 한 단어, 두 박자 안에 읽히게</p><p>기능을 문장으로 길게 설명하기</p></li>
+                                <li><b>소리</b><p>소리를 꺼도 뜻이 통하게</p><p>말로만 전하는 정보</p></li>
+                            </ul>
+                            <h3>실제 광고로 만든다면 필요한 준비</h3>
+                            <p class="brief-note">개인 작업에서는 제품 장면에 AI 이미지를 썼습니다. 실제 광고라면 아래처럼 바꿉니다.</p>
+                            <ol class="brief-steps" style="--n:4">
+                                <li><i style=--c:#bcab97></i><b>제품 받기</b><p>판매할 옷과 가방을 색상별로 받아 실제 모습으로 찍습니다.</p></li>
+                                <li><i style=--c:#bcab97></i><b>사람 정하기</b><p>실력이 다른 동호인을 함께 섭외해 특정 선수만의 옷으로 보이지 않게 합니다.</p></li>
+                                <li><i style=--c:#0b0a0a></i><b>하루에 두 곳</b><p>오전에는 체육관에서 경기를, 오후에는 단색 배경에서 제품을 찍습니다.</p></li>
+                                <li><i style=--c:#c72c42></i><b>세로도 함께</b><p>처음부터 세로 화면에 잘릴 곳을 비워 두고 찍습니다.</p></li>
+                            </ol>
+                            <h3>미리 살필 위험</h3>
+                            <ul class="brief-rows">
+                                <li class="head"><span>걱정</span><span>대비</span></li>
+                                <li><b>찍힌 사람</b><p>뒤쪽 코트의 다른 사람이 나옵니다.</p><p>체육관과 출연자에게 미리 동의를 받습니다.</p></li>
+                                <li><b>제품 모습</b><p>영상 속 색이 실제 옷과 달라 보입니다.</p><p>색 견본을 함께 찍어 편집에서 맞춥니다.</p></li>
+                                <li><b>음악</b><p>광고에 쓸 수 없는 곡일 수 있습니다.</p><p>상업용으로 쓸 수 있는지 먼저 확인합니다.</p></li>
+                            </ul>
+                        </div>
+                        <div class="tab-pane" id="briefPane5" role="tabpanel" aria-labelledby="briefTab5" tabindex="0">
+                            <h3>길이마다 맡은 일</h3>
+                            <p class="brief-note">33초 영상은 완성본이고, 15초와 6초는 배포할 때 새로 나눌 계획입니다.</p>
+                            <ul class="brief-rows">
+                                <li class="head"><span>올릴 곳</span><span>맡은 일</span></li>
+                                <li><b>33초 가로</b><p>유튜브, 브랜드 홈페이지</p><p>브랜드의 분위기를 처음부터 끝까지 보여 줍니다.</p></li>
+                                <li><b>15초 세로</b><p>인스타그램 릴스, 유튜브 쇼츠</p><p>옷 한 벌만 골라 상품 페이지로 잇습니다.</p></li>
+                                <li><b>6초</b><p>유튜브 짧은 광고</p><p>치는 순간과 이름만 남깁니다.</p></li>
+                                <li><b>소리 없는 반복 영상</b><p>매장과 대회장 화면</p><p>지나가며 봐도 옷이 보이게 합니다.</p></li>
+                            </ul>
+                            <h3>올리는 순서</h3>
+                            <ol class="brief-steps" style="--n:3">
+                                <li><i style=--c:#bcab97></i><b>먼저 궁금하게</b><p>6초 영상으로 치는 순간과 이름만 보여 줍니다.</p></li>
+                                <li><i style=--c:#0b0a0a></i><b>크게 알리기</b><p>33초 영상을 올리고 같은 날 상품 페이지를 엽니다.</p></li>
+                                <li><i style=--c:#c72c42></i><b>이어 가기</b><p>15초 영상을 옷마다 하나씩 나눠 올리고, 클럽 사람들이 입은 사진을 모읍니다.</p></li>
+                            </ol>
+                            <h3>확인할 숫자 (KPI)</h3>
+                            <p class="brief-note">아직 배포한 영상이 아니어서 성과 숫자는 없습니다. 첫 주 기록을 기준선으로 삼아 목표를 정합니다.</p>
+                            <ul class="brief-rows">
+                                <li class="head"><span>보는 지표</span><span>바꿀 곳</span></li>
+                                <li><b>눈길을 끌었나</b><p>3초 넘게 본 비율</p><p>첫 장면을 다른 동작으로 바꿉니다.</p></li>
+                                <li><b>끝까지 봤나</b><p>끝까지 본 비율, 많이 나간 시점</p><p>나간 시점의 장면을 줄이거나 순서를 바꿉니다.</p></li>
+                                <li><b>이름이 남았나</b><p>브랜드 이름 검색 수</p><p>이름이 처음 나오는 때를 앞당깁니다.</p></li>
+                                <li><b>제품을 보러 갔나</b><p>상품 페이지로 간 비율</p><p>마지막 장면에 옷 이름과 볼 곳을 적습니다.</p></li>
+                            </ul>
+                            <p class="brief-big">첫 비교 실험은 하나만 합니다. 첫 3초를 경기로 시작한 영상과 유니폼으로 시작한 영상 가운데 어느 쪽을 더 오래 보는지 봅니다.</p>
+                        </div>
+                    </div>
+                <button type="button" class="brief-btn brief-strokus-close" data-bs-toggle="collapse" data-bs-target="#brief" aria-expanded="false" aria-controls="brief"><i class="bi bi-plus-lg when-closed" aria-hidden="true"></i><i class="bi bi-dash-lg when-open" aria-hidden="true"></i><span>영상 기획 <span class="when-closed">보기</span><span class="when-open">접기</span></span></button>
+                </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 기획 ========== -->
+        <section class="plan">
+            <div class="container">
+                <div class="row g-5">
+                    <div class="col-lg-6"><h2>빠른 경기 뒤에<br>제품이 남도록</h2></div>
+                    <div class="col-lg-6">
+                        <p>스포츠 광고는 빠른 경기 장면에 제품이 묻히기 쉽습니다. 다 보고 난 뒤 제품이 기억나는 광고를 만들려 했습니다.</p>
+                        <p>보는 사람은 유니폼과 가방까지 신경&nbsp;써서 고르는 배드민턴 동호인입니다. 직접 운동하며 찍은 경기는 속도감을 만드는 데만 쓰고, 기억해야 할 장면은 단색 배경의 제품으로 채웠습니다.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 랠리: 네트를 사이에 두고 경기와 제품이 오갑니다 ========== -->
+        <section class="rally" id="rally">
+            <div class="container">
+                <div class="court" id="court"><i class="shuttle" aria-hidden="true"></i><h2>랠리처럼 오가는 경기와 제품</h2></div>
+            </div>
+        </section>
+
+        <!-- ========== 앞과 뒤 ========== -->
+        <section class="pair" id="pair">
+            <img id="pairImg" src="images/uni.webp" width="1920" height="1080" alt="화이트 유니폼의 앞모습과 뒷모습">
+            <div class="container">
+                <h2>앞과 뒤를<br>한 화면에</h2>
+                <div class="btn-group" role="group" aria-label="유니폼 색">
+                    <button type="button" class="btn active" aria-pressed="true">화이트</button>
+                    <button type="button" class="btn" aria-pressed="false">라벤더</button>
+                </div>
+                <p id="pairText" aria-live="polite">소매와 옆선의 블루 그라데이션</p>
+            </div>
+        </section>
+
+        <!-- ========== 여섯 가지 옷 ========== -->
+        <section class="lineup" id="lineup">
+            <div class="container">
+                <h2>여섯 가지 스타일</h2>
+                <div class="step">
+                    <button type="button" id="prev" aria-label="이전 옷"><i class="bi bi-arrow-left" aria-hidden="true"></i></button>
+                    <button type="button" id="next" aria-label="다음 옷"><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+                </div>
+            </div>
+            <div class="rail swiper" id="rail" role="region" aria-label="옆으로 넘겨 보는 옷 여섯 벌">
+                <div class="swiper-wrapper">
+                    <figure class="swiper-slide"><img src="images/m1.webp" alt="배색 집업을 입은 모델" loading="lazy"><figcaption>배색 집업</figcaption></figure>
+                    <figure class="swiper-slide"><img src="images/m3.webp" alt="화이트 유니폼을 입은 모델" loading="lazy"><figcaption>유니폼 화이트</figcaption></figure>
+                    <figure class="swiper-slide"><img src="images/m4.webp" alt="라벤더 유니폼을 입은 모델" loading="lazy"><figcaption>유니폼 라벤더</figcaption></figure>
+                    <figure class="swiper-slide"><img src="images/m6.webp" alt="핑크 집업을 입고 가방을 멘 모델" loading="lazy"><figcaption>핑크 집업</figcaption></figure>
+                    <figure class="swiper-slide"><img src="images/m2.webp" alt="검은 티셔츠를 입은 모델" loading="lazy"><figcaption>데일리 블랙</figcaption></figure>
+                    <figure class="swiper-slide"><img src="images/m5.webp" alt="흰 티셔츠를 입고 돌아선 모델" loading="lazy"><figcaption>데일리 화이트</figcaption></figure>
+                </div>
+                <div class="meter"></div>
+            </div>
+        </section>
+
+        <!-- ========== 장비 ========== -->
+        <section class="gear">
+            <div class="container">
+                <h2>옷과 함께 기억되는 장비</h2>
+                <div class="row row-cols-2 row-cols-md-4 g-2 g-md-3">
+                    <figure class="col"><img src="images/rack.webp" alt="검은 배경의 라켓" loading="lazy"><figcaption>라켓</figcaption></figure>
+                    <figure class="col"><img src="images/b3.webp" alt="은색 라켓 가방" loading="lazy"><figcaption>라켓 가방</figcaption></figure>
+                    <figure class="col"><img src="images/b2.webp" alt="회색과 검은색 보스턴백" loading="lazy"><figcaption>보스턴백</figcaption></figure>
+                    <figure class="col"><img src="images/b1.webp" alt="검은색과 아이보리색 토트백" loading="lazy"><figcaption>토트백</figcaption></figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 모션: 손으로 밀어 보는 네 장면 ========== -->
+        <section class="motion" id="motion">
+            <div class="container">
+                <h2>손으로 밀어 보는 모션</h2>
+                <p>영상에 쓴 After Effects 효과를 원본 사진으로 다시 움직여 봅니다. 막대를 천천히 밀어 보세요.</p>
+                <div id="flips"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========== 색 ========== -->
+    <section class="colors" id="colors" aria-label="영상에 쓴 색"></section>
+
+    <footer>
+        <div class="container">
+            <!-- 작업을 마치고: 모든 작품 페이지가 같은 모양입니다 (css/menu.css) -->
+            <div class="done">
+                <div>
+                    <h2>작업을 마치고</h2>
+                    <p><span class="sentence">직접 운동하며 찍은 경기로 속도감을 만들었습니다.</span> <span class="sentence">기억해야 할 장면은 단색 배경의 제품으로 채웠습니다.</span></p>
+                </div>
+                <dl>
+                    <div><dt>작업</dt><dd>개인 프로젝트</dd></div>
+                    <div><dt>맡은 일</dt><dd>기획, 촬영, 편집, 자막, 모션그래픽</dd></div>
+                    <div><dt>도구</dt><dd>After Effects, AI 이미지</dd></div>
+                    <div><dt>형식</dt><dd>가로 16:9, 33초</dd></div>
+                </dl>
+            </div>
+            <a class="btn" href="../../../index.html#video"><i class="bi bi-arrow-left" aria-hidden="true"></i> 포트폴리오로 돌아가기</a>
+        </div>
+    </footer>
+
+
+    <!-- ========== 오른쪽 아래를 따라다니는 페이지 메뉴 (css/menu.css, js/menu.js) ========== -->
+    <div class="pm pm-hide pm-net" data-after=".plan">
+        <nav id="pmList" aria-label="페이지 메뉴"><ul>
+                <li><a href="#rally">랠리</a></li>
+                <li><a href="#lineup">옷</a></li>
+                <li><a href="#motion">모션</a></li>
+                <li class="pm-home"><a href="../../../index.html">포트폴리오</a></li>
+        </ul></nav>
+        <div class="pm-foot">
+            <button type="button" class="pm-now" aria-expanded="false" aria-controls="pmList"><span>메뉴</span><i class="bi bi-list" aria-hidden="true"></i></button>
+            <button type="button" id="topBtn" aria-label="맨 위로"><i class="bi bi-arrow-up" aria-hidden="true"></i></button>
+        </div>
+    </div>
+
+    <script src="../../../js/bootstrap.bundle.min.js"></script>
+    <script src="../../../vendor/swiper/swiper-bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    <script src="../../../js/more.js"></script>
+    <script src="../../../js/menu.js"></script>
+</body>
+
+</html>

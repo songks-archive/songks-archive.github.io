@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>슬로운 콤부차 카드뉴스 | 송경서</title>
+    <meta name="author" content="송경서">
+    <meta name="description" content="집에서 만드는 콤부차 키트를 소개한 인스타그램 카드뉴스 포트폴리오입니다. 온도를 내려 보고 날짜를 움직이며 16일의 발효 기록을 따라가고, 여덟 장의 카드를 넘겨 봅니다.">
+    <meta name="keywords" content="송경서, html,css, 영상, 콤부차카드뉴스">
+    <meta name="robots" content="noindex, nofollow">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="icon" href="../../../images/fav-48.png" sizes="48x48" type="image/png">
+    <link rel="icon" href="../../../images/fav.svg" sizes="any" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../../../images/fav-180.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Great+Vibes&family=IBM+Plex+Sans+KR:wght@400;700&display=swap">
+    <!-- 부트스트랩 5, 부트스트랩 아이콘, 내가 쓴 CSS 순서 -->
+    <link rel="stylesheet" href="../../../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../../../css/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../../../vendor/swiper/swiper-bundle.min.css">
+    <link rel="stylesheet" href="css/app.css">
+    <!-- 모든 작업 페이지 공통 헤더와 메뉴 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="../../../css/menu.css">
+</head>
+
+<body>
+    <!-- ========== 포트폴리오 헤더 (모든 페이지 공통, css/menu.css) ========== -->
+    <header class="sh">
+        <div>
+            <a class="sh-me" href="../../../index.html" lang="en">Song KyeongSeo</a>
+            <nav aria-label="포트폴리오 메뉴"><ul lang="en">
+                <li><a href="../../../index.html#home">Home</a></li>
+                <li><a href="../../../index.html#branding">Branding</a></li>
+                <li><a href="../../../index.html#video">Film</a></li>
+                <li><a href="../../../index.html#graphic" aria-current="true">Graphic</a></li>
+                <li><a href="../../../index.html#uiux">App &amp; Web</a></li>
+                <li><a href="../../../index.html#about">About</a></li>
+                <li><a href="../../../index.html#contact">Contact</a></li>
+            </ul></nav>
+        </div>
+    </header>
+
+    <!-- ========== 메뉴 ========== -->
+
+    <main id="top">
+        <!-- ========== 첫 화면 ========== -->
+        <section class="hero">
+            <div class="bubbles" id="bubbles" aria-hidden="true"></div>
+            <div class="container">
+                <div class="word" aria-hidden="true">SLOW<span>&amp; Healthy</span></div>
+                <img src="images/glass.webp" alt="얼음을 넣은 분홍빛 콤부차 한 잔">
+                <div class="intro">
+                    <h1>카페 콤부차,<br>이제 집에서</h1>
+                    <p>콤부차 만들기 키트를 소개하는 인스타그램 카드뉴스입니다. 16일 동안 직접 만들고 찍었습니다.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 기획 ========== -->
+        <section id="plan">
+            <div class="container">
+                <h2>어려워 보여서<br>시작하지 못하는 사람에게</h2>
+                <div class="row gy-4">
+                    <p class="col-md-5">카페에서 콤부차를 사 마시다가 직접 만들어 보고 싶어진 사람. 하지만 발효라는 말이 어렵게 들립니다.</p>
+                    <p class="col-md-5 offset-md-1">그래서 구성, 재료, 순서, 온도, 후기를 한 장에 하나씩만 담았습니다. 한 장을 넘길 때마다 걱정이 하나씩 줄어듭니다.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 여덟 장 ========== -->
+        <section id="cards">
+            <div class="container"><h2>관심에서 행동까지, 여덟 장</h2></div>
+            <div class="reel swiper" id="reel" role="group" aria-label="카드뉴스 여덟 장. 옆으로 넘겨 봅니다">
+                <div class="swiper-wrapper"></div>
+            </div>
+            <div class="container move">
+                <button type="button" id="prev" aria-label="이전 카드"><i class="bi bi-arrow-left" aria-hidden="true"></i></button>
+                <button type="button" id="next" aria-label="다음 카드"><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+                <span>카드를 누르면 크게 보입니다</span>
+            </div>
+        </section>
+
+        <!-- ========== 온도 ========== -->
+        <section id="heat">
+            <div class="thermo"><img src="images/thermo.webp" alt="발효병에 붙인 온도 스티커" loading="lazy"><i id="line"></i></div>
+            <div class="talk">
+                <div class="num"><output id="deg" for="temp">38</output><span>°C</span></div>
+                <h2 id="heatTitle"></h2>
+                <p id="heatText" aria-live="polite"></p>
+                <label for="temp">온도를 내려 보세요</label>
+                <input type="range" class="form-range" id="temp" min="10" max="40" value="38">
+                <p class="why">카드에서는 가장 중요한 숫자 하나만 크게 두었습니다. 직접 찍은 온도 스티커 사진이 그 숫자를 증명합니다.</p>
+            </div>
+        </section>
+
+        <!-- ========== 여섯 단계 ========== -->
+        <section id="steps">
+            <div class="container">
+                <h2>설명은 한 줄,<br>나머지는 사진으로</h2>
+                <div class="row row-cols-2 row-cols-md-3 g-3 g-lg-4" id="six"></div>
+            </div>
+        </section>
+
+        <!-- ========== 16일의 일기 ========== -->
+        <section id="diary">
+            <div class="container">
+                <div class="row align-items-center gy-5">
+                    <div class="col-md-5">
+                        <div class="jar" id="jar">
+                            <img src="images/d1.webp" alt="천을 덮은 발효병"><img src="images/d2.webp" alt="오미자를 넣은 병"><img src="images/d3.webp" alt="완성한 콤부차">
+                        </div>
+                    </div>
+                    <div class="col-md-6 offset-md-1">
+                        <div class="date" id="date"></div>
+                        <h2 id="dayTitle"></h2>
+                        <p id="dayText" aria-live="polite"></p>
+                        <label for="day">날짜를 움직여 보세요</label>
+                        <input type="range" class="form-range" id="day" min="10" max="26" value="10">
+                        <div class="ends"><span>7월 10일</span><span>7월 26일</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 피드 ========== -->
+        <section id="feed">
+            <div class="container">
+                <h2>피드에 올린다면</h2>
+                <p>인스타그램 게시를 가정해 만든 목업입니다.</p>
+                <div class="phones swiper" id="phones" role="region" aria-label="피드 목업 세 장">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide"><img src="images/m1.webp" alt="휴대폰에 뜬 첫 장" draggable="false"></div>
+                        <div class="swiper-slide"><img src="images/m2.webp" alt="옆으로 이어지는 여덟 장" draggable="false"></div>
+                        <div class="swiper-slide"><img src="images/m3.webp" alt="한 장씩 모아 본 피드" draggable="false"></div>
+                    </div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="row gy-5 gx-lg-5 align-items-center">
+                <div class="col-lg-5">
+                    <p class="script">Let's make Kombucha</p>
+                </div>
+                <!-- 다음 카드뉴스: 누르면 타이난 카드뉴스로 갑니다 -->
+                <div class="col-lg-7">
+                    <a class="next" style="--next: #ffc02e; --next-ink: #1d1405" href="../타이난카드뉴스/타이난카드뉴스.html">
+                        <span class="next-cards">
+                            <img src="../타이난카드뉴스/images/f3.webp" width="900" height="1125" alt="" loading="lazy">
+                            <img src="../타이난카드뉴스/images/h1.webp" width="900" height="1125" alt="" loading="lazy">
+                            <img src="../타이난카드뉴스/images/f1.webp" width="900" height="1125" alt="타이난 맛집 카드뉴스 표지" loading="lazy">
+                        </span>
+                        <span class="next-text">다음 카드뉴스<strong>타이난, 맛으로 여행하다</strong><i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+                    </a>
+                </div>
+            </div>
+            <!-- 작업을 마치고: 모든 작품 페이지가 같은 모양입니다 (css/menu.css) -->
+            <div class="done">
+                <div>
+                    <h2>작업을 마치고</h2>
+                    <p><span class="sentence">16일 동안 직접 만들고 찍어 여덟 장에 담았습니다.</span> <span class="sentence">한 장에 하나씩만 담아, 처음 하는 사람도 순서대로 따라가게 했습니다.</span></p>
+                </div>
+                <dl>
+                    <div><dt>작업</dt><dd>개인 프로젝트</dd></div>
+                    <div><dt>맡은 일</dt><dd>사진 촬영, 보정, 편집 디자인</dd></div>
+                    <div><dt>도구</dt><dd>Photoshop, AI(기획 정리)</dd></div>
+                    <div><dt>형식</dt><dd>인스타그램 카드뉴스 8장</dd></div>
+                </dl>
+            </div>
+            <a class="btn" href="../../../index.html#graphic"><i class="bi bi-arrow-left" aria-hidden="true"></i> 포트폴리오로 돌아가기</a>
+        </div>
+    </footer>
+
+    <!-- 크게 보기: 부트스트랩 modal -->
+    <div class="modal fade" id="big" tabindex="-1" aria-label="카드 크게 보기" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content"><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="닫기"></button><img id="bigImg" src="images/card1.webp" alt=""></div>
+        </div>
+    </div>
+
+
+    <!-- ========== 오른쪽 아래를 따라다니는 페이지 메뉴 (css/menu.css, js/menu.js) ========== -->
+    <div class="pm pm-hide pm-bottle" data-after="#plan">
+        <nav id="pmList" aria-label="페이지 메뉴"><ul>
+                <li><a href="#cards">여덟 장</a></li>
+                <li><a href="#heat">온도</a></li>
+                <li><a href="#diary">일기</a></li>
+                <li><a href="#feed">목업</a></li>
+                <li class="pm-home"><a href="../../../index.html">포트폴리오</a></li>
+        </ul></nav>
+        <div class="pm-foot">
+            <button type="button" class="pm-now" aria-expanded="false" aria-controls="pmList"><span>메뉴</span><i class="bi bi-list" aria-hidden="true"></i></button>
+            <button type="button" id="topBtn" aria-label="맨 위로"><i class="bi bi-arrow-up" aria-hidden="true"></i></button>
+        </div>
+    </div>
+
+    <script src="../../../js/bootstrap.bundle.min.js"></script>
+    <script src="../../../vendor/swiper/swiper-bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    <script src="../../../js/menu.js"></script>
+</body>
+
+</html>

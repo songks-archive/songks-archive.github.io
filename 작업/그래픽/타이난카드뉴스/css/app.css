@@ -1,0 +1,504 @@
+/* 타이난: 등불 골목과 여행 카드 */
+:root {
+    --yellow: #ffc02e;
+    --red: #c8231c;
+    --ink: #1d1405;
+    --sky: #cfe0ee;
+    --point: var(--red);
+    --top-bg: var(--red);
+    --top-ink: #fff;
+    --gap: clamp(90px, 11vw, 160px);
+    --title: "Gasoek One", "Noto Sans KR", sans-serif;
+}
+
+body {
+    background: #fff;
+    color: var(--ink);
+    font: clamp(16px, 15.08px + 0.26vw, 20px)/1.8 "Noto Sans KR", sans-serif;
+}
+
+section {
+    padding-block: var(--gap);
+}
+
+h1 {
+    font-family: var(--title);
+    font-weight: 400;
+}
+
+h2 {
+    margin-bottom: 26px;
+    font-size: clamp(31px, 4.4vw, 56px);
+    font-weight: 900;
+    letter-spacing: -.04em;
+    line-height: 1.25;
+}
+
+/* ========== 첫 화면 ========== */
+.hero {
+    position: relative;
+    display: grid;
+    align-items: end;
+    min-height: min(calc(100svh - var(--site-h)), 61vw, 880px);
+    padding: 222px 0 80px;
+    overflow: hidden;
+    background: var(--yellow);
+}
+
+.hero .container {
+    position: relative;
+}
+
+h1 {
+    margin: 0;
+    color: var(--red);
+    font-size: clamp(42px, min(6.1vw, 13vh), 86px);
+    line-height: 1.14;
+}
+
+.hero p {
+    max-width: 23em;
+    margin: 26px 0 0;
+    font-size: clamp(16px, 14.62px + 0.38vw, 22px);
+    font-weight: 500;
+}
+
+.lamps {
+    position: absolute;
+    inset: 0;
+}
+
+/* 등불처럼 줄에 걸린 카드 */
+.hang {
+    position: absolute;
+    top: 0;
+    right: 3vw;
+    display: flex;
+    gap: 1.6vw;
+}
+
+.hang div {
+    --w: min(14.4vw, 27svh);
+    width: var(--w);
+    transform-origin: 50% 0;
+    animation: swing 4s ease-in-out infinite alternate;
+}
+
+.hang div:nth-child(1) { --line: 90px; }
+.hang div:nth-child(2) { --line: 34px; animation-duration: 4.8s; }
+.hang div:nth-child(3) { --line: 124px; animation-duration: 4.4s; }
+
+.hang img {
+    display: block;
+    height: auto;
+    box-shadow: 0 8px 20px #0003;
+}
+
+/* 줄 */
+.hang div::before {
+    content: "";
+    display: block;
+    width: 2px;
+    height: var(--line);
+    margin: auto;
+    background: var(--ink);
+}
+
+.hang img + img {
+    margin-top: 24px;
+}
+
+@keyframes swing {
+    from { transform: rotate(-1.2deg); }
+    to { transform: rotate(1.2deg); }
+}
+
+/* 태블릿과 PC: 등불은 제목 위에만, 오른쪽은 카드 자리 */
+@media (min-width: 768px) {
+    .lamp:nth-child(4) { left: 41%; }
+    .lamp:nth-child(n + 5) { display: none; }
+}
+
+/* 태블릿: 카드를 아래로 내리지 않고 오른쪽에서 작게 보여 줍니다 */
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .hero { padding: 200px 0 60px; }
+    .hero p { max-width: 40vw; }
+    .hang div { --w: 15.4vw; }
+    .hang div:nth-child(1) { --line: 120px; }
+    .hang div:nth-child(2) { --line: 64px; }
+    .hang div:nth-child(3) { --line: 154px; }
+    .lamp:nth-child(4) { left: 38%; }
+}
+
+/* 휴대폰: 카드는 바로 아래에서 넘겨 보므로 첫 화면에서는 뺍니다 */
+@media (max-width: 767.98px) {
+    .hero { padding-bottom: 56px; }
+    .hang { display: none; }
+}
+
+.lamp {
+    position: absolute;
+    top: 0;
+    left: var(--x);
+    width: var(--s);
+    transform-origin: 50% 0;
+    animation: sway var(--t) ease-in-out infinite alternate;
+}
+
+/* 줄 */
+.lamp::before {
+    content: "";
+    display: block;
+    width: 2px;
+    height: var(--y);
+    margin: auto;
+    background: var(--ink);
+}
+
+/* 등 */
+.lamp i {
+    position: relative;
+    display: block;
+    height: calc(var(--s) * .82);
+    border: solid var(--ink);
+    border-width: 5px 0;
+    border-radius: 42%;
+    background: repeating-linear-gradient(90deg, #0000 0 15%, #0002 15% 17%), var(--c);
+}
+
+/* 술 */
+.lamp i::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: 22%;
+    height: 44%;
+    margin: 5px 0 0 -11%;
+    background: repeating-linear-gradient(90deg, var(--c) 0 3px, #0000 3px 5px);
+}
+
+@keyframes sway {
+    from { transform: rotate(-5deg); }
+    to { transform: rotate(5deg); }
+}
+
+/* ========== 카드 뭉치 ========== */
+#deck {
+    background: var(--red);
+    color: #fff;
+    overflow: hidden;
+}
+
+.pile {
+    position: relative;
+    width: min(100%, 440px);
+    aspect-ratio: 4 / 5;
+    margin: auto;
+    cursor: grab;
+    touch-action: pan-y;
+}
+
+.pile img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    box-shadow: 0 8px 26px #0005;
+    transition: transform .45s cubic-bezier(.2, .8, .3, 1);
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.pile.drag img {
+    transition: none;
+}
+
+.btn-group .btn {
+    padding: 11px 24px;
+    border: 2px solid #fff;
+    border-radius: 0;
+    color: #fff;
+    font-size: clamp(16px, 15.08px + 0.26vw, 20px);
+    font-weight: 700;
+}
+
+.btn-group .btn:hover {
+    background: #fff2;
+    color: #fff;
+}
+
+.btn-group .btn.active {
+    border-color: var(--yellow);
+    background: var(--yellow);
+    color: var(--ink);
+}
+
+.note {
+    min-height: 150px;
+    margin-top: 32px;
+}
+
+.note b {
+    font-size: clamp(23px, 21.15px + 0.51vw, 31px);
+}
+
+.note p {
+    max-width: 26em;
+}
+
+.move {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-size: clamp(16px, 14.62px + 0.38vw, 22px);
+}
+
+.move button {
+    width: 56px;
+    height: 56px;
+    border: 0;
+    background: #fff;
+    color: var(--ink);
+    font-size: clamp(22px, 20.38px + 0.45vw, 29px);
+}
+
+.move button:hover {
+    background: var(--yellow);
+}
+
+/* ========== 기획 ========== */
+#plan {
+    background: var(--sky);
+}
+
+#plan .row {
+    margin-top: 0;
+}
+
+#plan .bi {
+    color: var(--red);
+    font-size: clamp(36px, 33.23px + 0.77vw, 48px);
+}
+
+h3 {
+    font-size: clamp(20px, 18.62px + 0.38vw, 26px);
+    font-weight: 700;
+}
+
+/* ========== 정보 틀 ========== */
+.sample {
+    position: relative;
+    max-width: 480px;
+    margin: auto;
+    box-shadow: 0 14px 50px #1d140533;
+}
+
+.sample img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.spot {
+    position: absolute;
+    top: var(--top);
+    left: 3%;
+    width: 94%;
+    height: var(--tall);
+    border: 5px solid var(--red);
+    transition: top .4s, height .4s;
+}
+
+.list-group {
+    --bs-list-group-border-radius: 0;
+    --bs-list-group-border-color: transparent;
+    --bs-list-group-color: var(--ink);
+}
+
+.list-group-item {
+    padding: 14px 20px;
+    text-align: left;
+}
+
+.list-group-item b {
+    display: block;
+    font-size: clamp(18px, 16.62px + 0.38vw, 24px);
+}
+
+.list-group-item:hover {
+    background: #fff3d3;
+}
+
+.list-group-item.on {
+    background: var(--yellow);
+}
+
+.shops {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 28px;
+}
+
+.shops button {
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 2px solid var(--ink);
+    border-radius: 50px;
+    background: none;
+    color: var(--ink);
+}
+
+.shops .on {
+    background: var(--ink);
+    color: #fff;
+}
+
+/* ========== 피드 ========== */
+#feed {
+    padding-bottom: 60px;
+}
+
+.phones {
+    margin-top: 44px;
+}
+
+/* PC와 태블릿: 세 장을 나란히 놓습니다 */
+.phones .swiper-wrapper {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.phones .swiper-slide {
+    width: auto;
+}
+
+.phones .swiper-pagination {
+    display: none;
+}
+
+.phones img {
+    display: block;
+    width: 100%;
+}
+
+figcaption {
+    padding: 14px 20px;
+    font-weight: 700;
+}
+
+/* 휴대폰: 옆으로 밀어서 넘깁니다 */
+@media (max-width: 767.98px) {
+    .phones { margin-top: 28px; }
+    .phones .swiper-wrapper { display: flex; }
+    .phones .swiper-slide { width: 76%; }
+    .phones figcaption { padding: 12px 0; text-align: center; }
+
+    .phones .swiper-pagination {
+        --swiper-pagination-color: var(--red);
+        --swiper-pagination-bullet-size: 10px;
+        --swiper-pagination-bullet-horizontal-gap: 6px;
+        position: static;
+        display: block;
+    }
+}
+
+footer {
+    padding: var(--gap) 0 150px;
+    background: var(--yellow);
+}
+
+footer h2 {
+    color: var(--red);
+}
+
+footer .btn {
+    margin-top: 12px;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-size: clamp(16px, 15.08px + 0.26vw, 20px);
+}
+
+/* ========== 공통 ========== */
+body {
+    word-break: keep-all;
+    overflow-x: clip;
+}
+
+body:focus {
+    outline: 0;
+}
+
+img {
+    max-width: 100%;
+}
+
+figure,
+dl,
+dd {
+    margin: 0;
+}
+
+.container {
+    max-width: 1200px;
+    padding-inline: max(4vw, 24px);
+}
+
+:focus-visible {
+    outline: 3px solid var(--point);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    html {
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ========== 작업을 마치고 ========== */
+.after {
+    background: var(--red);
+    color: #fff;
+}
+
+.after h2 {
+    margin: 0;
+    color: var(--yellow);
+    font-family: var(--title);
+    font-size: clamp(38px, 5.4vw, 76px);
+    font-weight: 400;
+}
+
+.after p {
+    margin: 0;
+    font-size: clamp(18px, 14.6px + 0.53vw, 24px);
+    font-weight: 500;
+}
+
+/* ========== PC: 문장마다 줄을 바꾸고 줄 길이를 고르게 (모바일은 그대로) ========== */
+@media (min-width: 992px) {
+    body {
+        text-wrap: balance;
+    }
+
+    .sentence {
+        display: block;
+    }
+}
+
+/* 마무리 제목: 두꺼운 글씨가 붙지 않게 간격을 둡니다 */
+footer .done h2 {
+    font-family: var(--title);
+    font-weight: 400;
+    letter-spacing: 0;
+}

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>녹두 깨찰떡 상세페이지 | 송경서</title>
+    <meta name="author" content="송경서">
+    <meta name="description" content="녹두 깨찰떡 상품 상세페이지를 소개하는 포트폴리오입니다. 휴대폰 화면을 내려 보고 장면을 하나씩 눌러 보며 고민, 해결, 매력, 크기, 먹는 법, 믿음의 순서를 보여 줍니다. 노란 녹두색과 붓 자국으로 꾸몄습니다.">
+    <meta name="keywords" content="송경서, html,css, 영상, 녹두깨찰떡">
+    <meta name="robots" content="noindex, nofollow">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="icon" href="../../../images/fav-48.png" sizes="48x48" type="image/png">
+    <link rel="icon" href="../../../images/fav.svg" sizes="any" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../../../images/fav-180.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=Noto+Sans+KR:wght@400;700&family=Noto+Serif+KR:wght@700&display=swap">
+    <!-- 부트스트랩 5, 부트스트랩 아이콘, 내가 쓴 CSS 순서 -->
+    <link rel="stylesheet" href="../../../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../../../css/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="../../../css/brief.css">
+    <!-- 모든 작업 페이지 공통 헤더와 메뉴 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="../../../css/menu.css">
+</head>
+
+<body>
+    <!-- ========== 포트폴리오 헤더 (모든 페이지 공통, css/menu.css) ========== -->
+    <header class="sh">
+        <div>
+            <a class="sh-me" href="../../../index.html" lang="en">Song KyeongSeo</a>
+            <nav aria-label="포트폴리오 메뉴"><ul lang="en">
+                <li><a href="../../../index.html#home">Home</a></li>
+                <li><a href="../../../index.html#branding">Branding</a></li>
+                <li><a href="../../../index.html#video">Film</a></li>
+                <li><a href="../../../index.html#graphic" aria-current="true">Graphic</a></li>
+                <li><a href="../../../index.html#uiux">App &amp; Web</a></li>
+                <li><a href="../../../index.html#about">About</a></li>
+                <li><a href="../../../index.html#contact">Contact</a></li>
+            </ul></nav>
+        </div>
+    </header>
+
+    <!-- ========== 메뉴 ========== -->
+
+    <main id="top">
+        <!-- ========== 첫 화면: 넘겨 보는 상세페이지 ========== -->
+        <section class="hero">
+            <img class="leaf" src="images/leaf.webp" alt="">
+            <div class="container">
+                <div class="row align-items-center gy-4">
+                    <div class="col-md-7">
+                        <h1>스크롤할수록<br>먹고 싶어지는<br>녹두 깨찰떡</h1>
+                        <p>1965년부터 이어온 떡집의 상품을 주제로 만든 개인 작업입니다.</p>
+                        <button type="button" class="btn btn-tteok" data-bs-toggle="modal" data-bs-target="#full"><i class="bi bi-phone" aria-hidden="true"></i> 상세페이지 전체 보기</button>
+                        <div><button type="button" class="brief-btn brief-tteok-btn" data-bs-toggle="collapse" data-bs-target="#brief" aria-expanded="false" aria-controls="brief"><i class="bi bi-plus-lg when-closed" aria-hidden="true"></i><i class="bi bi-dash-lg when-open" aria-hidden="true"></i><span>상세 기획 <span class="when-closed">보기</span><span class="when-open">접기</span></span></button></div>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="phone"><div class="screen"><div class="strip" id="strip">
+                            <img src="images/page1.webp" width="860" height="3471" alt="상세페이지 첫 부분: 대표 사진, 고민과 해결">
+                            <img src="images/page2.webp" width="860" height="2598" alt="상세페이지 가운데: 매력, 크기, 먹는 법">
+                            <img src="images/page3.webp" width="860" height="2136" alt="상세페이지 끝 부분: 가게 이야기와 제품 정보">
+                        </div></div></div>
+                        <label class="turn"><i class="bi bi-arrow-down-up" aria-hidden="true"></i> 상세페이지 내려 보기
+                            <input type="range" class="form-range" id="turn" min="0" max="100" step="0.1" value="0">
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 첫 화면의 버튼으로 여는 상세 기획서 (css/brief.css) ========== -->
+        <section class="planbook">
+            <div class="container">
+                <div class="collapse brief-fold" id="brief">
+                    <div class="brief brief-tteok">
+                        <h2 class="brief-line">사진에 끌려 들어와, 안심하고 주문하게</h2>
+                        <p class="brief-why">처음 보는 떡집에서도 망설임 없이 주문하게 만드는 상세페이지 기획입니다. 누가 어떤 마음으로 들어오는지부터, 올린 뒤 무엇을 고칠지까지 정리했습니다.</p>
+                        <div class="brief-tabs" role="tablist" aria-label="상세 기획서 차례">
+                            <button type="button" role="tab" id="briefTab1" class="active" data-bs-toggle="tab" data-bs-target="#briefPane1" aria-controls="briefPane1" aria-selected="true">시장</button>
+                            <button type="button" role="tab" id="briefTab2" class="" data-bs-toggle="tab" data-bs-target="#briefPane2" aria-controls="briefPane2" aria-selected="false" tabindex=-1>손님</button>
+                            <button type="button" role="tab" id="briefTab3" class="" data-bs-toggle="tab" data-bs-target="#briefPane3" aria-controls="briefPane3" aria-selected="false" tabindex=-1>화면</button>
+                            <button type="button" role="tab" id="briefTab4" class="" data-bs-toggle="tab" data-bs-target="#briefPane4" aria-controls="briefPane4" aria-selected="false" tabindex=-1>판매</button>
+                            <button type="button" role="tab" id="briefTab5" class="" data-bs-toggle="tab" data-bs-target="#briefPane5" aria-controls="briefPane5" aria-selected="false" tabindex=-1>확인</button>
+                        </div>
+                        <div class="tab-content">
+                            <div class="tab-pane active" id="briefPane1" role="tabpanel" aria-labelledby="briefTab1" tabindex="0">
+                                <h3>떡을 인터넷으로 살 때의 걱정</h3>
+                                <p class="brief-note">기획 단계에서 세운 가설입니다. 실제로 판매한다면 문의와 후기로 확인합니다.</p>
+                                <ul class="brief-rows">
+                                    <li class="head"><span>속마음</span><span>페이지가 할 일</span></li>
+                                    <li><b>굳을까 봐</b><p>받았을 때 딱딱하면 어쩌나 합니다.</p><p>받은 날의 상태와 보관법을 함께 알려 줍니다.</p></li>
+                                    <li><b>양을 몰라서</b><p>몇 명이 먹을 만큼인지 모릅니다.</p><p>무게만 적지 않고 조각 수로도 보여 줍니다.</p></li>
+                                    <li><b>처음 보는 곳이라</b><p>먹어 본 적 없는 가게입니다.</p><p>실제 매장 모습을 보여 줍니다.</p></li>
+                                </ul>
+                                <h3>함께 비교되는 상품</h3>
+                                <ul class="brief-rows">
+                                    <li class="head"><span>손님이 고르는 까닭</span><span>우리가 내세울 점</span></li>
+                                    <li><b>빵과 구움과자</b><p>커피와 어울리고 모양이 예쁩니다.</p><p>커피 옆에 놓은 떡을 보여 같은 자리에 오릅니다.</p></li>
+                                    <li><b>답례용 떡 세트</b><p>받는 사람이 누구든 무난합니다.</p><p>한 가지 맛을 또렷하게 기억하게 합니다.</p></li>
+                                    <li><b>동네 떡집</b><p>바로 사서 바로 먹습니다.</p><p>멀리 사는 사람도 주문할 수 있습니다.</p></li>
+                                </ul>
+                                <p class="brief-big">떡끼리 겨루기보다, 오늘의 간식 자리에 떡을 올려놓는 것이 먼저입니다.</p>
+                            </div>
+                            <div class="tab-pane" id="briefPane2" role="tabpanel" aria-labelledby="briefTab2" tabindex="0">
+                                <h3>누구에게 먼저 보여 줄까</h3>
+                                <ul class="brief-rows">
+                                    <li class="head"><span>사는 때</span><span>중요하게 보는 것</span></li>
+                                    <li class=first><b>부모님께 보내는 자녀</b><p>명절과 생신 앞</p><p>받는 날짜와 상자 모양</p></li>
+                                    <li><b>답례품을 찾는 사람</b><p>결혼과 돌잔치 뒤</p><p>개수, 한 사람 몫의 값, 나눠 주기 쉬운 크기</p></li>
+                                    <li><b>집에서 먹는 사람</b><p>간식이 떨어졌을 때</p><p>얼려 두고 꺼내 먹기 편한지</p></li>
+                                </ul>
+                                <h3>대표 손님 한 사람</h3>
+                                <div class="brief-person"><img src="images/coffee.webp" alt="" loading="lazy"><div><p class="brief-quote">“엄마가 좋아하실 것 같은데, 상자가 초라하면 어쩌죠?”</p><p>부모님과 떨어져 사는 40대 직장인 (가상 인물)</p><ul><li><b>보는 곳</b>점심시간에 휴대폰으로 훑어봅니다.</li><li><b>주문하는 이유</b>언제 도착하는지 바로 알 수 있습니다.</li><li><b>나가는 이유</b>배송비를 맨 끝에서야 알게 됩니다.</li></ul></div></div>
+                                <h3>주문까지의 걸음</h3>
+                                <ol class="brief-steps" style="--n:4">
+                                    <li><i style="--c:#f1c95b"></i><b>멈춘다</b><p>검색 결과에서 떡의 단면을 보고 누릅니다.</p></li>
+                                    <li><i style="--c:#7d4c26"></i><b>훑는다</b><p>글보다 사진을 먼저 빠르게 내립니다.</p></li>
+                                    <li><i style="--c:#2e211d"></i><b>따져 본다</b><p>양과 값, 도착하는 날을 확인합니다.</p></li>
+                                    <li><i style="--c:#4f2450"></i><b>주문한다</b><p>받는 사람의 주소를 적습니다.</p></li>
+                                </ol>
+                            </div>
+                            <div class="tab-pane" id="briefPane3" role="tabpanel" aria-labelledby="briefTab3" tabindex="0">
+                                <h3>한 화면에 하나씩</h3>
+                                <p class="brief-note">휴대폰으로 보는 사람을 기준으로 세운 원칙입니다.</p>
+                                <ul class="brief-rows">
+                                    <li class="head"><span>이렇게 합니다</span><span>까닭</span></li>
+                                    <li><b>글자 크기</b><p>제목만 읽어도 뜻이 통하게 합니다.</p><p>대부분 멈추지 않고 내려 봅니다.</p></li>
+                                    <li><b>사진</b><p>떡을 자른 면이 보이는 각도로 고릅니다.</p><p>속이 보여야 맛을 짐작할 수 있습니다.</p></li>
+                                    <li><b>숫자</b><p>무게와 크기는 사진 바로 아래에 둡니다.</p><p>위로 다시 올라가지 않아도 됩니다.</p></li>
+                                    <li><b>빈 곳</b><p>이야기가 바뀔 때만 넓게 비웁니다.</p><p>어디서 새로 시작하는지 알게 됩니다.</p></li>
+                                </ul>
+                                <h3>말할 것과 말하지 않을 것</h3>
+                                <ul class="brief-say">
+                                    <li><b>눈으로 확인되는 말</b>사진과 같은 화면에서 바로 맞춰 볼 수 있습니다.</li>
+                                    <li><b>불편한 안내도 먼저</b>취소가 어려운 때를 주문하기 전에 알립니다.</li>
+                                    <li class=no><b>“건강에 좋은 떡”</b>효능처럼 들리는 말은 근거 없이 쓰지 않습니다.</li>
+                                    <li class=no><b>“전국에서 가장 맛있는”</b>확인할 수 없는 순위는 적지 않습니다.</li>
+                                </ul>
+                            </div>
+                            <div class="tab-pane" id="briefPane4" role="tabpanel" aria-labelledby="briefTab4" tabindex="0">
+                                <h3>어디에서 만나게 할까</h3>
+                                <p class="brief-note">실제로 진행한 판매가 아니라, 이 상세페이지로 팔 때의 계획입니다.</p>
+                                <ul class="brief-rows">
+                                    <li class="head"><span>보여 줄 것</span><span>맡은 일</span></li>
+                                    <li><b>검색 결과</b><p>떡의 단면을 크게 담은 대표 사진</p><p>여러 상품 사이에서 손이 멈추게 합니다.</p></li>
+                                    <li><b>인스타그램</b><p>떡을 반으로 가르는 짧은 영상</p><p>맛을 궁금하게 만듭니다.</p></li>
+                                    <li><b>상자 안 카드</b><p>보관법과 다시 주문하는 주소</p><p>받은 사람이 다음 손님이 됩니다.</p></li>
+                                </ul>
+                                <h3>때에 맞춘 첫 사진</h3>
+                                <ol class="brief-steps" style="--n:3">
+                                    <li><i style="--c:#f1c95b"></i><b>명절 앞</b><p>선물 상자를 연 모습을 맨 앞에 둡니다.</p></li>
+                                    <li><i style="--c:#7d4c26"></i><b>봄과 가을</b><p>답례품으로 나눠 담은 모습을 보여 줍니다.</p></li>
+                                    <li><i style="--c:#2e211d"></i><b>평소</b><p>따뜻한 음료 곁에 놓인 한 접시로 바꿉니다.</p></li>
+                                </ol>
+                                <h3>다시 사게 하는 방법</h3>
+                                <ul class="brief-rows">
+                                    <li class="head"><span>방법</span><span>지킬 선</span></li>
+                                    <li><b>조금만 먼저</b><p>처음 온 손님을 위한 작은 꾸러미를 둡니다.</p><p>맛을 본 뒤 큰 상자를 고르게 합니다.</p></li>
+                                    <li><b>날짜를 정한 주문</b><p>명절 선물을 미리 예약받습니다.</p><p>만들 수 있는 양만큼만 받습니다.</p></li>
+                                </ul>
+                                <p class="brief-big">할인보다 도착하는 날을 앞세웁니다. 선물은 싼 것보다 제때 오는 것이 중요합니다.</p>
+                            </div>
+                            <div class="tab-pane" id="briefPane5" role="tabpanel" aria-labelledby="briefTab5" tabindex="0">
+                                <h3>올린 뒤 볼 숫자 (KPI)</h3>
+                                <p class="brief-note">판매 결과는 없습니다. 첫 한 달의 기록을 기준선으로 삼습니다.</p>
+                                <ul class="brief-rows">
+                                    <li class="head"><span>보는 지표</span><span>낮으면 바꿀 것</span></li>
+                                    <li><b>들어왔나</b><p>검색 결과에서 누른 비율</p><p>대표 사진의 각도와 밝기를 바꿉니다.</p></li>
+                                    <li><b>끝까지 봤나</b><p>크기 고르기까지 내려간 비율</p><p>앞쪽 이야기를 한 칸 줄입니다.</p></li>
+                                    <li><b>담았나</b><p>장바구니에 넣은 비율</p><p>값과 배송비를 더 위로 올립니다.</p></li>
+                                    <li><b>다시 왔나</b><p>석 달 안에 다시 주문한 비율</p><p>상자 안 카드의 글을 바꿉니다.</p></li>
+                                </ul>
+                                <h3>하나씩 바꿔 보는 순서</h3>
+                                <ol class="brief-steps" style="--n:3">
+                                    <li><i style="--c:#f1c95b"></i><b>대표 사진</b><p>쌓은 떡과 반으로 가른 떡을 견줍니다.</p></li>
+                                    <li><i style="--c:#7d4c26"></i><b>첫 문장</b><p>맛을 말할 때와 선물을 말할 때를 견줍니다.</p></li>
+                                    <li><i style="--c:#2e211d"></i><b>배송 안내</b><p>맨 끝에 둘 때와 가운데 둘 때를 견줍니다.</p></li>
+                                </ol>
+                                <h3>미리 살필 위험</h3>
+                                <ul class="brief-rows">
+                                    <li class="head"><span>걱정</span><span>대비</span></li>
+                                    <li><b>사진과 다른 떡</b><p>연출한 사진이 실제보다 좋아 보일 수 있습니다.</p><p>판매할 때는 실제 상품을 찍은 사진으로 바꿉니다.</p></li>
+                                    <li><b>알레르기</b><p>깨와 콩, 견과류를 피하는 사람이 있습니다.</p><p>원재료를 작은 그림이 아니라 글자로도 적습니다.</p></li>
+                                    <li><b>몰리는 주문</b><p>명절에는 만드는 양을 넘을 수 있습니다.</p><p>받을 수 있는 날짜를 먼저 고르게 합니다.</p></li>
+                                </ul>
+                                <p class="brief-big">한 번에 하나만 바꿉니다. 그래야 무엇이 주문을 늘렸는지 알 수 있습니다.</p>
+                            </div>
+                        </div>
+                        <button type="button" class="brief-btn brief-tteok-btn brief-tteok-close" data-bs-toggle="collapse" data-bs-target="#brief" aria-expanded="false" aria-controls="brief"><i class="bi bi-plus-lg when-closed" aria-hidden="true"></i><i class="bi bi-dash-lg when-open" aria-hidden="true"></i><span>상세 기획 <span class="when-closed">보기</span><span class="when-open">접기</span></span></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 기획 ========== -->
+        <section id="plan">
+            <div class="container">
+                <blockquote>고소함을<br>두 배로</blockquote>
+                <p class="center">쫀득한 찰떡 위에 노란 녹두, 속에는 진한 검은깨. 제품의 특징을 한마디로 줄이고, 페이지 전체를 이 말에서 시작했습니다.</p>
+                <div class="row gy-4 aim">
+                    <div class="col-md-6"><h2>살 사람</h2><p>선물이나 간식으로 떡을 찾지만, 맛이 심심할까 망설이는 사람입니다.</p></div>
+                    <div class="col-md-6"><h2>목표</h2><p>제품 사진만 늘어놓으면 왜 사야 하는지 남지 않습니다. 스크롤을 내릴수록 살 이유가 쌓이게 합니다.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 고민과 답 ========== -->
+        <section id="worry">
+            <div class="container">
+                <div class="row align-items-center gy-4 gx-lg-5">
+                    <div class="col-md-5"><img class="plate" src="images/dish.webp" alt="흰 접시에 담은 녹두 깨찰떡" loading="lazy"></div>
+                    <div class="col-md-7">
+                        <h2>망설이는 이유를<br>먼저 꺼냈습니다</h2>
+                        <dl class="answer">
+                            <dt>“고물이 부실해서 밍밍하던데.”</dt><dd>녹두와 검은깨를 함께</dd>
+                            <dt>“먹다 보면 금방 질려요.”</dt><dd>쫀득한 식감과 먹는 법 세 가지</dd>
+                            <dt>“선물하기엔 포장이 아쉬워요.”</dt><dd>12조각, 한판, 보통 중에서 고르기</dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 흐름: 누르면 바뀌는 일곱 장면 ========== -->
+        <section id="story">
+            <div class="container">
+                <h2>펼치면 일곱 장면으로 이어집니다</h2>
+                <div class="fold" id="fold" role="group" aria-label="상세페이지의 일곱 장면"></div>
+                <label class="turn"><i class="bi bi-arrow-left-right" aria-hidden="true"></i> 장면 넘기기
+                    <input type="range" class="form-range" id="foldRange" min="1" max="7" value="1">
+                </label>
+                <div class="row align-items-center gy-3 part" aria-live="polite">
+                    <div class="col-md-6"><img id="partImg" src="images/scene1.webp" alt=""></div>
+                    <div class="col-md-6"><h3 id="partName"></h3><p id="partText"></p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 색과 글자 ========== -->
+        <section id="parts">
+            <div class="container">
+                <h2>전통은 무겁지 않게</h2>
+                <p class="lead">녹두와 깨에서 색을 가져오고, 붓이 지나간 자국으로 장면을 이었습니다.</p>
+                <div class="row align-items-center gy-4 gx-lg-5">
+                    <div class="col-md-6"><div class="cake" id="cake"></div></div>
+                    <div class="col-md-6"><div class="brushes">
+                        <img src="images/brush2.webp" alt="베이지색 붓 자국" loading="lazy">
+                        <img src="images/brush1.webp" alt="옅은 갈색 붓 자국" loading="lazy">
+                        <img src="images/brush5.webp" alt="넓은 물감 자국" loading="lazy">
+                        <img src="images/brush4.webp" alt="끝이 가는 붓 자국" loading="lazy">
+                    </div></div>
+                </div>
+                <div class="row gy-4 fonts">
+                    <div class="col-md-6"><p class="serif">떡을 담다, 마음을 담다</p><p>제목은 Noto Serif KR. 정갈한 전통의 느낌을 냅니다.</p></div>
+                    <div class="col-md-6"><p class="sans">받는 즉시 드시고 소분 냉동하세요</p><p>안내는 Wanted Sans. 작은 화면에서도 또렷합니다. 이 페이지에서는 비슷한 글꼴로 보여 드립니다.</p></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <!-- 작업을 마치고: 모든 작품 페이지가 같은 모양입니다 (css/menu.css) -->
+            <div class="done">
+                <div>
+                    <h2>작업을 마치고</h2>
+                    <p><span class="sentence">손님이 망설이는 이유를 먼저 꺼내고, 그 답을 순서대로 놓았습니다.</span></p>
+                </div>
+                <dl>
+                    <div><dt>작업</dt><dd>개인 프로젝트</dd></div>
+                    <div><dt>맡은 일</dt><dd>기획, 카피, 레이아웃, 이미지 보정</dd></div>
+                    <div><dt>도구</dt><dd>Figma, AI(연출컷)</dd></div>
+                </dl>
+            </div>
+            <a class="btn btn-tteok" href="../../../index.html#graphic"><i class="bi bi-arrow-left" aria-hidden="true"></i> 포트폴리오로 돌아가기</a>
+        </div>
+    </footer>
+
+    <!-- 전체 보기: 부트스트랩 modal -->
+    <div class="modal fade" id="full" tabindex="-1" aria-labelledby="fullTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header"><p class="modal-title" id="fullTitle">녹두 깨찰떡 상세페이지</p><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="닫기"></button></div>
+                <div class="modal-body"><img src="images/page1.webp" alt="상세페이지 첫 부분" loading="lazy"><img src="images/page2.webp" alt="상세페이지 가운데 부분" loading="lazy"><img src="images/page3.webp" alt="상세페이지 끝 부분" loading="lazy"></div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ========== 오른쪽 아래를 따라다니는 페이지 메뉴 (css/menu.css, js/menu.js) ========== -->
+    <div class="pm pm-hide pm-tteok" data-after="#plan">
+        <nav id="pmList" aria-label="페이지 메뉴"><ul>
+                <li><a href="#plan">기획</a></li>
+                <li><a href="#worry">고민</a></li>
+                <li><a href="#story">흐름</a></li>
+                <li><a href="#parts">재료</a></li>
+                <li class="pm-home"><a href="../../../index.html">포트폴리오</a></li>
+        </ul></nav>
+        <div class="pm-foot">
+            <button type="button" class="pm-now" aria-expanded="false" aria-controls="pmList"><span>메뉴</span><i class="bi bi-list" aria-hidden="true"></i></button>
+            <button type="button" id="topBtn" aria-label="맨 위로"><i class="bi bi-arrow-up" aria-hidden="true"></i></button>
+        </div>
+    </div>
+
+    <script src="../../../js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    <script src="../../../js/more.js"></script>
+    <script src="../../../js/menu.js"></script>
+</body>
+
+</html>

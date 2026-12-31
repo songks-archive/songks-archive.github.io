@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>얼어붙은 취업 전쟁 | 송경서</title>
+    <meta name="author" content="송경서">
+    <meta name="description" content="대성 공기열 히트펌프 공모전 참가작인 57초 AI 애니메이션 광고 '얼어붙은 취업 전쟁'을 소개하는 포트폴리오입니다. 완성 영상과 장면별 이야기, 캐릭터, 편집 전후를 담았습니다.">
+    <meta name="keywords" content="송경서, html,css, 영상, 대성에너지">
+    <meta name="robots" content="noindex, nofollow">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="icon" href="../../../images/fav-48.png" sizes="48x48" type="image/png">
+    <link rel="icon" href="../../../images/fav.svg" sizes="any" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../../../images/fav-180.png">
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700&display=swap"
+    />
+    <!-- 부트스트랩 5 다음에 내가 쓴 CSS를 연결합니다 -->
+    <link rel="stylesheet" href="../../../css/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../../css/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="css/app.css" />
+    <!-- 모든 작업 페이지 공통 헤더와 메뉴 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="../../../css/menu.css">
+    <link rel="stylesheet" href="../../../css/brief.css">
+  </head>
+  <body>
+    <!-- ========== 포트폴리오 헤더 (모든 페이지 공통, css/menu.css) ========== -->
+    <header class="sh">
+        <div>
+            <a class="sh-me" href="../../../index.html" lang="en">Song KyeongSeo</a>
+            <nav aria-label="포트폴리오 메뉴"><ul lang="en">
+                <li><a href="../../../index.html#home">Home</a></li>
+                <li><a href="../../../index.html#branding">Branding</a></li>
+                <li><a href="../../../index.html#video" aria-current="true">Film</a></li>
+                <li><a href="../../../index.html#graphic">Graphic</a></li>
+                <li><a href="../../../index.html#uiux">App &amp; Web</a></li>
+                <li><a href="../../../index.html#about">About</a></li>
+                <li><a href="../../../index.html#contact">Contact</a></li>
+            </ul></nav>
+        </div>
+    </header>
+    <header class="hero">
+      <img
+        src="images/hero.webp"
+        alt="눈 내리는 거리에서 울먹이는 파란 바람에게 주황빛 선배 바람이 엄지를 들어 보이는 장면"
+      />
+      <canvas id="snow" aria-hidden="true"></canvas>
+      <div>
+        <h1>얼어붙은<br />취업 전쟁</h1>
+        <p>대성 공기열 히트펌프 공모전 <b>[참가작]</b><br />AI 애니메이션</p>
+        <button type="button" class="brief-btn brief-daesung-btn" data-bs-toggle="collapse" data-bs-target="#brief" aria-expanded="false" aria-controls="brief"><i class="bi bi-plus-lg when-closed" aria-hidden="true"></i><i class="bi bi-dash-lg when-open" aria-hidden="true"></i><span>영상 기획 <span class="when-closed">보기</span><span class="when-open">접기</span></span></button>
+      </div>
+    </header>
+
+    <!-- 첫 화면의 버튼으로 여는 영상기획서 (css/brief.css) -->
+    <section class="planbook">
+      <div class="container">
+                <div class="collapse brief-fold" id="brief">
+                <div class="brief brief-daesung">
+                    <h2 class="brief-line">원리는 어려워도, 마음은 바로 통하게</h2>
+                    <p class="brief-why">제품을 설명하는 대신 주인공을 응원하게 만드는 공모전 영상의 기획입니다. 공모전에 낸 57초 영상의 의도를 정리하고, 실제로 내보낼 때의 배포 계획을 더했습니다.</p>
+                    <div class="brief-tabs" role="tablist" aria-label="영상기획서 차례">
+                        <button type="button" role="tab" id="briefTab1" class="active" data-bs-toggle="tab" data-bs-target="#briefPane1" aria-controls="briefPane1" aria-selected="true">목적</button>
+                        <button type="button" role="tab" id="briefTab2" class="" data-bs-toggle="tab" data-bs-target="#briefPane2" aria-controls="briefPane2" aria-selected="false" tabindex="-1">시청자</button>
+                        <button type="button" role="tab" id="briefTab3" class="" data-bs-toggle="tab" data-bs-target="#briefPane3" aria-controls="briefPane3" aria-selected="false" tabindex="-1">구성</button>
+                        <button type="button" role="tab" id="briefTab4" class="" data-bs-toggle="tab" data-bs-target="#briefPane4" aria-controls="briefPane4" aria-selected="false" tabindex="-1">제작</button>
+                        <button type="button" role="tab" id="briefTab5" class="" data-bs-toggle="tab" data-bs-target="#briefPane5" aria-controls="briefPane5" aria-selected="false" tabindex="-1">배포</button>
+                    </div>
+                    <div class="tab-content">
+                        <div class="tab-pane active" id="briefPane1" role="tabpanel" aria-labelledby="briefTab1" tabindex="0">
+                            <h3>풀어야 할 오해</h3>
+                            <p class="brief-note">기획 단계에서 세운 가설입니다. 실제 광고라면 상담 기록과 고객 질문으로 먼저 확인합니다.</p>
+                            <ul class="brief-rows">
+                                <li class="head"><span>떠오르는 생각</span><span>영상이 바꿀 생각</span></li>
+                                <li><b>낯선 이름</b><p>히트펌프가 무엇인지 모릅니다.</p><p>집을 데우는 기기라는 것만은 기억합니다.</p></li>
+                                <li><b>추운 날씨</b><p>한겨울에는 힘이 없을 것 같습니다.</p><p>추위 속에서도 제 몫을 하는 모습을 봅니다.</p></li>
+                                <li><b>어려운 기술</b><p>설명을 들어도 금방 잊습니다.</p><p>주인공의 이름과 표정으로 떠올립니다.</p></li>
+                            </ul>
+                            <h3>이 영상이 책임지는 곳</h3>
+                            <ol class="brief-steps" style="--n:3">
+                                <li><i style=--c:#c4182b></i><b>관심</b><p>이름을 처음 듣는 사람이 끝까지 보게 합니다. 이 영상의 몫입니다.</p></li>
+                                <li><i style=--c:#8aa3b9></i><b>비교</b><p>요금과 설치 조건은 홈페이지에서 알려 줍니다.</p></li>
+                                <li><i style=--c:#10233f></i><b>상담</b><p>우리 집에 맞는지는 전문가가 답합니다.</p></li>
+                            </ol>
+                            <p class="brief-big">영상 안에서 성능 수치를 말하지 않는 이유입니다. 숫자는 확인된 자료와 함께 다음 단계에서 보여 줍니다.</p>
+                        </div>
+                        <div class="tab-pane" id="briefPane2" role="tabpanel" aria-labelledby="briefTab2" tabindex="0">
+                            <h3>누구에게 보여 줄까</h3>
+                            <ul class="brief-rows">
+                                <li class="head"><span>지금 상황</span><span>움직일 마음</span></li>
+                                <li class=first><b>오래된 보일러를 쓰는 집</b><p>바꿀 때가 됐지만 늘 쓰던 것만 압니다.</p><p>다른 방법도 있구나</p></li>
+                                <li><b>집을 새로 고치는 사람</b><p>난방 방식을 처음부터 고를 수 있습니다.</p><p>견적에 한번 넣어 볼까</p></li>
+                                <li><b>가족의 겨울을 챙기는 자녀</b><p>부모님 댁이 추울까 걱정합니다.</p><p>부모님께 보여 드려야지</p></li>
+                            </ul>
+                            <h3>대표 시청자 한 사람</h3>
+                            <div class="brief-person"><img src="images/s8.webp" alt="" loading="lazy"><div><p class="brief-quote">“보일러가 고장 나야 바꾸는 거 아니에요?”</p><p>오래된 단독주택에 사는 50대 부부 (가상 인물)</p><ul><li><b>보는 곳</b>저녁에 거실에서 휴대폰이나 텔레비전으로 봅니다.</li><li><b>멈추는 이유</b>광고 같지 않은 캐릭터 이야기가 나옵니다.</li><li><b>넘기는 이유</b>기술 용어와 도표가 먼저 나오면 건너뜁니다.</li></ul></div></div>
+                            <h3>다 보고 나서 바라는 행동</h3>
+                            <ol class="brief-steps" style="--n:3">
+                                <li><i style=--c:#8aa3b9></i><b>웃는다</b><p>주인공이 붙었을 때 함께 기뻐합니다.</p></li>
+                                <li><i style=--c:#10233f></i><b>묻는다</b><p>“공기열이 뭐야?”라고 가족에게 묻습니다.</p></li>
+                                <li><i style=--c:#c4182b></i><b>찾는다</b><p>제품 이름을 검색해 자세한 설명을 읽습니다.</p></li>
+                            </ol>
+                        </div>
+                        <div class="tab-pane" id="briefPane3" role="tabpanel" aria-labelledby="briefTab3" tabindex="0">
+                            <h3>추위와 응원이 엇갈리는 길</h3>
+                            <p class="brief-note">의도한 흐름을 그린 것으로, 실제로 측정한 값은 아닙니다.</p>
+                            <figure class="brief-curve">
+                                <p><span class="one">화면의 따뜻함</span><span class="two">주인공을 응원하는 마음</span><span class="band">면접 결과가 뒤집히는 때</span></p>
+                                <svg viewBox="0 0 1000 300" preserveAspectRatio="none" role="img" aria-label="화면은 차가워졌다가 따뜻해지고, 응원하는 마음은 면접에서 떨어질까 걱정할 때 가장 크게 오르는 그래프">
+                                    <rect x="515.8" width="196.5" height="300"/>
+                                    <path class="one" d="M0.0 180C116.65 180 116.65 264 233.3 264C318.4 264 318.4 282 403.5 282C473.7 282 473.7 210 543.9 210C628.0999999999999 210 628.0999999999999 126 712.3 126C777.2 126 777.2 36 842.1 36C921.05 36 921.05 15 1000.0 15"/>
+                                    <path class="two" d="M0.0 258C116.65 258 116.65 174 233.3 174C344.70000000000005 174 344.70000000000005 42 456.1 42C508.75 42 508.75 18 561.4 18C636.8499999999999 18 636.8499999999999 84 712.3 84C777.2 84 777.2 66 842.1 66C921.05 66 921.05 36 1000.0 36"/>
+                                </svg>
+                                <div><span style="left:0.0%">0초</span><span style="left:26.3%">15초</span><span style="left:52.6%">30초</span><span style="left:78.9%">45초</span></div>
+                            </figure>
+                            <ul class="brief-rows">
+                                <li class="head"><span>노린 감정</span><span>이유</span></li>
+                                <li><b>낙방의 걱정</b><p>안쓰러움</p><p>약점이 먼저 보여야 합격이 통쾌합니다.</p></li>
+                                <li><b>뜻밖의 합격</b><p>반전</p><p>추위가 단점이 아니라는 말을 장면으로 보여 줍니다.</p></li>
+                                <li><b>마지막 거실</b><p>안심</p><p>제품보다 따뜻해진 집이 남아야 합니다.</p></li>
+                            </ul>
+                            <h3>이야기를 지키는 기준</h3>
+                            <ul class="brief-say">
+                                <li><b>“저도 따뜻해질 수 있을까요?”</b>제품의 원리를 주인공의 고민으로 바꿔 말합니다.</li>
+                                <li><b>한 장면에 한 가지 감정</b>표정이 바뀔 때 장면도 바꿉니다.</li>
+                                <li class=no><b>“업계 최고 효율”</b>영상 안에서 증명할 수 없는 말은 쓰지 않습니다.</li>
+                                <li class=no><b>다른 난방 방식 깎아내리기</b>비교보다 응원으로 기억되게 합니다.</li>
+                            </ul>
+                        </div>
+                        <div class="tab-pane" id="briefPane4" role="tabpanel" aria-labelledby="briefTab4" tabindex="0">
+                            <h3>만들 때의 약속</h3>
+                            <ul class="brief-rows">
+                                <li class="head"><span>지킬 것</span><span>확인하는 방법</span></li>
+                                <li><b>같은 얼굴</b><p>장면이 바뀌어도 주인공은 한 사람</p><p>눈, 색, 옷을 기준 그림과 나란히 놓고 봅니다.</p></li>
+                                <li><b>짧은 대사</b><p>한 문장을 한 호흡 안에</p><p>소리 내어 읽어 숨이 차면 줄입니다.</p></li>
+                                <li><b>편안한 소리</b><p>바람은 차갑게, 거실은 고요하게</p><p>눈을 감고 들어도 장소가 떠오르는지 봅니다.</p></li>
+                            </ul>
+                            <h3>다시 만든다면 이 순서로</h3>
+                            <p class="brief-note">다음 작업에서 시간을 줄이기 위해 정리한 순서입니다.</p>
+                            <ol class="brief-steps" style="--n:4">
+                                <li><i style=--c:#8aa3b9></i><b>대본 읽기</b><p>그림 없이 목소리만으로 57초를 맞춰 봅니다.</p></li>
+                                <li><i style=--c:#8aa3b9></i><b>기준 그림</b><p>주인공의 앞, 옆, 뒤를 먼저 확정합니다.</p></li>
+                                <li><i style=--c:#10233f></i><b>임시 편집</b><p>멈춘 그림을 이어 이야기가 통하는지 봅니다.</p></li>
+                                <li><i style=--c:#c4182b></i><b>움직임</b><p>통과한 장면만 영상으로 만듭니다.</p></li>
+                            </ol>
+                            <h3>미리 살필 위험</h3>
+                            <ul class="brief-rows">
+                                <li class="head"><span>걱정</span><span>대비</span></li>
+                                <li><b>제품 정보</b><p>이야기를 위해 원리를 줄이다 틀릴 수 있습니다.</p><p>내보내기 전에 담당 기술자에게 확인받습니다.</p></li>
+                                <li><b>AI 그림</b><p>장면마다 모습이 달라질 수 있습니다.</p><p>다른 장면은 버리고 다시 만듭니다.</p></li>
+                                <li><b>비슷한 캐릭터</b><p>이미 있는 캐릭터를 닮을 수 있습니다.</p><p>이미지 검색으로 비교한 뒤 확정합니다.</p></li>
+                            </ul>
+                        </div>
+                        <div class="tab-pane" id="briefPane5" role="tabpanel" aria-labelledby="briefTab5" tabindex="0">
+                            <h3>길이마다 맡은 일</h3>
+                            <p class="brief-note">57초 영상은 완성본이고, 나머지는 배포할 때 새로 나눌 계획입니다.</p>
+                            <ul class="brief-rows">
+                                <li class="head"><span>올릴 곳</span><span>맡은 일</span></li>
+                                <li><b>57초</b><p>유튜브, 홈페이지 첫 화면</p><p>이야기 전체로 이름을 알립니다.</p></li>
+                                <li><b>20초</b><p>지역 케이블, 대리점 화면</p><p>면접과 합격만 남겨 웃음을 줍니다.</p></li>
+                                <li><b>6초</b><p>유튜브 짧은 광고</p><p>떨고 있는 주인공 한 장면으로 궁금하게 합니다.</p></li>
+                                <li><b>움직이는 스티커</b><p>메신저, 고객 안내 문자</p><p>주인공의 표정을 일상에서 다시 만나게 합니다.</p></li>
+                            </ul>
+                            <h3>계절에 맞춘 순서</h3>
+                            <ol class="brief-steps" style="--n:3">
+                                <li><i style=--c:#8aa3b9></i><b>늦여름</b><p>난방을 미리 고르는 집을 위해 설명 글을 준비합니다.</p></li>
+                                <li><i style=--c:#c4182b></i><b>첫 추위</b><p>기온이 떨어지는 주에 57초 영상을 크게 내보냅니다.</p></li>
+                                <li><i style=--c:#10233f></i><b>한겨울</b><p>실제 사용 후기를 모아 영상 뒤에 잇습니다.</p></li>
+                            </ol>
+                            <h3>확인할 숫자 (KPI)</h3>
+                            <p class="brief-note">아직 광고로 내보낸 영상이 아니어서 성과 숫자는 없습니다. 첫 주 기록을 기준선으로 삼아 목표를 정합니다.</p>
+                            <ul class="brief-rows">
+                                <li class="head"><span>보는 지표</span><span>낮으면 바꿀 것</span></li>
+                                <li><b>이야기를 따라왔나</b><p>23초까지 본 비율</p><p>면접에 들어가는 시간을 앞당깁니다.</p></li>
+                                <li><b>궁금해했나</b><p>제품 이름 검색 수</p><p>마지막에 이름이 머무는 시간을 늘립니다.</p></li>
+                                <li><b>상담으로 이어졌나</b><p>설명 페이지에서 상담을 누른 비율</p><p>영상 말투를 설명 페이지에도 이어 씁니다.</p></li>
+                            </ul>
+                        </div>
+                    </div>
+                <button type="button" class="brief-btn brief-daesung-close" data-bs-toggle="collapse" data-bs-target="#brief" aria-expanded="false" aria-controls="brief"><i class="bi bi-plus-lg when-closed" aria-hidden="true"></i><i class="bi bi-dash-lg when-open" aria-hidden="true"></i><span>영상 기획 <span class="when-closed">보기</span><span class="when-open">접기</span></span></button>
+                </div>
+                </div>
+      </div>
+    </section>
+
+    <section class="film" id="film">
+      <div class="container">
+        <video id="v" src="images/film.mp4" poster="images/s3.webp" controls playsinline preload="auto"></video>
+        <button type="button" class="btn snd" id="snd" hidden><i class="bi bi-volume-up-fill" aria-hidden="true"></i> 소리 켜기</button>
+        <div class="ch" id="ch"></div>
+        <p><span>장면을 누르면 그 부분부터 재생됩니다</span><span>57초, 1920×1080</span></p>
+      </div>
+    </section>
+
+    <section class="plan" id="plan">
+      <div class="container">
+        <div class="row">
+        <div class="col-md-6">
+          <h2>찬 바람이 히트펌프 회사에 면접을 봅니다</h2>
+          <p>
+            공기열 히트펌프는 찬 공기에서도 열을 모아 집을 데웁니다. 말로 하면 어려운 이 원리를, 너무 추워서 자꾸
+            떨어지는 취업 준비생 이야기로 바꿨습니다.
+          </p>
+        </div>
+        <dl class="col-md-6">
+          <div>
+            <dt>과제</dt>
+            <dd>대성 공기열 히트펌프를 알리는 광고 영상</dd>
+          </div>
+          <div>
+            <dt>고민</dt>
+            <dd>찬 공기로 난방을 한다는 말은 쉽게 와닿지 않습니다</dd>
+          </div>
+          <div>
+            <dt>전하는 말</dt>
+            <dd>찬 공기에도 열은 숨어 있다</dd>
+          </div>
+        </dl>
+        </div>
+        <div class="flow row row-cols-3 row-cols-md-6" id="flow"></div>
+      </div>
+    </section>
+
+    <main id="story"></main>
+
+    <section class="cast" id="cast">
+      <div class="container">
+        <h2>난방 기기와 바람이 회사원이 되면</h2>
+        <p>제품은 회사로, 오래된 보일러는 퇴직하는 선배로, 찬 공기는 지원자로 바꿨습니다.</p>
+        <div class="row row-cols-2 row-cols-lg-4 cards sq">
+          <figure class="col">
+            <img src="images/newbie.webp" alt="서류철을 안고 시무룩한 파란 바람" loading="lazy" />
+            <h3>신입, 한파주의보</h3>
+            <p>수험번호 -12℃. 너무 추워서 걱정이 많지만 끝내 합격합니다.</p>
+          </figure>
+          <figure class="col">
+            <img src="images/senior.webp" alt="커피와 사원증을 든 주황색 바람" loading="lazy" />
+            <h3>선배 바람</h3>
+            <p>먼저 입사해 따뜻해진 바람. 추워도 괜찮다고 말해 줍니다.</p>
+          </figure>
+          <figure class="col">
+            <img src="images/grandpa.webp" alt="목도리를 두르고 꽃다발을 든 할아버지 보일러" loading="lazy" />
+            <h3>할아버지 보일러</h3>
+            <p>삼십 년 동안 집을 데우고 후임을 뽑는 이야기의 해설자입니다.</p>
+          </figure>
+          <figure class="col">
+            <img src="images/dog.webp" alt="웃으며 앉아 있는 크림색 강아지" loading="lazy" />
+            <h3>강아지</h3>
+            <p>집이 따뜻해진 것을 가장 먼저 알아채고 바닥에 눕습니다.</p>
+          </figure>
+        </div>
+        <div class="row align-items-center app">
+          <div class="col-md-7"><img src="images/ed1.webp" alt="면접 대기실 의자에 나란히 앉은 바람 지원자 넷" loading="lazy" /></div>
+          <div class="col-md-5">
+            <h3>수험번호는 온도입니다</h3>
+            <ul>
+              <li><b style="--c: #3fa9dc">-1℃</b>전 그냥 선선한 편이에요</li>
+              <li><b style="--c: #2667d8">-5℃</b>저는 좀 쌀쌀맞대요</li>
+              <li><b style="--c: #7a3fd0">-8℃</b>전 스치면 감기래요</li>
+              <li><b style="--c: #d0183c">-12℃</b>저는... 한파주의보요</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="try">
+      <div class="container">
+        <h2>실외기를 입기도, 정장을 입기도 했습니다</h2>
+        <p>
+          플로우(Flow)에서 여러 모습을 그려 보며 바람다운 인상을 찾았습니다. 완성본에서는 옷을 덜어내고 넥타이와
+          서류철만 남겼습니다.
+        </p>
+        <div class="row row-cols-2 row-cols-lg-4 cards sq">
+          <figure class="col">
+            <img src="images/v2.webp" alt="얼굴과 팔이 달린 흰색 실외기" loading="lazy" />
+            <h3>실외기 그대로</h3>
+            <p>제품에 얼굴과 팔을 달았습니다.</p>
+          </figure>
+          <figure class="col">
+            <img src="images/v1.webp" alt="실외기를 몸통으로 입은 파란 바람" loading="lazy" />
+            <h3>실외기를 입은 바람</h3>
+            <p>제품과 바람을 한 몸으로 합쳤습니다.</p>
+          </figure>
+          <figure class="col">
+            <img src="images/v4.webp" alt="정장을 입고 서류를 든 사람 모습의 바람" loading="lazy" />
+            <h3>사람을 닮은 바람</h3>
+            <p>지친 취업 준비생을 그대로 옮겼습니다.</p>
+          </figure>
+          <figure class="col">
+            <img src="images/v3.webp" alt="정장을 입은 둥근 파란 바람" loading="lazy" />
+            <h3>정장 입은 바람</h3>
+            <p>둥근 몸에 정장을 입혔습니다.</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="bld dk">
+      <div class="container">
+        <h2>실외기 한 대를 회사 건물로</h2>
+        <p>
+          왼쪽의 환풍 날개와 오른쪽의 밝은 판, 제품의 생김새를 그대로 건물에 옮겼습니다. 환풍 날개로 들어간 찬 바람은
+          따뜻해져 나옵니다.
+        </p>
+        <div class="row row-cols-1 row-cols-md-3 cards">
+          <figure class="col">
+            <img src="images/end.webp" alt="대성 공기열 히트펌프 제품과 소개 문구가 있는 영상 끝 화면" loading="lazy" />
+            <h3>영상 끝에 나오는 제품</h3>
+          </figure>
+          <figure class="col">
+            <img
+              src="images/bld0.webp"
+              alt="창문이 많은 실외기 모양 건물"
+              style="aspect-ratio: 16/9; object-fit: cover"
+              loading="lazy"
+            />
+            <h3>다른 안</h3>
+            <p>층마다 창문을 낸 건물입니다.</p>
+          </figure>
+          <figure class="col">
+            <img src="images/bld.webp" alt="창문을 줄이고 넓은 벽을 남긴 실외기 모양 건물" loading="lazy" />
+            <h3>고른 안</h3>
+            <p>창문을 줄이고 벽을 비웠습니다. 완성본에서는 이 자리에 로고를 넣었습니다.</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="make" id="making">
+      <div class="container">
+        <h2>그림 한 장이 움직이기까지</h2>
+        <p>
+          장면마다 그림을 먼저 완성하고, 힉스필드(Higgsfield)에서 카메라와 대사, 표정을 글로 지시해 영상으로 옮겼습니다.
+        </p>
+        <div id="make"></div>
+      </div>
+    </section>
+
+    <section class="edit">
+      <div class="container">
+        <h2>번호표와 넥타이는 편집에서</h2>
+        <p>
+          글자와 색은 영상을 만든 뒤에 더했습니다. 수험번호를 달고, 넥타이와 자막 색을 온도에 맞췄습니다. 가운데 선을
+          움직여 비교해 보세요.
+        </p>
+        <div class="cmp" id="cmp">
+          <img src="images/ed0.webp" alt="번호표가 없는 처음 영상" loading="lazy" /><img
+            src="images/ed1.webp"
+            alt="번호표와 자막, 넥타이 색을 더한 완성본"
+            loading="lazy"
+          /><span aria-hidden="true"
+            ><i class="bi bi-arrows" aria-hidden="true"></i></span
+          ><input id="rng" type="range" min="0" max="100" value="50" aria-label="처음 영상과 완성본 비교" />
+        </div>
+        <div class="lb"><span>처음 만든 영상</span><span>편집한 완성본</span></div>
+      </div>
+    </section>
+
+    <section class="redo">
+      <div class="container">
+        <div class="row align-items-center">
+        <div class="col-md-5">
+          <h2>컷, 다시 갈게요</h2>
+          <p>
+            마지막 거실 장면은 지시문을 고쳐 한 번 더 만들었습니다. 주인공의 환영 인사에만 귀가 가도록 다른 목소리를
+            뺐습니다.
+          </p>
+          <dl>
+            <div>
+              <dt>첫 지시</dt>
+              <dd>화면 밖 여자 목소리 “어? 따뜻해졌네.” 다음에 강아지 대사</dd>
+            </div>
+            <div>
+              <dt>고친 지시</dt>
+              <dd>대사는 단 한 줄. 말하는 것은 강아지뿐이고, 바람은 입을 다문 채 미소 짓는다</dd>
+            </div>
+          </dl>
+        </div>
+        <figure class="col-md-7">
+          <video
+            src="images/c3.mp4"
+            poster="images/s8.webp"
+            muted
+            loop
+            playsinline
+            preload="none"
+            aria-label="바람이 강아지 주위를 돌고 강아지가 바닥에 눕는 장면"
+          ></video>
+        </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="th">
+      <div class="container">
+        <h2>세 가지 첫인상</h2>
+        <p>썸네일은 궁금증이 생기는 한마디로 시작하도록 세 가지로 만들었습니다. 첫 번째 안을 썼습니다.</p>
+        <div class="row row-cols-1 row-cols-md-3 cards">
+          
+            <div class="col"><img src="images/th1.webp" alt="30년 만에 퇴사합니다" loading="lazy" /></div>
+            <div class="col"><img src="images/th2.webp" alt="춥다고 탈락?!" loading="lazy" /></div>
+            <div class="col"><img src="images/th3.webp" alt="이 중 합격자는 단 1명" loading="lazy" /></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="colors" id="colors">
+      <div class="container">
+        <h2>차가운 거리에서 따뜻한 거실로</h2>
+        <p>앞부분은 눈과 얼음의 파랑으로, 합격한 뒤에는 불빛의 주황으로 화면 온도를 바꿨습니다.</p>
+        <div class="sw" id="sw"></div>
+      </div>
+    </section>
+
+    <footer class="end">
+      <img src="images/s8.webp" alt="따뜻한 거실에서 웃으며 누운 강아지와 주황색 바람" loading="lazy" />
+      <div class="container">
+        <!-- 작업을 마치고: 모든 작품 페이지가 같은 모양입니다 (css/menu.css) -->
+        <div class="done">
+            <div>
+                <h2>작업을 마치고</h2>
+                <p><span class="sentence">제품의 원리를 면접 이야기로 바꿔 57초에 담았습니다.</span> <span class="sentence">화면 온도도 차가운 파랑에서 따뜻한 주황으로 옮겼습니다.</span></p>
+                <p class="done-note">이 영상은 생성형 AI 기반으로 제작되었습니다.</p>
+            </div>
+            <dl>
+                <div><dt>공모전</dt><dd>대성 공기열 히트펌프 공모전 [참가작]</dd></div>
+                <div><dt>기획·구성</dt><dd>Claude 활용</dd></div>
+                <div><dt>그림</dt><dd>Google Flow, Higgsfield</dd></div>
+                <div><dt>영상</dt><dd>Higgsfield</dd></div>
+                <div><dt>편집</dt><dd>Adobe Premiere Pro</dd></div>
+            </dl>
+        </div>
+        <a class="back" href="../../../index.html#video"><i class="bi bi-arrow-left" aria-hidden="true"></i> 포트폴리오로 돌아가기</a>
+      </div>
+    </footer>
+
+
+
+    <!-- ========== 오른쪽 아래를 따라다니는 페이지 메뉴 (css/menu.css, js/menu.js) ========== -->
+    <div class="pm pm-hide pm-ticket" data-after="#plan">
+        <nav id="pmList" aria-label="페이지 메뉴"><ul>
+                <li><a href="#film">영상</a></li>
+                <li><a href="#plan">기획</a></li>
+                <li><a href="#cast">캐릭터</a></li>
+                <li><a href="#making">만든 과정</a></li>
+                <li><a href="#colors">색</a></li>
+                <li class="pm-home"><a href="../../../index.html">포트폴리오</a></li>
+        </ul></nav>
+        <div class="pm-foot">
+            <button type="button" class="pm-now" aria-expanded="false" aria-controls="pmList"><span>메뉴</span><i class="bi bi-list" aria-hidden="true"></i></button>
+            <button type="button" id="topBtn" aria-label="맨 위로"><i class="bi bi-arrow-up" aria-hidden="true"></i></button>
+        </div>
+    </div>
+
+    <script src="../../../js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    <script src="../../../js/more.js"></script>
+    <script src="../../../js/menu.js"></script>
+  </body>
+</html>

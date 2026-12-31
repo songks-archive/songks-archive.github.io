@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>오늘 한끼 앱 | 송경서</title>
+    <meta name="author" content="송경서">
+    <meta name="description" content="상황 하나만 고르면 메뉴, 레시피, 맛집으로 이어지는 앱 오늘 한끼의 포트폴리오입니다. 휴대폰 화면을 진짜 앱처럼 눌러 보고, 호랑이 표정을 바꿔 보고, 화면을 만든 규칙과 시연 영상을 볼 수 있습니다.">
+    <meta name="keywords" content="송경서, html,css, 영상, 오늘한끼">
+    <meta name="robots" content="noindex, nofollow">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="icon" href="../../../images/fav-48.png" sizes="48x48" type="image/png">
+    <link rel="icon" href="../../../images/fav.svg" sizes="any" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../../../images/fav-180.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dongle:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+    <!-- 부트스트랩 5, 부트스트랩 아이콘, 내가 쓴 CSS 순서 -->
+    <link rel="stylesheet" href="../../../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../../../css/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../../../vendor/swiper/swiper-bundle.min.css">
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="../../../css/brief.css">
+    <!-- 모든 작업 페이지 공통 헤더와 메뉴 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="../../../css/menu.css">
+</head>
+
+<body>
+    <!-- ========== 포트폴리오 헤더 (모든 페이지 공통, css/menu.css) ========== -->
+    <header class="sh">
+        <div>
+            <a class="sh-me" href="../../../index.html" lang="en">Song KyeongSeo</a>
+            <nav aria-label="포트폴리오 메뉴"><ul lang="en">
+                <li><a href="../../../index.html#home">Home</a></li>
+                <li><a href="../../../index.html#branding">Branding</a></li>
+                <li><a href="../../../index.html#video">Film</a></li>
+                <li><a href="../../../index.html#graphic">Graphic</a></li>
+                <li><a href="../../../index.html#uiux" aria-current="true">App &amp; Web</a></li>
+                <li><a href="../../../index.html#about">About</a></li>
+                <li><a href="../../../index.html#contact">Contact</a></li>
+            </ul></nav>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- ========== 첫 화면: 눌러 보는 앱 ========== -->
+        <section class="hero" id="try">
+            <div class="container">
+                <div class="row align-items-center gy-4">
+                    <div class="col-md-7 col-lg-6">
+                        <h1>오늘 뭐 먹지?</h1>
+                        <p class="lead">찾아보는 앱 말고, 정해 주는 앱. 지금 상황 하나만 고르면 메뉴와 레시피, 맛집까지 이어집니다.</p>
+                        <div class="now" aria-live="polite"><b id="nowName"></b><span id="nowText"></span></div>
+                        <div class="path" id="path" role="group" aria-label="화면 바로 가기"></div>
+                        <button type="button" class="brief-btn brief-hankki-btn" data-bs-toggle="collapse" data-bs-target="#brief" aria-expanded="false" aria-controls="brief"><i class="bi bi-plus-lg when-closed" aria-hidden="true"></i><i class="bi bi-dash-lg when-open" aria-hidden="true"></i><span>앱 기획 <span class="when-closed">보기</span><span class="when-open">접기</span></span></button>
+                    </div>
+                    <div class="col-md-5 col-lg-6">
+                        <div class="phone"><div class="inner">
+                            <div class="screen" id="screen" tabindex="0" role="group" aria-label="눌러 볼 수 있는 앱 화면"><div class="page" id="page"></div></div>
+                            <div class="tab" id="tab"></div>
+                        </div></div>
+                        <p class="tip"><i class="bi bi-hand-index-thumb" aria-hidden="true"></i> 진짜 앱처럼 눌러 보세요 <button type="button" id="hint">누를 곳 보기</button></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 첫 화면의 버튼으로 여는 앱 기획서 (css/brief.css) ========== -->
+        <section class="planbook">
+            <div class="container">
+                <div class="collapse brief-fold" id="brief">
+                    <div class="brief brief-hankki">
+                        <h2 class="brief-line">고르는 시간은 줄이고, 먹는 시간은 넉넉하게</h2>
+                        <p class="brief-why">끼니마다 메뉴를 정하느라 지친 사람을 위한 앱 기획입니다. 지금의 화면 시안을 실제 서비스로 키운다면 어떤 순서로 만들고, 알리고, 고칠지 정리했습니다.</p>
+                        <div class="brief-tabs" role="tablist" aria-label="앱 기획서 차례">
+                            <button type="button" role="tab" id="briefTab1" class="active" data-bs-toggle="tab" data-bs-target="#briefPane1" aria-controls="briefPane1" aria-selected="true">문제</button>
+                            <button type="button" role="tab" id="briefTab2" class="" data-bs-toggle="tab" data-bs-target="#briefPane2" aria-controls="briefPane2" aria-selected="false" tabindex=-1>사용자</button>
+                            <button type="button" role="tab" id="briefTab3" class="" data-bs-toggle="tab" data-bs-target="#briefPane3" aria-controls="briefPane3" aria-selected="false" tabindex=-1>기능</button>
+                            <button type="button" role="tab" id="briefTab4" class="" data-bs-toggle="tab" data-bs-target="#briefPane4" aria-controls="briefPane4" aria-selected="false" tabindex=-1>알리기</button>
+                            <button type="button" role="tab" id="briefTab5" class="" data-bs-toggle="tab" data-bs-target="#briefPane5" aria-controls="briefPane5" aria-selected="false" tabindex=-1>확인</button>
+                        </div>
+                        <div class="tab-content">
+                            <div class="tab-pane active" id="briefPane1" role="tabpanel" aria-labelledby="briefTab1" tabindex="0">
+                                <h3>메뉴가 정해지지 않는 순간</h3>
+                                <p class="brief-note">기획 단계에서 세운 가설입니다. 만들기 전에 실제로 메뉴를 고르는 모습을 보며 확인합니다.</p>
+                                <ul class="brief-rows">
+                                    <li class="head"><span>일어나는 일</span><span>앱이 덜어 줄 것</span></li>
+                                    <li><b>혼자 먹을 때</b><p>뭘 먹어도 상관없어서 오히려 못 정합니다.</p><p>대신 하나를 골라 줍니다.</p></li>
+                                    <li><b>같이 먹을 때</b><p>“아무거나”라는 말만 오갑니다.</p><p>함께 볼 후보를 하나 내밉니다.</p></li>
+                                    <li><b>집에서 먹을 때</b><p>재료는 있는데 떠오르는 요리가 없습니다.</p><p>짧은 레시피로 바로 시작하게 합니다.</p></li>
+                                </ul>
+                                <h3>지금 대신 쓰는 방법</h3>
+                                <ul class="brief-rows">
+                                    <li class="head"><span>잘하는 점</span><span>남아 있는 빈틈</span></li>
+                                    <li><b>지도와 맛집 검색</b><p>가게 정보가 자세합니다.</p><p>먹고 싶은 것을 이미 알아야 찾을 수 있습니다.</p></li>
+                                    <li><b>레시피 검색</b><p>만드는 법이 다양합니다.</p><p>요리 이름을 정한 다음에야 도움이 됩니다.</p></li>
+                                    <li><b>배달 앱</b><p>바로 주문할 수 있습니다.</p><p>목록이 길어 고르는 일이 다시 시작됩니다.</p></li>
+                                </ul>
+                                <p class="brief-big">경쟁 상대는 다른 앱이 아니라 “그냥 늘 먹던 걸로”라는 습관입니다.</p>
+                            </div>
+                            <div class="tab-pane" id="briefPane2" role="tabpanel" aria-labelledby="briefTab2" tabindex="0">
+                                <h3>누구를 먼저 도울까</h3>
+                                <ul class="brief-rows">
+                                    <li class="head"><span>고민하는 때</span><span>원하는 것</span></li>
+                                    <li class=first><b>혼자 사는 직장인</b><p>퇴근길 지하철 안</p><p>내리기 전에 저녁을 정하고 싶습니다.</p></li>
+                                    <li><b>자주 만나는 연인</b><p>약속 장소로 가는 길</p><p>서로 미루지 않고 정하고 싶습니다.</p></li>
+                                    <li><b>식단을 챙기는 사람</b><p>점심시간 직전</p><p>가볍지만 든든한 메뉴를 찾습니다.</p></li>
+                                </ul>
+                                <h3>대표 사용자 한 사람</h3>
+                                <div class="brief-person"><img src="images/smile.webp" alt="" loading="lazy"><div><p class="brief-quote">“검색하다 지쳐서 결국 편의점에 가요.”</p><p>혼자 사는 30대 직장인 (가상 인물)</p><ul><li><b>쓰는 곳</b>한 손으로 손잡이를 잡은 퇴근길입니다.</li><li><b>계속 쓰는 이유</b>몇 번만 누르면 저녁이 정해집니다.</li><li><b>지우는 이유</b>가입부터 시키거나, 어제와 같은 메뉴가 나옵니다.</li></ul></div></div>
+                                <h3>다시 켜게 되는 흐름</h3>
+                                <ol class="brief-steps" style="--n:4">
+                                    <li><i style="--c:#fd7d36"></i><b>떠올린다</b><p>배가 고플 때 호랑이의 고민하는 얼굴이 생각납니다.</p></li>
+                                    <li><i style="--c:#f5a373"></i><b>정한다</b><p>추천받은 메뉴를 그대로 먹기로 합니다.</p></li>
+                                    <li><i style="--c:#2b1407"></i><b>남긴다</b><p>맛있었던 한 끼를 기록에 담습니다.</p></li>
+                                    <li><i style="--c:#fbca04"></i><b>돌아온다</b><p>기록이 쌓일수록 추천이 나에게 맞춰집니다.</p></li>
+                                </ol>
+                            </div>
+                            <div class="tab-pane" id="briefPane3" role="tabpanel" aria-labelledby="briefTab3" tabindex="0">
+                                <h3>추천이 정해지는 순서</h3>
+                                <p class="brief-note">실제로 만들 때 쓸 규칙입니다. 지금의 시안은 화면 흐름까지 보여 줍니다.</p>
+                                <ol class="brief-steps" style="--n:4">
+                                    <li><i style="--c:#fd7d36"></i><b>못 먹는 것 빼기</b><p>알레르기와 싫어하는 재료를 가장 먼저 지웁니다.</p></li>
+                                    <li><i style="--c:#f5a373"></i><b>상황에 맞추기</b><p>고른 답에 어울리는 메뉴만 남깁니다.</p></li>
+                                    <li><i style="--c:#2b1407"></i><b>겹치지 않기</b><p>최근에 먹은 메뉴는 뒤로 미룹니다.</p></li>
+                                    <li><i style="--c:#fbca04"></i><b>가까운 순서로</b><p>지금 갈 수 있는 가게가 있는 메뉴를 앞에 둡니다.</p></li>
+                                </ol>
+                                <h3>막히는 순간을 위한 화면</h3>
+                                <ul class="brief-rows">
+                                    <li class="head"><span>사용자의 상황</span><span>앱이 할 일</span></li>
+                                    <li><b>마음에 드는 게 없을 때</b><p>다시 추천을 세 번 눌렀습니다.</p><p>싫은 이유를 하나만 묻고 방향을 바꿉니다.</p></li>
+                                    <li><b>주변에 가게가 없을 때</b><p>늦은 밤이거나 문을 닫았습니다.</p><p>집에서 만들 수 있는 레시피로 안내합니다.</p></li>
+                                    <li><b>위치를 알려 주기 싫을 때</b><p>위치 권한을 거절했습니다.</p><p>동네 이름만 직접 고르게 합니다.</p></li>
+                                    <li><b>처음 켰을 때</b><p>아직 쌓인 기록이 없습니다.</p><p>가입 없이 첫 추천부터 보여 줍니다.</p></li>
+                                </ul>
+                                <h3>먼저 만들 것과 미룰 것</h3>
+                                <ul class="brief-say">
+                                    <li><b>상황 고르기와 메뉴 추천</b>이 앱을 켜는 이유라서 가장 먼저 완성합니다.</li>
+                                    <li><b>레시피와 가까운 맛집</b>정한 메뉴를 바로 먹을 수 있어야 고민이 끝납니다.</li>
+                                    <li class=no><b>커뮤니티</b>이용자가 모인 뒤에 엽니다. 빈 게시판은 첫인상을 해칩니다.</li>
+                                    <li class=no><b>앱 안에서 주문과 결제</b>처음에는 가게 전화와 길 찾기로 충분합니다.</li>
+                                </ul>
+                            </div>
+                            <div class="tab-pane" id="briefPane4" role="tabpanel" aria-labelledby="briefTab4" tabindex="0">
+                                <h3>어디에서 만나게 할까</h3>
+                                <ul class="brief-rows">
+                                    <li class="head"><span>보여 줄 것</span><span>맡은 일</span></li>
+                                    <li><b>짧은 세로 영상</b><p>“오늘 뭐 먹지?”에 호랑이가 대신 답합니다.</p><p>고민하는 순간에 앱을 떠올리게 합니다.</p></li>
+                                    <li><b>앱 스토어</b><p>첫 그림에서 질문 하나와 추천 하나만 보여 줍니다.</p><p>무엇을 하는 앱인지 바로 알게 합니다.</p></li>
+                                    <li><b>동네 가게</b><p>계산대 옆에 작은 안내 카드를 둡니다.</p><p>밥을 먹는 자리에서 다음 끼니를 저장하게 합니다.</p></li>
+                                </ul>
+                                <h3>넓혀 가는 순서</h3>
+                                <ol class="brief-steps" style="--n:3">
+                                    <li><i style="--c:#fd7d36"></i><b>한 동네에서 시작</b><p>해운대 한 곳에서 추천할 메뉴와 가게를 촘촘히 채웁니다.</p></li>
+                                    <li><i style="--c:#f5a373"></i><b>부산으로 확대</b><p>많이 저장된 동네부터 하나씩 더합니다.</p></li>
+                                    <li><i style="--c:#2b1407"></i><b>다른 도시로</b><p>지역 제철 음식을 앞세워 새 도시를 엽니다.</p></li>
+                                </ol>
+                                <h3>수익은 이렇게</h3>
+                                <ul class="brief-rows">
+                                    <li class="head"><span>방법</span><span>지킬 선</span></li>
+                                    <li><b>가게 소개</b><p>동네 가게가 월 이용료를 내고 소개됩니다.</p><p>광고라고 적고, 추천 순서는 팔지 않습니다.</p></li>
+                                    <li><b>제철 꾸러미</b><p>레시피에 쓰는 재료를 산지와 함께 묶어 팝니다.</p><p>이미 가진 재료는 빼고 살 수 있게 합니다.</p></li>
+                                </ul>
+                                <p class="brief-big">돈을 낸 가게가 먼저 나오는 순간, 대신 골라 주는 앱의 믿음은 사라집니다.</p>
+                            </div>
+                            <div class="tab-pane" id="briefPane5" role="tabpanel" aria-labelledby="briefTab5" tabindex="0">
+                                <h3>만들기 전에 써 보게 하기</h3>
+                                <p class="brief-note">아직 하지 않은 시험 계획입니다. 화면 시안을 그대로 써서 확인합니다.</p>
+                                <ol class="brief-steps" style="--n:4">
+                                    <li><i style="--c:#fd7d36"></i><b>다섯 명 만나기</b><p>저녁 메뉴를 자주 고민하는 사람을 찾습니다.</p></li>
+                                    <li><i style="--c:#f5a373"></i><b>말없이 지켜보기</b><p>“오늘 저녁을 정해 보세요”라고만 부탁합니다.</p></li>
+                                    <li><i style="--c:#2b1407"></i><b>멈춘 곳 적기</b><p>손가락이 머뭇거린 화면을 기록합니다.</p></li>
+                                    <li><i style="--c:#fbca04"></i><b>고치고 다시 보기</b><p>가장 많이 멈춘 화면부터 바꿉니다.</p></li>
+                                </ol>
+                                <h3>확인할 숫자 (KPI)</h3>
+                                <p class="brief-note">출시한 앱이 아니어서 실제 이용 기록은 없습니다. 첫 달의 기록을 기준선으로 삼습니다.</p>
+                                <ul class="brief-rows">
+                                    <li class="head"><span>보는 지표</span><span>낮으면 바꿀 것</span></li>
+                                    <li><b>빨리 정했나</b><p>앱을 켜고 메뉴를 정하기까지 걸린 시간</p><p>질문의 수와 보기의 말을 줄입니다.</p></li>
+                                    <li><b>마음에 들었나</b><p>첫 추천을 그대로 고른 비율</p><p>추천 규칙의 순서를 바꿉니다.</p></li>
+                                    <li><b>먹으러 갔나</b><p>길 찾기나 레시피를 끝까지 본 비율</p><p>메뉴에서 다음 행동으로 가는 단추를 앞당깁니다.</p></li>
+                                    <li><b>다시 켰나</b><p>일주일 안에 돌아온 비율</p><p>끼니때에 맞춘 알림을 하루 한 번만 보냅니다.</p></li>
+                                </ul>
+                                <h3>미리 살필 위험</h3>
+                                <ul class="brief-rows">
+                                    <li class="head"><span>걱정</span><span>대비</span></li>
+                                    <li><b>틀린 가게 정보</b><p>문을 닫은 곳을 추천할 수 있습니다.</p><p>마지막으로 확인한 날짜를 함께 적습니다.</p></li>
+                                    <li><b>알레르기</b><p>빠뜨린 재료가 있을 수 있습니다.</p><p>먹기 전에 가게에 확인하라고 알립니다.</p></li>
+                                    <li><b>위치와 식사 기록</b><p>생활 습관이 드러나는 정보입니다.</p><p>꼭 필요한 것만 받고 언제든 지울 수 있게 합니다.</p></li>
+                                </ul>
+                                <p class="brief-big">오래 머무는 앱보다 빨리 닫는 앱을 목표로 합니다. 메뉴를 정했다면 할 일을 다한 것입니다.</p>
+                            </div>
+                        </div>
+                        <button type="button" class="brief-btn brief-hankki-btn brief-hankki-close" data-bs-toggle="collapse" data-bs-target="#brief" aria-expanded="false" aria-controls="brief"><i class="bi bi-plus-lg when-closed" aria-hidden="true"></i><i class="bi bi-dash-lg when-open" aria-hidden="true"></i><span>앱 기획 <span class="when-closed">보기</span><span class="when-open">접기</span></span></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 기획 ========== -->
+        <section id="plan">
+            <div class="container">
+                <h2>맛집 앱도 레시피 앱도 많은데<br>고민은 그대로였습니다</h2>
+                <p class="lead">메뉴를 고르는 데 지친 사람에게는 더 많은 목록이 아니라 더 적은 선택이 필요합니다.</p>
+                <div class="less swiper" id="less">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide"><img src="images/cmood.webp" alt="상황을 고르는 네 개의 단추" draggable="false"><h3>상황으로 고른다</h3><p>메뉴 이름을 몰라도 됩니다. 지금 기분에 가까운 문장 하나면 충분합니다.</p></div>
+                        <div class="swiper-slide"><img src="images/cseason.webp" alt="사과, 꼬막, 과메기 제철 음식 목록" draggable="false"><h3>제철로 좁힌다</h3><p>떠오르는 음식이 없을 때는 지금 맛있는 재료가 기준이 됩니다.</p></div>
+                        <div class="swiper-slide"><img src="images/csaved.webp" alt="저장한 맛집 카드" draggable="false"><h3>저장한 곳을 꺼낸다</h3><p>저장만 해 둔 맛집을 오늘의 후보로 다시 보여 줍니다.</p></div>
+                    </div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 호랑이 ========== -->
+        <section id="tiger">
+            <div class="container">
+                <div class="row align-items-center gy-4">
+                    <div class="col-md-6"><button type="button" class="face" id="face" aria-label="호랑이를 눌러 표정 바꾸기"><img id="faceImg" src="images/think.webp" alt=""></button></div>
+                    <div class="col-md-6">
+                        <h2>내 마음을 따라<br>표정이 바뀌는 호랑이</h2>
+                        <div class="say" id="say" aria-live="polite"></div>
+                        <p>호랑이를 눌러 보세요. 고민하고, 웃고, 요리하는 세 표정이 앱의 흐름과 함께 갑니다.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 화면 규칙 ========== -->
+        <section id="rule">
+            <div class="container">
+                <h2>묻는 것은 하나,<br>보여 주는 메뉴도 하나</h2>
+                <div class="row gy-5">
+                    <div class="col-md-6"><h3>화면마다 질문 하나</h3><p>‘지금 어떤 상황인가요?’만 크게 두어 답하는 데 집중하게 합니다.</p></div>
+                    <div class="col-md-6"><h3>말하듯 쓴 보기</h3><p>분류 이름 대신 ‘데이트 중이에요’처럼 평소 쓰는 말로 적었습니다.</p></div>
+                    <div class="col-md-6"><h3>한 장씩 넘기는 메뉴</h3><p>사진을 크게 쓰고, 태그와 평점은 아래에 모았습니다.</p></div>
+                    <div class="col-md-6"><h3>다음 행동은 두 갈래</h3><p>다시 추천과 맛집추천. 주황색으로 먼저 누를 단추를 알려 줍니다.</p></div>
+                </div>
+                <div class="parts">
+                    <img src="images/ccard.webp" alt="메뉴 카드" loading="lazy">
+                    <div><img src="images/csearch.webp" alt="검색창" loading="lazy"><img src="images/cstep.webp" alt="레시피 카드" loading="lazy"><img src="images/cbtn.webp" alt="다시 추천과 맛집추천 단추" loading="lazy"><img src="images/cstat.webp" alt="기록 카드" loading="lazy"><img src="images/cnav.webp" alt="아래쪽 메뉴" loading="lazy"></div>
+                </div>
+                <div class="dots" id="dots"></div>
+            </div>
+        </section>
+
+        <!-- ========== 시연 영상 ========== -->
+        <section id="demo">
+            <div class="container">
+                <div class="row align-items-center gy-4">
+                    <div class="col-md-6"><h2>26초로 보는<br>한 끼 고르기</h2><p>시작부터 레시피, 맛집, 기록까지 이어지는 흐름을 영상으로 담았습니다.</p></div>
+                    <div class="col-md-6"><video data-auto src="images/demo.mp4" controls loop muted playsinline preload="metadata"></video></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <!-- 작업을 마치고: 모든 작품 페이지가 같은 모양입니다 (css/menu.css) -->
+            <div class="done">
+                <div>
+                    <h2>작업을 마치고</h2>
+                    <p><span class="sentence">찾아보는 앱이 아니라 정해 주는 앱을 목표로 했습니다.</span> <span class="sentence">화면마다 질문을 하나만 두어 고르는 일을 줄였습니다.</span></p>
+                </div>
+                <dl>
+                    <div><dt>작업</dt><dd>메뉴 추천 앱</dd></div>
+                    <div><dt>맡은 일</dt><dd>화면 흐름 설계, 앱 UI, AI 캐릭터</dd></div>
+                    <div><dt>도구</dt><dd>Figma, AI(기획 보조, 캐릭터)</dd></div>
+                </dl>
+            </div>
+            <a class="btn" href="../../../index.html#uiux"><i class="bi bi-arrow-left" aria-hidden="true"></i> 포트폴리오로 돌아가기</a>
+        </div>
+    </footer>
+
+    <!-- ========== 앱처럼 아래에 붙는 메뉴 ========== -->
+
+
+    <!-- ========== 오른쪽 아래를 따라다니는 페이지 메뉴 (css/menu.css, js/menu.js) ========== -->
+    <div class="pm pm-hide pm-talk" data-after="#plan">
+        <nav id="pmList" aria-label="페이지 메뉴"><ul>
+                <li><a href="#try">앱</a></li>
+                <li><a href="#plan">기획</a></li>
+                <li><a href="#tiger">호랑이</a></li>
+                <li><a href="#rule">화면</a></li>
+                <li class="pm-home"><a href="../../../index.html">포트폴리오</a></li>
+        </ul></nav>
+        <div class="pm-foot">
+            <button type="button" class="pm-now" aria-expanded="false" aria-controls="pmList"><span>메뉴</span><i class="bi bi-list" aria-hidden="true"></i></button>
+            <button type="button" id="topBtn" aria-label="맨 위로"><i class="bi bi-arrow-up" aria-hidden="true"></i></button>
+        </div>
+    </div>
+
+    <script src="../../../js/bootstrap.bundle.min.js"></script>
+    <script src="../../../vendor/swiper/swiper-bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    <script src="../../../js/more.js"></script>
+    <script src="../../../js/menu.js"></script>
+</body>
+
+</html>

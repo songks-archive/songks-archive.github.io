@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>영화 같은 하루 | 송경서</title>
+    <meta name="author" content="송경서">
+    <meta name="description" content="영화의전당 라이브러리를 소개하는 43초 홍보영상 포트폴리오입니다. 스크롤하면 건물 밖에서 서가와 열람실까지 13컷을 걸어 들어가고, 음악에 맞춘 컷 전환과 자막 방법을 볼 수 있습니다.">
+    <meta name="keywords" content="송경서, html,css, 영상, 영화의전당">
+    <meta name="robots" content="noindex, nofollow">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="icon" href="../../../images/fav-48.png" sizes="48x48" type="image/png">
+    <link rel="icon" href="../../../images/fav.svg" sizes="any" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../../../images/fav-180.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+    <!-- 부트스트랩 5, 부트스트랩 아이콘, 내가 쓴 CSS 순서 -->
+    <link rel="stylesheet" href="../../../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../../../css/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/app.css">
+    <!-- 모든 작업 페이지 공통 헤더와 메뉴 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="../../../css/menu.css">
+    <link rel="stylesheet" href="../../../css/brief.css">
+</head>
+
+<body>
+    <!-- ========== 포트폴리오 헤더 (모든 페이지 공통, css/menu.css) ========== -->
+    <header class="sh">
+        <div>
+            <a class="sh-me" href="../../../index.html" lang="en">Song KyeongSeo</a>
+            <nav aria-label="포트폴리오 메뉴"><ul lang="en">
+                <li><a href="../../../index.html#home">Home</a></li>
+                <li><a href="../../../index.html#branding">Branding</a></li>
+                <li><a href="../../../index.html#video" aria-current="true">Film</a></li>
+                <li><a href="../../../index.html#graphic">Graphic</a></li>
+                <li><a href="../../../index.html#uiux">App &amp; Web</a></li>
+                <li><a href="../../../index.html#about">About</a></li>
+                <li><a href="../../../index.html#contact">Contact</a></li>
+            </ul></nav>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- ========== 첫 화면: 건물 앞에 놓인 도서 카드 ========== -->
+        <section class="hero">
+            <img src="images/1.webp" width="960" height="540" alt="맑은 날의 영화의전당 외관">
+            <div class="slip">
+                <h1>영화보다 더<br>영화 같은 하루</h1>
+                <dl>
+                    <div><dt>장소</dt><dd>영화의전당 라이브러리</dd></div>
+                    <div><dt>길이</dt><dd>43초, 13컷</dd></div>
+                    <div><dt>찍은 도구</dt><dd>스마트폰과 DJI 카메라</dd></div>
+                </dl>
+                <button type="button" class="brief-btn brief-cinema-btn" data-bs-toggle="collapse" data-bs-target="#brief" aria-expanded="false" aria-controls="brief"><i class="bi bi-plus-lg when-closed" aria-hidden="true"></i><i class="bi bi-dash-lg when-open" aria-hidden="true"></i><span>영상 기획 <span class="when-closed">보기</span><span class="when-open">접기</span></span></button>
+            </div>
+        </section>
+
+
+        <!-- ========== 도서 카드의 버튼으로 여는 영상기획서 (css/brief.css) ========== -->
+        <section class="planbook">
+            <div class="container">
+                <div class="collapse brief-fold" id="brief">
+                <div class="brief brief-cinema">
+                    <h2 class="brief-line">아는 건물 안의 모르는 방</h2>
+                    <p class="brief-why">건물은 알지만 라이브러리는 모르는 사람을 문 안까지 데려오는 홍보 기획입니다. 완성한 43초 영상의 의도와, 실제 방문으로 이어지게 하는 배포 계획을 담았습니다.</p>
+                    <div class="brief-tabs" role="tablist" aria-label="영상기획서 차례">
+                        <button type="button" role="tab" id="briefTab1" class="active" data-bs-toggle="tab" data-bs-target="#briefPane1" aria-controls="briefPane1" aria-selected="true">목적</button>
+                        <button type="button" role="tab" id="briefTab2" class="" data-bs-toggle="tab" data-bs-target="#briefPane2" aria-controls="briefPane2" aria-selected="false" tabindex="-1">시청자</button>
+                        <button type="button" role="tab" id="briefTab3" class="" data-bs-toggle="tab" data-bs-target="#briefPane3" aria-controls="briefPane3" aria-selected="false" tabindex="-1">구성</button>
+                        <button type="button" role="tab" id="briefTab4" class="" data-bs-toggle="tab" data-bs-target="#briefPane4" aria-controls="briefPane4" aria-selected="false" tabindex="-1">제작</button>
+                        <button type="button" role="tab" id="briefTab5" class="" data-bs-toggle="tab" data-bs-target="#briefPane5" aria-controls="briefPane5" aria-selected="false" tabindex="-1">배포</button>
+                    </div>
+                    <div class="tab-content">
+                        <div class="tab-pane active" id="briefPane1" role="tabpanel" aria-labelledby="briefTab1" tabindex="0">
+                            <h3>알리는 일보다 먼저 풀 것</h3>
+                            <p class="brief-note">기획 단계에서 세운 가설입니다. 실제 홍보라면 방문객에게 직접 물어 확인합니다.</p>
+                            <ol class="brief-steps" style="--n:3">
+                                <li><i style=--c:#342d8e></i><b>몰라서 못 간다</b><p>행사를 보러 와도 라이브러리 앞은 지나칩니다.</p></li>
+                                <li><i style=--c:#d80088></i><b>망설여서 못 간다</b><p>누구나 들어가도 되는지, 돈을 내는지 알기 어렵습니다.</p></li>
+                                <li><i style=--c:#e0cf00></i><b>가 보고 싶다</b><p>영상 하나로 두 가지 망설임을 함께 풉니다.</p></li>
+                            </ol>
+                            <h3>영상과 안내문이 나눠 맡는 일</h3>
+                            <ul class="brief-rows">
+                                <li class="head"><span>맡는 곳</span><span>이유</span></li>
+                                <li><b>분위기</b><p>영상</p><p>조용하고 넓은 느낌은 글로 전하기 어렵습니다.</p></li>
+                                <li><b>여는 시간과 쉬는 날</b><p>공식 홈페이지</p><p>바뀔 수 있어 영상에 넣지 않습니다.</p></li>
+                                <li><b>빌리고 보는 방법</b><p>현장 안내</p><p>도착한 뒤 필요한 순간에 알려 줍니다.</p></li>
+                            </ul>
+                            <p class="brief-big">이 영상의 성공은 “예쁘다”&#8288;가 아니라 “다음에 가면 들러야지”라는 말입니다.</p>
+                        </div>
+                        <div class="tab-pane" id="briefPane2" role="tabpanel" aria-labelledby="briefTab2" tabindex="0">
+                            <h3>누구에게 보여 줄까</h3>
+                            <ul class="brief-rows">
+                                <li class="head"><span>찾아온 까닭</span><span>들르게 할 이유</span></li>
+                                <li class=first><b>행사를 보러 온 사람</b><p>공연이나 상영까지 시간이 남습니다.</p><p>가까운 곳에 쉬며 볼 자리가 있습니다.</p></li>
+                                <li><b>영화를 공부하는 학생</b><p>시나리오와 원서를 찾습니다.</p><p>한곳에서 자료를 살펴볼 수 있습니다.</p></li>
+                                <li><b>조용한 곳을 찾는 시민</b><p>카페 말고 갈 곳이 필요합니다.</p><p>천천히 머물 수 있습니다.</p></li>
+                            </ul>
+                            <h3>대표 시청자 한 사람</h3>
+                            <div class="brief-person"><img src="images/n1.webp" alt="" loading="lazy"><div><p class="brief-quote">“영화의전당은 자주 가는데, 거기 도서관이 있어요?”</p><p>친구와 상영을 기다리는 20대 관객 (가상 인물)</p><ul><li><b>보는 곳</b>상영 전 대기하며 휴대폰을 봅니다.</li><li><b>멈추는 이유</b>방금 지나온 건물이 화면에 나옵니다.</li><li><b>넘기는 이유</b>기관 소개와 인사말이 길면 닫습니다.</li></ul></div></div>
+                            <h3>문 앞까지 오는 걸음</h3>
+                            <ol class="brief-steps" style="--n:4">
+                                <li><i style=--c:#342d8e></i><b>알아본다</b><p>익숙한 외관을 봅니다.</p></li>
+                                <li><i style=--c:#342d8e></i><b>놀란다</b><p>안에 이런 곳이 있음을 압니다.</p></li>
+                                <li><i style=--c:#d80088></i><b>저장한다</b><p>다음 방문 때 보려고 남깁니다.</p></li>
+                                <li><i style=--c:#e0cf00></i><b>들른다</b><p>행사 전후로 문을 엽니다.</p></li>
+                            </ol>
+                        </div>
+                        <div class="tab-pane" id="briefPane3" role="tabpanel" aria-labelledby="briefTab3" tabindex="0">
+                            <h3>안내보다 산책처럼</h3>
+                            <ul class="brief-rows">
+                                <li class="head"><span>보는 사람의 질문</span><span>이유</span></li>
+                                <li><b>들어가기 전</b><p>“여기가 어디지?”</p><p>아는 건물에서 시작하면 길을 떠올립니다.</p></li>
+                                <li><b>둘러보는 동안</b><p>“무엇을 할 수 있지?”</p><p>공간마다 할 일이 하나씩 보여야 합니다.</p></li>
+                                <li><b>나온 뒤</b><p>“나도 가도 되나?”</p><p>다시 입구가 보이면 스스로 들어가는 모습을 그립니다.</p></li>
+                            </ul>
+                            <h3>기관 홍보영상에서 이 영상의 자리</h3>
+                            <p class="brief-note">다른 기관을 조사한 결과가 아니라, 영상의 방향을 정하려고 나눈 그림입니다.</p>
+                            <div class="brief-two"><div class="brief-map"><span>함께 걷는 느낌</span><span>설명을 듣는 느낌</span><span>기관 중심</span><span>방문자 중심</span><b style="--x:27%;--y:77%">기관 소개</b><b style="--x:27%;--y:22%">건축 영상</b><b style="--x:74%;--y:77%">이용 안내</b><b class="here" style="--x:73%;--y:26%">이 영상</b></div><div><h3>말하는 방식</h3><ul class="brief-say">
+                                <li><b>공간 이름은 짧게</b>찾아갈 때 필요한 말만 남깁니다.</li>
+                                <li><b>눈으로 확인되는 자랑</b>화면에 보이는 것만 이야기합니다.</li>
+                                <li class=no><b>“최고의 문화 공간”</b>누구나 쓰는 칭찬은 기억에 남지 않습니다.</li>
+                                <li class=no><b>연혁과 조직 소개</b>가 보고 싶은 마음과 멀어집니다.</li>
+                            </ul></div></div>
+                        </div>
+                        <div class="tab-pane" id="briefPane4" role="tabpanel" aria-labelledby="briefTab4" tabindex="0">
+                            <h3>조용한 공간을 찍는 약속</h3>
+                            <ul class="brief-rows">
+                                <li class="head"><span>지킬 것</span><span>피할 것</span></li>
+                                <li><b>움직임</b><p>사람이 걷는 속도로 천천히</p><p>갑자기 빨라지는 확대와 흔들림</p></li>
+                                <li><b>소리</b><p>공간을 해치지 않는 잔잔한 음악</p><p>대사처럼 들리는 가사</p></li>
+                                <li><b>사람</b><p>책장과 공간이 먼저 보이게</p><p>이용자의 얼굴과 화면</p></li>
+                            </ul>
+                            <h3>다음 촬영에서 더할 장면</h3>
+                            <p class="brief-note">지금 영상에 없는 장면으로, 다시 만든다면 더하고 싶은 것입니다.</p>
+                            <ol class="brief-steps" style="--n:3">
+                                <li><i style=--c:#342d8e></i><b>손</b><p>책을 꺼내고 넘기는 모습으로 이용하는 느낌을 더합니다.</p></li>
+                                <li><i style=--c:#d80088></i><b>빛의 변화</b><p>낮과 저녁을 이어 머무는 시간을 보여 줍니다.</p></li>
+                                <li><i style=--c:#e0cf00></i><b>입구까지 가는 길</b><p>건물 밖에서 문 앞까지를 끊지 않고 찍습니다.</p></li>
+                            </ol>
+                            <h3>미리 살필 위험</h3>
+                            <ul class="brief-rows">
+                                <li class="head"><span>걱정</span><span>대비</span></li>
+                                <li><b>촬영 허락</b><p>공간과 자료를 찍을 수 없는 곳이 있습니다.</p><p>담당자와 범위를 먼저 정합니다.</p></li>
+                                <li><b>포스터와 표지</b><p>작품의 저작권이 있습니다.</p><p>한 작품을 크게 오래 보여 주지 않습니다.</p></li>
+                                <li><b>숫자의 변화</b><p>자료 수는 해마다 달라집니다.</p><p>확인한 날짜를 적고 새로 고칩니다.</p></li>
+                            </ul>
+                        </div>
+                        <div class="tab-pane" id="briefPane5" role="tabpanel" aria-labelledby="briefTab5" tabindex="0">
+                            <h3>어디에서 만나게 할까</h3>
+                            <p class="brief-note">43초 영상은 완성본이고, 나머지는 배포할 때 새로 나눌 계획입니다.</p>
+                            <ul class="brief-rows">
+                                <li class="head"><span>올릴 곳</span><span>맡은 일</span></li>
+                                <li><b>43초</b><p>유튜브, 라이브러리 안내 페이지</p><p>처음부터 끝까지 함께 둘러봅니다.</p></li>
+                                <li><b>15초 세로</b><p>인스타그램 릴스</p><p>공간 하나만 골라 궁금하게 합니다.</p></li>
+                                <li><b>소리 없는 화면</b><p>건물 안 화면, 매표소 옆</p><p>지금 바로 갈 수 있는 사람에게 보입니다.</p></li>
+                                <li><b>QR 안내</b><p>상영 안내문, 좌석 옆</p><p>영상에서 길 안내로 바로 이어집니다.</p></li>
+                            </ul>
+                            <h3>행사와 함께 움직이는 순서</h3>
+                            <ol class="brief-steps" style="--n:3">
+                                <li><i style=--c:#342d8e></i><b>행사 전</b><p>예매한 사람에게 “일찍 오면 들를 곳”으로 보여 줍니다.</p></li>
+                                <li><i style=--c:#d80088></i><b>행사 날</b><p>건물 안 화면에서 라이브러리 방향을 함께 알립니다.</p></li>
+                                <li><i style=--c:#e0cf00></i><b>행사 뒤</b><p>상영작과 이어지는 책과 자료를 소개합니다.</p></li>
+                            </ol>
+                            <h3>확인할 숫자 (KPI)</h3>
+                            <p class="brief-note">이 영상으로 잰 방문 숫자는 아직 없습니다. 올리기 전 한 달의 방문 기록을 기준선으로 삼습니다.</p>
+                            <ul class="brief-rows">
+                                <li class="head"><span>보는 지표</span><span>낮으면 바꿀 것</span></li>
+                                <li><b>들어와 봤나</b><p>라이브러리 방문자 수</p><p>영상 끝에 찾아가는 길을 더합니다.</p></li>
+                                <li><b>영상 덕분인가</b><p>QR로 길 안내를 연 횟수</p><p>안내문의 자리와 문구를 바꿉니다.</p></li>
+                                <li><b>다시 왔나</b><p>다시 찾은 사람의 비율</p><p>공간별 이용 방법을 짧은 영상으로 만듭니다.</p></li>
+                            </ul>
+                        </div>
+                    </div>
+                <button type="button" class="brief-btn brief-cinema-close" data-bs-toggle="collapse" data-bs-target="#brief" aria-expanded="false" aria-controls="brief"><i class="bi bi-plus-lg when-closed" aria-hidden="true"></i><i class="bi bi-dash-lg when-open" aria-hidden="true"></i><span>영상 기획 <span class="when-closed">보기</span><span class="when-open">접기</span></span></button>
+                </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 영상 ========== -->
+        <section class="screen" id="film">
+            <div class="container">
+                <div class="film">
+                    <video id="video" data-auto src="../../../video/cinema.mp4" poster="images/n1.webp" controls muted playsinline preload="metadata" aria-label="영화의전당 라이브러리 홍보영상 43초"></video>
+                    <button type="button" class="sound"></button>
+                </div>
+                <div class="score" id="score"></div>
+                <p>막대 하나가 한 컷입니다. 분홍 막대로 넘어가는 여섯 번은 음악의 강한 박자에 맞췄습니다. 누르면 그 컷부터 재생됩니다.</p>
+            </div>
+        </section>
+
+        <!-- ========== 기획: 건물이 문처럼 열리면 라이브러리가 나타납니다 ========== -->
+        <section class="why" id="why">
+            <div class="container">
+                <div class="row align-items-center g-4 g-lg-5">
+                    <div class="col-lg-6 order-lg-2">
+                        <div class="door" role="img" aria-label="영화의전당 외관이 양쪽으로 열리며 라이브러리 간판이 나타나는 그림">
+                            <img src="images/2.webp" width="960" height="540" alt="">
+                            <i></i><i></i>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 say">
+                        <p>영화의전당에는 행사와 팝업이 많지만 <mark>라이브러리는 잘 알려지지 않았습니다.</mark></p>
+                        <p>영화의전당에 가 봤지만 라이브러리는 모르는 사람에게</p>
+                        <p>가려진 이 공간을 <mark>소개하고 싶었습니다.</mark></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 산책: 스크롤한 만큼 안으로 걸어 들어갑니다 ========== -->
+        <section class="walk" id="walk">
+            <div class="room" id="room">
+                <div class="view" id="view"></div>
+                <div class="sign" aria-live="polite"><b id="place"></b><span id="count"></span></div>
+                <div class="path" id="path"></div>
+            </div>
+        </section>
+
+        <!-- ========== 숫자 ========== -->
+        <section class="facts">
+            <div class="container">
+                <h2>긴 설명 대신 숫자로</h2>
+                <div class="row gy-4">
+                    <div class="col-md-7"><b data-n="48400">48,400</b><mark>여 종</mark><p>서가 장면의 자막에 넣은 영화 자료의 규모</p></div>
+                    <div class="col-md-5"><b data-n="4902">4,902</b><mark>편</mark><p>멀티미디어실 장면의 자막에 넣은 고전·독립영화의 수</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 방법: 넘겨 보는 도서 카드 ========== -->
+        <section class="rule" id="rule">
+            <div class="container">
+                <h2>처음 온 사람도<br>길을 잃지 않게</h2>
+                <div class="deck">
+                    <article><figure><img src="images/2.webp" alt="영상을 여는 라이브러리 간판"><img class="last" src="images/13.webp" alt="영상을 닫는 라이브러리 간판"></figure><h3>밖에서 안으로, 다시 간판 앞으로</h3><p>같은 간판으로 열고 닫아 한&nbsp;바퀴 둘러본 여운을 남깁니다.</p></article>
+                    <article><figure class="beat"><img src="images/10.webp" alt="음악에 맞춰 바뀌는 카드 벽 장면"><span><i></i><i></i><i></i><i></i><i></i><i></i></span></figure><h3>음악이 커지면 장면이 바뀐다</h3><p>20초부터 여섯 번의 전환을 강한 박자에 맞췄습니다.</p></article>
+                    <article><figure style="--x:18%;--y:58%;--z:1.5"><img src="images/9.webp" alt="4,902편이라는 숫자와 노란 무료감상 자막이 있는 장면"></figure><h3>숫자와 노란 단어</h3><p>꼭 기억할 말에만 노란색을 써서 짧은 자막도 눈에 남습니다.</p></article>
+                    <article><figure style="--x:2%;--y:98%;--z:2.5"><img src="images/11.webp" alt="왼쪽 아래에 음악자료 열람실 이름표가 있는 장면"></figure><h3>어디인지 바로 아는 이름표</h3><p>공간 이름을 늘 왼쪽 아래 같은 자리에 작게 넣었습니다.</p></article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 색: 책장에 꽂힌 책 ========== -->
+        <section class="shelf" id="shelf" aria-label="영상에 쓴 색"><div class="container"><div class="books" id="books"></div></div></section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <!-- 작업을 마치고: 모든 작품 페이지가 같은 모양입니다 (css/menu.css) -->
+            <div class="done">
+                <div>
+                    <h2>작업을 마치고</h2>
+                    <p><span class="sentence">잘 알려지지 않은 라이브러리를 43초, 13컷으로 소개했습니다.</span> <span class="sentence">밖에서 안으로 걸어 들어갔다가 다시 간판 앞에서 끝납니다.</span></p>
+                </div>
+                <dl>
+                    <div><dt>작업</dt><dd>라이브러리 홍보영상</dd></div>
+                    <div><dt>맡은 일</dt><dd>현장 촬영, 컷 편집, 자막, 음악 편집</dd></div>
+                    <div><dt>도구</dt><dd>Premiere Pro, 스마트폰과 DJI 카메라</dd></div>
+                    <div><dt>형식</dt><dd>가로 16:9, 43초</dd></div>
+                </dl>
+            </div>
+            <a class="btn" href="../../../index.html#video"><i class="bi bi-arrow-left" aria-hidden="true"></i> 포트폴리오로 돌아가기</a>
+        </div>
+    </footer>
+
+
+    <!-- ========== 오른쪽 아래를 따라다니는 페이지 메뉴 (css/menu.css, js/menu.js) ========== -->
+    <div class="pm pm-hide pm-stack" data-after="#why">
+        <nav id="pmList" aria-label="페이지 메뉴"><ul>
+                <li><a href="#film">영상</a></li>
+                <li><a href="#walk">산책</a></li>
+                <li><a href="#rule">방법</a></li>
+                <li><a href="#shelf">색</a></li>
+                <li class="pm-home"><a href="../../../index.html">포트폴리오</a></li>
+        </ul></nav>
+        <div class="pm-foot">
+            <button type="button" class="pm-now" aria-expanded="false" aria-controls="pmList"><span>메뉴</span><i class="bi bi-list" aria-hidden="true"></i></button>
+            <button type="button" id="topBtn" aria-label="맨 위로"><i class="bi bi-arrow-up" aria-hidden="true"></i></button>
+        </div>
+    </div>
+
+    <script src="../../../js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    <script src="../../../js/more.js"></script>
+    <script src="../../../js/menu.js"></script>
+</body>
+
+</html>

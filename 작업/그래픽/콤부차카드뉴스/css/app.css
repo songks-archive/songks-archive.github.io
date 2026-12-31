@@ -1,0 +1,502 @@
+/* 콤부차: 천천히 익어 가는 발효 일기 */
+:root {
+    --wine: #7a2234;
+    --deep: #2a171d;
+    --cream: #f0ebe1;
+    --pink: #e79a92;
+    --tea: #d9a93a;
+    --point: #d2574f;
+    --top-bg: var(--deep);
+    --top-ink: #fff;
+    --gap: clamp(62px, 7.4vw, 112px);
+    --eng: "Archivo Black", sans-serif;
+}
+
+html {
+    scroll-padding-top: 58px;
+}
+
+body {
+    background: var(--cream);
+    color: var(--deep);
+    font: clamp(16px, 15.08px + 0.26vw, 20px)/1.8 "IBM Plex Sans KR", sans-serif;
+}
+
+section {
+    padding-block: var(--gap);
+}
+
+h2 {
+    margin-bottom: 28px;
+    font-size: clamp(30px, 4.2vw, 54px);
+    font-weight: 700;
+    letter-spacing: -.035em;
+    line-height: 1.3;
+}
+
+/* ========== 첫 화면 ========== */
+.hero {
+    position: relative;
+    padding: clamp(24px, 4vw, 50px) 0 clamp(50px, 6vw, 80px);
+    overflow: hidden;
+    background: var(--wine);
+    color: #fff;
+}
+
+.word {
+    position: relative;
+    color: var(--cream);
+    font: clamp(92px, 27.5vw, 372px)/.86 var(--eng);
+    letter-spacing: -.055em;
+    text-align: center;
+}
+
+.word span {
+    position: absolute;
+    right: 2%;
+    bottom: -.34em;
+    z-index: 2;
+    color: var(--pink);
+    font: .34em/1 "Great Vibes", cursive;
+    letter-spacing: 0;
+}
+
+.hero .container {
+    position: relative;
+}
+
+.hero img {
+    position: relative;
+    display: block;
+    width: min(62%, 520px);
+    margin: -7% 0 0 6%;
+}
+
+.intro {
+    position: absolute;
+    right: max(4vw, 22px);
+    bottom: 0;
+    width: min(36%, 420px);
+}
+
+h1 {
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 700;
+    letter-spacing: -.035em;
+    line-height: 1.3;
+}
+
+.bubbles i {
+    position: absolute;
+    bottom: -40px;
+    left: var(--x);
+    width: var(--s);
+    height: var(--s);
+    border: 2px solid var(--pink);
+    border-radius: 50%;
+    opacity: .6;
+    animation: rise var(--t) linear var(--d) infinite;
+}
+
+@keyframes rise {
+    50% { margin-left: 24px; }
+    to { transform: translateY(-1000px); }
+}
+
+/* ========== 여덟 장 ========== */
+#cards {
+    padding-top: 0;
+}
+
+.reel {
+    padding-inline: max(4vw, 22px, calc((100vw - 1200px) / 2 + 4vw));
+}
+
+.reel button {
+    width: clamp(236px, 25vw, 340px);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    text-align: left;
+}
+
+.reel img {
+    display: block;
+    width: 100%;
+    margin-bottom: 14px;
+}
+
+.reel b {
+    display: block;
+    color: var(--wine);
+    font-size: clamp(18px, 16.62px + 0.38vw, 24px);
+}
+
+.move {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 28px;
+}
+
+.move button {
+    width: 54px;
+    height: 54px;
+    border: 2px solid var(--deep);
+    border-radius: 50%;
+    background: none;
+    color: var(--deep);
+    font-size: clamp(20px, 18.62px + 0.38vw, 26px);
+}
+
+.move .swiper-button-disabled {
+    opacity: .35;
+}
+
+.move button:hover {
+    background: var(--deep);
+    color: #fff;
+}
+
+/* ========== 온도 ========== */
+#heat {
+    --track: #ffffff99;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    padding: 0;
+    background: var(--hot, #7a2234);
+    color: #fff;
+    transition: background .4s;
+}
+
+.thermo {
+    position: relative;
+    height: min(88vh, 720px);
+    aspect-ratio: 435 / 1350;
+    overflow: hidden;
+}
+
+.thermo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+}
+
+.thermo i {
+    position: absolute;
+    top: var(--at);
+    left: 0;
+    width: 100%;
+    height: 6px;
+    margin-top: -3px;
+    background: #ff4b3e;
+    box-shadow: 0 0 0 2px #fff;
+    transition: top .12s;
+}
+
+.talk {
+    align-self: center;
+    width: 100%;
+    max-width: 760px;
+    margin: auto;
+    padding: 40px clamp(20px, 6vw, 90px);
+}
+
+.num {
+    font: clamp(84px, 17vw, 230px)/.95 var(--eng);
+    letter-spacing: -.05em;
+}
+
+.num span {
+    font-family: Archivo, "IBM Plex Sans KR", sans-serif;
+    font-weight: 400;
+    font-size: .6em;
+    vertical-align: .42em;
+}
+
+.talk h2 {
+    margin: 14px 0 8px;
+    font-size: clamp(25px, 3vw, 38px);
+}
+
+#heatText {
+    min-height: 3.6em;
+}
+
+label {
+    font-weight: 700;
+}
+
+.why {
+    margin: 24px 0 0;
+}
+
+.form-range {
+    height: 48px;
+}
+
+.form-range::-webkit-slider-runnable-track {
+    height: 6px;
+    background: var(--track, #2a171d);
+}
+
+.form-range::-moz-range-track {
+    height: 6px;
+    background: var(--track, #2a171d);
+}
+
+.form-range::-webkit-slider-thumb {
+    width: 34px;
+    height: 34px;
+    margin-top: -14px;
+    border: 5px solid #fff;
+    background: var(--point);
+    box-shadow: 0 2px 8px #0006;
+}
+
+.form-range::-moz-range-thumb {
+    width: 26px;
+    height: 26px;
+    border: 5px solid #fff;
+    background: var(--point);
+}
+
+/* ========== 여섯 단계 ========== */
+#six img {
+    display: block;
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+#six b {
+    display: block;
+    font-size: clamp(17px, 15.62px + 0.38vw, 23px);
+}
+
+/* PC: 제목을 왼쪽에 두고 사진 여섯 장을 조금 작게 놓습니다 */
+@media (min-width: 992px) {
+    #steps .container {
+        display: grid;
+        grid-template-columns: 4fr 8fr;
+        gap: 40px;
+    }
+
+    #steps h2 { font-size: clamp(30px, 3.2vw, 44px); }
+}
+
+/* ========== 일기 ========== */
+#diary {
+    background: var(--day, #ecd592);
+    transition: background .4s;
+}
+
+.jar {
+    position: relative;
+    width: min(100%, 310px);
+    aspect-ratio: 295 / 513;
+    max-height: 640px;
+    margin: auto;
+    overflow: hidden;
+}
+
+.jar img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity .45s;
+}
+
+.jar .on {
+    opacity: 1;
+}
+
+.date {
+    color: var(--wine);
+    font: clamp(76px, 13vw, 176px)/1 var(--eng);
+    letter-spacing: -.05em;
+}
+
+#diary h2 {
+    margin: 12px 0 8px;
+    font-size: clamp(26px, 3vw, 38px);
+}
+
+#dayText {
+    min-height: 3.6em;
+}
+
+.ends {
+    display: flex;
+    justify-content: space-between;
+}
+
+#feed img {
+    display: block;
+    width: 100%;
+}
+
+/* PC와 태블릿: 세 장을 나란히 놓습니다 */
+.phones .swiper-wrapper {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(16px, 2vw, 24px);
+}
+
+.phones .swiper-slide {
+    width: auto;
+}
+
+.phones .swiper-pagination {
+    display: none;
+}
+
+footer {
+    padding: clamp(52px, 6vw, 84px) 0 96px;
+    background: var(--wine);
+    color: #fff;
+}
+
+.script {
+    margin-bottom: 20px;
+    color: var(--pink);
+    font: clamp(50px, 8vw, 104px)/1.1 "Great Vibes", cursive;
+}
+
+footer .btn {
+    margin-top: 14px;
+    padding: 12px 24px;
+    border-radius: 50px;
+    background: var(--cream);
+    color: var(--deep);
+    font-size: clamp(16px, 15.08px + 0.26vw, 20px);
+}
+
+footer .btn:hover {
+    background: var(--pink);
+}
+
+.modal-dialog {
+    max-width: min(92vw, calc(88vh * .8));
+}
+
+.modal-content {
+    border: 0;
+    border-radius: 0;
+}
+
+.modal .btn-close {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 1;
+    padding: 16px;
+    background-color: #fff;
+    opacity: 1;
+}
+
+/* 태블릿: 글이 사진과 겹치지 않게 사진을 줄입니다 */
+@media (min-width: 768px) and (max-width: 1100px) {
+    .hero img {
+        width: 52%;
+        margin-left: 2%;
+    }
+}
+
+@media (max-width: 767.98px) {
+    /* 휴대폰: 피드 그림을 옆으로 밀어서 넘깁니다 */
+    .phones { margin-inline: calc(-1 * max(4vw, 24px)); }
+    .phones .swiper-wrapper { display: flex; gap: 0; }
+    .phones .swiper-slide { width: 76%; }
+
+    .phones .swiper-pagination {
+        --swiper-pagination-color: var(--wine);
+        --swiper-pagination-bullet-size: 10px;
+        --swiper-pagination-bullet-horizontal-gap: 6px;
+        position: static;
+        display: block;
+        margin-top: 18px;
+    }
+
+    .hero img {
+        width: 82%;
+        margin: 2% auto 26px;
+    }
+
+    .intro {
+        position: static;
+        width: auto;
+    }
+
+    .jar {
+        width: 230px;
+    }
+
+    #heat {
+        grid-template-columns: 34% 1fr;
+    }
+
+    .thermo {
+        height: 100%;
+        aspect-ratio: auto;
+    }
+}
+
+/* ========== 공통 ========== */
+body {
+    word-break: keep-all;
+    overflow-x: clip;
+}
+
+body:focus {
+    outline: 0;
+}
+
+img {
+    max-width: 100%;
+}
+
+figure,
+dl,
+dd {
+    margin: 0;
+}
+
+.container {
+    max-width: 1200px;
+    padding-inline: max(4vw, 24px);
+}
+
+:focus-visible {
+    outline: 3px solid var(--point);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    html {
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ========== PC: 문장마다 줄을 바꾸고 줄 길이를 고르게 (모바일은 그대로) ========== */
+@media (min-width: 992px) {
+    body {
+        text-wrap: balance;
+    }
+
+    .sentence {
+        display: block;
+    }
+}

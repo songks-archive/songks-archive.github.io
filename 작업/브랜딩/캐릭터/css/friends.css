@@ -1,0 +1,381 @@
+/* 캐릭터 페이지 표지: 네 캐릭터 피크닉 */
+@font-face {
+    font-family: "Cafe24 Syongsyong";
+    src: url(fonts/syongsyong.woff2) format("woff2");
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Cafe24 Ssukssuk";
+    src: url(fonts/ssukssuk.woff2) format("woff2");
+    font-display: swap;
+}
+
+body {
+    background: #1c2416;
+    word-break: keep-all;
+}
+
+.friends h1,
+.friends p {
+    margin: 0;
+    font-weight: 400;
+}
+
+.friends {
+    position: relative;
+    z-index: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: calc(100svh - var(--site-h));
+    overflow: hidden;
+    background: #1c2416;
+    color: #fff;
+    font-family: "Cafe24 Syongsyong", "Pretendard Variable", Pretendard, sans-serif;
+}
+
+/* ========== 장면 ========== */
+.fr-scene {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+}
+
+.fr-scene img,
+.fr-scene canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 60%;
+}
+
+.fr-scene::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(24, 32, 18, .5), rgba(24, 32, 18, 0) 30%);
+}
+
+/* ========== 제목 ========== */
+.fr-head,
+.fr-foot {
+    padding-inline: clamp(20px, 5vw, 96px);
+}
+
+.fr-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding-top: clamp(26px, 4.2vw, 80px);
+}
+
+.fr-title {
+    font-size: clamp(40px, 7.2vw, 124px);
+    line-height: 1;
+    text-shadow: 0 2px 18px rgba(24, 32, 18, .45);
+}
+
+.fr-sub {
+    font-size: clamp(16px, 1.5vw, 26px);
+    line-height: 1.2;
+    text-shadow: 0 1px 10px rgba(24, 32, 18, .6);
+}
+
+/* 부제목 Friends는 옆 글씨보다 크게 */
+.fr-sub b {
+    margin-right: .25em;
+    font-size: 1.9em;
+    font-weight: 400;
+}
+
+.fr-back {
+    margin-top: .5em;
+    padding: .55em 1.1em;
+    border-radius: 2em;
+    background: #fff;
+    color: #1c2416;
+    font-family: "Pretendard Variable", Pretendard, sans-serif;
+    font-size: clamp(16px, 1.2vw, 21px);
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* ========== 이름 네 개 ========== */
+.fr-foot {
+    padding-top: clamp(70px, 9vw, 150px);
+    padding-bottom: clamp(16px, 1.8vw, 32px);
+    background: linear-gradient(0deg, rgba(24, 30, 16, .88) 35%, rgba(24, 30, 16, 0));
+}
+
+#fr-names {
+    --bs-gutter-x: clamp(16px, 2vw, 36px);
+    margin-bottom: 0;
+}
+
+.fr-name {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    width: 100%;
+    height: clamp(76px, 8vw, 132px);
+    padding: 0 0 8px;
+    border: 0;
+    border-radius: 8px;
+    color: #fff;
+    text-decoration: none;
+}
+
+.fr-label,
+.fr-label span {
+    display: block;
+}
+
+.fr-label {
+    text-shadow: 0 0 14px rgba(20, 28, 14, .85), 0 1px 4px rgba(20, 28, 14, .7);
+    transition: transform .3s cubic-bezier(.2, .8, .3, 1), color .2s;
+}
+
+.fr-label .en {
+    font-size: clamp(25px, 2.7vw, 48px);
+    line-height: 1.1;
+}
+
+.fr-label .ko {
+    font-size: clamp(16px, 1.25vw, 21px);
+    line-height: 1.4;
+}
+
+/* 이름을 고르면 캐릭터가 톡 튀어나옵니다 */
+.fr-name img {
+    width: auto;
+    height: 100%;
+    object-fit: contain;
+    object-position: 50% 100%;
+    opacity: 0;
+    transform: translate(-18px, 22px) scale(.6) rotate(-10deg);
+    transform-origin: 50% 100%;
+    transition: transform .38s cubic-bezier(.2, 1.5, .4, 1), opacity .16s;
+}
+
+.fr-name:focus-visible img {
+    opacity: 1;
+    transform: none;
+}
+
+.fr-name:focus-visible .fr-label {
+    color: var(--c);
+}
+
+@media (hover: hover) {
+    .fr-name:hover img {
+        opacity: 1;
+        transform: none;
+    }
+
+    .fr-name:hover .fr-label {
+        color: var(--c);
+        transform: translateY(-3px);
+    }
+}
+
+.friends :focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 4px;
+}
+
+/* ========== 태블릿, 세로 화면: 그림 아래에 이름 ========== */
+@media (max-width: 991.98px), (max-aspect-ratio: 14/10) {
+    .friends {
+        justify-content: flex-start;
+    }
+
+    .fr-scene {
+        position: relative;
+        aspect-ratio: 16 / 9;
+    }
+
+    .fr-head {
+        position: absolute;
+        inset: 0 0 auto;
+    }
+
+    /* 남는 높이를 이름과 캐릭터 그림이 채웁니다 */
+    .fr-foot {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        padding-block: 24px;
+        background: none;
+    }
+
+    #fr-names {
+        flex: 1;
+    }
+
+    .fr-name img {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 991.98px), (min-width: 768px) and (max-aspect-ratio: 14/10) {
+    .fr-name {
+        flex-direction: column-reverse;
+        align-items: center;
+        height: auto;
+        text-align: center;
+    }
+
+    .fr-name img {
+        height: clamp(84px, min(22vw, calc(100svh - var(--site-h)) - 56.25vw - 150px), 260px);
+        max-width: 100%;
+    }
+}
+
+/* ========== 휴대폰: 한 줄에 한 명 ========== */
+@media (max-width: 767.98px) {
+    .fr-scene {
+        aspect-ratio: 4 / 3;
+    }
+
+    /* 제목은 한 줄로 */
+    .fr-title,
+    .fr-sub {
+        white-space: nowrap;
+    }
+
+    .fr-title {
+        font-size: clamp(30px, 8.6vw, 56px);
+    }
+
+    .fr-sub b {
+        font-size: 1.4em;
+    }
+
+    .fr-back {
+        margin-top: 0;
+        padding: .4em .8em;
+    }
+
+    .fr-name {
+        height: clamp(92px, 14svh, 130px);
+    }
+
+    .fr-label {
+        flex: 1;
+    }
+
+    .fr-label .en {
+        font-size: clamp(30px, 8.6vw, 44px);
+    }
+
+    .fr-label .ko {
+        font-size: clamp(17px, 4.6vw, 22px);
+    }
+}
+
+/* ========== 브랜딩 기획: 버튼은 그림 왼쪽 아래, 기획서는 그림 밑 ========== */
+.fr-plan-btn {
+    position: absolute;
+    bottom: clamp(18px, 2vw, 34px);
+    left: clamp(20px, 5vw, 96px);
+    margin: 0;
+    border: 0;
+    border-radius: 2em;
+    background: #fffdf6;
+    color: #1c2416;
+    font-family: "Cafe24 Syongsyong", "Pretendard Variable", Pretendard, sans-serif;
+}
+
+.fr-plan-btn:hover {
+    background: #a9dd9b;
+}
+
+/* 이름 네 개는 버튼 위로 올립니다 */
+.fr-foot {
+    padding-bottom: calc(clamp(18px, 2vw, 34px) + 62px);
+}
+
+.fr-plan {
+    --deep: #a9dd9b;
+    font: clamp(19px, 17.62px + .38vw, 25px)/1.65 "Cafe24 Ssukssuk", "Pretendard Variable", Pretendard, sans-serif;
+    overflow-wrap: break-word;
+}
+
+.fr-plan .brief {
+    margin-block: clamp(20px, 3vw, 44px) clamp(40px, 5vw, 80px);
+}
+
+.fr-plan :is(h2, h3, .brief-big, .brief-tabs button) {
+    font-family: "Cafe24 Syongsyong", "Pretendard Variable", Pretendard, sans-serif;
+    font-weight: 400;
+}
+
+/* 태블릿, 세로 화면, 휴대폰: 그림이 끝나는 곳에 맞춥니다 */
+@media (max-width: 991.98px), (max-aspect-ratio: 14/10) {
+    .fr-plan-btn {
+        top: calc(56.25vw - 14px);
+        bottom: auto;
+        transform: translateY(-100%);
+    }
+
+    .fr-foot {
+        padding-bottom: 24px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .fr-plan-btn {
+        top: calc(75vw - 12px);
+        min-height: 44px;
+        padding: 6px 16px;
+    }
+}
+
+/* ========== 마무리: 다른 작업과 작업 정보 ========== */
+.fr-end {
+    padding-bottom: clamp(44px, 5vw, 76px);
+    background: #fffdf6;
+    color: #1c2416;
+    font-family: "Pretendard Variable", Pretendard, sans-serif;
+}
+
+.fr-end > .same-box .same {
+    padding-top: clamp(44px, 4.6vw, 76px);
+}
+
+.fr-end :is(h2, .same-title) {
+    font-family: "Cafe24 Syongsyong", "Pretendard Variable", Pretendard, sans-serif;
+    font-weight: 400;
+}
+
+.fr-end .fr-back {
+    display: inline-block;
+    margin-top: 0;
+    background: #1c2416;
+    color: #fff;
+}
+
+/* 휴대폰: 양옆 여백을 위쪽 그림의 글씨와 맞춥니다 */
+@media (max-width: 767.98px) {
+    .fr-end .container {
+        padding-inline: 20px;
+    }
+}
+
+/* 'AI 사용 범위'가 한 줄에 들어가게 */
+.fr-end .done > dl > div {
+    grid-template-columns: 6.5em 1fr;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .friends * {
+        animation: none !important;
+        transition-duration: .01s !important;
+    }
+}

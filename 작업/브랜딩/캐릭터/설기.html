@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>설기 · 캐릭터 기획 | 송경서</title>
+    <meta name="author" content="송경서">
+    <meta name="description" content="백호 캐릭터 설기의 기획, 성격, 턴어라운드, 표정, 포즈와 굿즈">
+    <meta name="keywords" content="송경서, html,css, 영상, 설기">
+    <meta name="robots" content="noindex, nofollow">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="icon" href="../../../images/fav-48.png" sizes="48x48" type="image/png">
+    <link rel="icon" href="../../../images/fav.svg" sizes="any" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../../../images/fav-180.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap">
+    <!-- 부트스트랩 5, 부트스트랩 아이콘, 내가 쓴 CSS 순서 -->
+    <link rel="stylesheet" href="../../../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../../../css/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/app.css">
+    <!-- 모든 작업 페이지 공통 헤더와 메뉴 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="../../../css/menu.css">
+</head>
+
+<body class="seolgi">
+    <!-- ========== 포트폴리오 헤더 (모든 페이지 공통, css/menu.css) ========== -->
+    <header class="sh">
+        <div>
+            <a class="sh-me" href="../../../index.html" lang="en">Song KyeongSeo</a>
+            <nav aria-label="포트폴리오 메뉴"><ul lang="en">
+                <li><a href="../../../index.html#home">Home</a></li>
+                <li><a href="../../../index.html#branding" aria-current="true">Branding</a></li>
+                <li><a href="../../../index.html#video">Film</a></li>
+                <li><a href="../../../index.html#graphic">Graphic</a></li>
+                <li><a href="../../../index.html#uiux">App &amp; Web</a></li>
+                <li><a href="../../../index.html#about">About</a></li>
+                <li><a href="../../../index.html#contact">Contact</a></li>
+            </ul></nav>
+        </div>
+    </header>
+
+    <!-- ========== 대문사진: 5초짜리 움직임이 이어집니다 (js/hero.js) ========== -->
+    <header class="hero" id="top" data-who="seolgi">
+        <img src="images/seolgi/hero.webp" width="2000" height="1125" alt="Seolgi라는 이름과 함께 있는 3D 설기" id="heroStill" fetchpriority="high">
+        <canvas id="heroMove" aria-hidden="true"></canvas>
+    </header>
+
+    <!-- ========== 메뉴 ========== -->
+
+    <main>
+        <!-- ========== 기획 ========== -->
+        <section class="plan">
+            <div class="container">
+                <div class="row align-items-center gy-4">
+                    <div class="col-md-5 who"><img src="images/seolgi/front.webp" width="752" height="956" alt="설기 대표 그림" id="who"></div>
+                    <div class="col-md-7 write">
+                        <h1><span lang="en">Seolgi</span> 설기</h1>
+                        <p class="kind">백호 캐릭터 기획</p>
+                        <h2>기획 의도</h2>
+                        <p><span class="sentence"><mark class="pen">무섭다는 호랑이의 이미지를 뒤집어</mark> 만든 캐릭터입니다.</span> <span class="sentence"><mark class="pen">갓 쪄낸 백설기처럼</mark> 하얗고 포근한 아기 호랑이입니다.</span> <span class="sentence">이마 줄무늬와 줄무늬 꼬리로 호랑이다움을 남기고, 분홍 귀와 발바닥으로 부드러운 인상을 더했습니다.</span></p>
+                        <h2>성격</h2>
+                        <p class="bubble"><span class="sentence">씩씩하고 솔직해서 <mark class="pen">먼저 인사를 건넵니다</mark>.</span> <span class="sentence">호랑이인데 겁이 많아 자기 울음소리에 놀란 적도 있습니다.</span> <span class="sentence">삐치면 팔짱을 끼지만 <mark class="pen">1분을 못 넘깁니다</mark>.</span></p>
+                        <h2>핵심 콘셉트</h2>
+                        <ul class="key"><li>하얀 아기 호랑이</li><li>백설기</li><li>겁 많은 반전 매력</li><li>씩씩함</li></ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 특징과 색 ========== -->
+        <section class="trait">
+            <div class="container">
+                <p class="say">무서워 보이고 싶은데<br>웃음이 먼저 납니다</p>
+                <h2>설기의 색</h2>
+                <ul class="colors" aria-label="설기에게 쓴 색">
+                    <li>
+                        <img src="images/seolgi/e1.webp" width="358" height="305" alt="" loading="lazy">
+                        <div class="card-color" style="background: #FAF3E1; color: #1f1a17"><i class="paw"></i><i class="paw"></i><b>Rice Cream</b><span>#FAF3E1</span></div>
+                    </li>
+                    <li>
+                        <img src="images/seolgi/e2.webp" width="396" height="305" alt="" loading="lazy">
+                        <div class="card-color" style="background: #68564F; color: #fff"><i class="paw"></i><i class="paw"></i><b>Stripe Brown</b><span>#68564F</span></div>
+                    </li>
+                    <li>
+                        <img src="images/seolgi/e5.webp" width="410" height="306" alt="" loading="lazy">
+                        <div class="card-color" style="background: #402720; color: #fff"><i class="paw"></i><i class="paw"></i><b>Dark Cocoa</b><span>#402720</span></div>
+                    </li>
+                    <li>
+                        <img src="images/seolgi/e4.webp" width="370" height="294" alt="" loading="lazy">
+                        <div class="card-color" style="background: #F7B5AB; color: #1f1a17"><i class="paw"></i><i class="paw"></i><b>Ear Pink</b><span>#F7B5AB</span></div>
+                    </li>
+                    <li>
+                        <img src="images/seolgi/e7.webp" width="380" height="306" alt="" loading="lazy">
+                        <div class="card-color" style="background: #EE9F8B; color: #1f1a17"><i class="paw"></i><i class="paw"></i><b>Seolgi Coral</b><span>#EE9F8B</span></div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ========== 턴어라운드 ========== -->
+        <section class="turn">
+            <div class="container">
+                <div class="turn-head">
+                    <h2>어느 쪽에서 봐도 설기</h2>
+                    <div class="turn-tabs" role="tablist" aria-label="2D와 3D 그림 고르기">
+                        <button type="button" class="active" id="tab2d" role="tab" data-bs-toggle="tab" data-bs-target="#view2d" aria-controls="view2d" aria-selected="true">2D</button>
+                        <button type="button" id="tab3d" role="tab" data-bs-toggle="tab" data-bs-target="#view3d" aria-controls="view3d" aria-selected="false" tabindex="-1">3D</button>
+                    </div>
+                </div>
+                <div class="tab-content">
+                    <div class="tab-pane active" id="view2d" role="tabpanel" aria-labelledby="tab2d" tabindex="0">
+                        <p class="turn-text">정면, 측면, 후면을 같은 비율로 설계했습니다. 이마 줄무늬, 둥근 귀, 줄무늬 꼬리로 실루엣만으로도 알아볼 수 있습니다.</p>
+                        <div class="views v4">
+                            <figure class=""><img src="images/seolgi/t1.webp" width="376" height="478" alt="설기 정면" loading="lazy"><figcaption>정면</figcaption></figure>
+                            <figure class=""><img src="images/seolgi/t2.webp" width="381" height="479" alt="설기 반측면" loading="lazy"><figcaption>반측면</figcaption></figure>
+                            <figure class=""><img src="images/seolgi/t3.webp" width="356" height="478" alt="설기 측면" loading="lazy"><figcaption>측면</figcaption></figure>
+                            <figure class=""><img src="images/seolgi/t4.webp" width="343" height="477" alt="설기 후면" loading="lazy"><figcaption>후면</figcaption></figure>
+                        </div>
+                    </div>
+                    <div class="tab-pane" id="view3d" role="tabpanel" aria-labelledby="tab3d" tabindex="0">
+                        <h3>2D 그림을 그대로 3D로</h3>
+                        <p class="turn-text">비율과 색을 그대로 옮겨 인형이나 굿즈 같은 입체 상품으로도 쓸 수 있습니다.</p>
+                        <figure class="wide3d"><img src="images/seolgi/d.webp" width="1600" height="848" alt="3D로 만든 설기의 정면, 측면, 후면"></figure>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 3D 장면 ========== -->
+        <figure class="visual"><img src="images/seolgi/scene.webp" width="1600" height="900" alt="한옥 마루에서 백설기를 찌는 설기" loading="lazy"></figure>
+
+        <!-- ========== 표정 ========== -->
+        <section class="emotion">
+            <div class="container">
+                <div class="row align-items-center gy-4">
+                    <div class="col-lg-5">
+                        <div class="stage">
+                            <img src="images/seolgi/e1.webp" width="358" height="305" alt="설기 평온 표정" loading="lazy" id="bigFace">
+                            <p id="faceName" aria-live="polite">평온</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-7">
+                        <h2>표정 여덟 가지</h2>
+                        <p>눈, 입, 볼터치만 바꾸고 얼굴형과 이마 줄무늬는 유지했습니다. 하트, 콧김, 반짝임 같은 작은 기호로 감정을 한 번 더 강조했습니다.</p>
+                        <ul class="faces f8" aria-label="표정 고르기">
+                    <li><button type="button" class="face" aria-pressed="true" data-name="평온"><img src="images/seolgi/e1.webp" width="358" height="305" alt="" loading="lazy"><span>평온</span></button></li>
+                    <li><button type="button" class="face" aria-pressed="false" data-name="신남"><img src="images/seolgi/e2.webp" width="396" height="305" alt="" loading="lazy"><span>신남</span></button></li>
+                    <li><button type="button" class="face" aria-pressed="false" data-name="삐침"><img src="images/seolgi/e3.webp" width="417" height="308" alt="" loading="lazy"><span>삐침</span></button></li>
+                    <li><button type="button" class="face" aria-pressed="false" data-name="슬픔"><img src="images/seolgi/e4.webp" width="370" height="294" alt="" loading="lazy"><span>슬픔</span></button></li>
+                    <li><button type="button" class="face" aria-pressed="false" data-name="놀람"><img src="images/seolgi/e5.webp" width="410" height="306" alt="" loading="lazy"><span>놀람</span></button></li>
+                    <li><button type="button" class="face" aria-pressed="false" data-name="윙크"><img src="images/seolgi/e6.webp" width="382" height="306" alt="" loading="lazy"><span>윙크</span></button></li>
+                    <li><button type="button" class="face" aria-pressed="false" data-name="졸림"><img src="images/seolgi/e7.webp" width="380" height="306" alt="" loading="lazy"><span>졸림</span></button></li>
+                    <li><button type="button" class="face" aria-pressed="false" data-name="반함"><img src="images/seolgi/e8.webp" width="358" height="308" alt="" loading="lazy"><span>반함</span></button></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 포즈 ========== -->
+        <section class="pose">
+            <div class="container">
+                <div class="title">
+                    <h2>설기의 하루</h2>
+                    <p>설기의 일상 행동을 포즈로 만들었습니다. 스티커와 메모지에 바로 쓸 수 있는 단독 컷입니다.</p>
+                </div>
+                <div class="poses n12">
+                    <figure class=""><img src="images/seolgi/p1.webp" width="307" height="324" alt="설기 인사" loading="lazy"><figcaption>인사</figcaption></figure>
+                    <figure class=""><img src="images/seolgi/p2.webp" width="359" height="367" alt="설기 신나서 폴짝" loading="lazy"><figcaption>신나서 폴짝</figcaption></figure>
+                    <figure class=""><img src="images/seolgi/p3.webp" width="402" height="298" alt="설기 전력 질주" loading="lazy"><figcaption>전력 질주</figcaption></figure>
+                    <figure class=""><img src="images/seolgi/p4.webp" width="378" height="244" alt="설기 엎드리기" loading="lazy"><figcaption>엎드리기</figcaption></figure>
+                    <figure class=""><img src="images/seolgi/p5.webp" width="308" height="326" alt="설기 쿠키 먹기" loading="lazy"><figcaption>쿠키 먹기</figcaption></figure>
+                    <figure class=""><img src="images/seolgi/p6.webp" width="343" height="350" alt="설기 춤추기" loading="lazy"><figcaption>춤추기</figcaption></figure>
+                    <figure class=""><img src="images/seolgi/p7.webp" width="324" height="333" alt="설기 만세" loading="lazy"><figcaption>만세</figcaption></figure>
+                    <figure class=""><img src="images/seolgi/p8.webp" width="364" height="273" alt="설기 낮잠" loading="lazy"><figcaption>낮잠</figcaption></figure>
+                    <figure class=""><img src="images/seolgi/p9.webp" width="340" height="312" alt="설기 팔짱 끼기" loading="lazy"><figcaption>팔짱 끼기</figcaption></figure>
+                    <figure class=""><img src="images/seolgi/p10.webp" width="334" height="322" alt="설기 하트 안기" loading="lazy"><figcaption>하트 안기</figcaption></figure>
+                    <figure class=""><img src="images/seolgi/p11.webp" width="386" height="274" alt="설기 뒹굴기" loading="lazy"><figcaption>뒹굴기</figcaption></figure>
+                    <figure class=""><img src="images/seolgi/p12.webp" width="373" height="292" alt="설기 달리기" loading="lazy"><figcaption>달리기</figcaption></figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 굿즈 ========== -->
+        <section class="goods" id="goods">
+            <div class="container">
+                <div class="title">
+                    <h2>굿즈로 만난 설기</h2>
+                    <p>포즈와 표정 컷을 그대로 활용해 일상 굿즈로 넓혔습니다.</p>
+                </div>
+                <div class="shelf s7">
+                    <figure><img src="images/seolgi/g1.webp" width="1600" height="900" alt="설기 노트북 파우치 목업" loading="lazy"><figcaption>노트북 파우치</figcaption></figure>
+                    <figure><img src="images/seolgi/g2.webp" width="1600" height="900" alt="설기 다이어리 스티커 목업" loading="lazy"><figcaption>다이어리 스티커</figcaption></figure>
+                    <figure><img src="images/seolgi/g3.webp" width="1600" height="1200" alt="설기 머그컵 목업" loading="lazy"><figcaption>머그컵</figcaption></figure>
+                    <figure><img src="images/seolgi/g4.webp" width="1600" height="1200" alt="설기 코스터 목업" loading="lazy"><figcaption>코스터</figcaption></figure>
+                    <figure><img src="images/seolgi/g5.webp" width="1600" height="1200" alt="설기 메모지 목업" loading="lazy"><figcaption>메모지</figcaption></figure>
+                    <figure><img src="images/seolgi/g6.webp" width="1600" height="1200" alt="설기 쿠션 목업" loading="lazy"><figcaption>쿠션</figcaption></figure>
+                    <figure><img src="images/seolgi/g7.webp" width="1600" height="1200" alt="설기 떡메모지 목업" loading="lazy"><figcaption>떡메모지</figcaption></figure>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========== 다른 친구들 ========== -->
+    <footer>
+        <div class="container">
+            <h2>다른 친구들도 만나 보세요</h2>
+            <ul class="row row-cols-3 list-unstyled more">
+                    <li class="col"><a href="모모찌.html"><img src="images/momozzi/main.webp" width="793" height="1000" alt="" loading="lazy"><b>모모찌</b><span>판다</span></a></li>
+                    <li class="col"><a href="뽀리.html"><img src="images/ppori/main.webp" width="861" height="1000" alt="" loading="lazy"><b>뽀리</b><span>레서판다</span></a></li>
+                    <li class="col"><a href="박하.html"><img src="images/bakha/main.webp" width="954" height="1000" alt="" loading="lazy"><b>박하</b><span>여우</span></a></li>
+            </ul>
+            <!-- 작업을 마치고: 모든 작품 페이지가 같은 모양입니다 (css/menu.css) -->
+            <div class="done">
+                <div>
+                    <h2>작업을 마치고</h2>
+                    <p><span class="sentence">성격을 먼저 정하고 표정과 자세로 넓혔습니다.</span> <span class="sentence">2D 그림에서 시작해 3D 이미지와 굿즈까지 이었습니다.</span></p>
+                </div>
+                <dl>
+                    <div><dt>작업</dt><dd>개인 프로젝트, 굿즈는 목업</dd></div>
+                    <div><dt>맡은 일</dt><dd>캐릭터 기획, 성격 설정, 2D 일러스트, 3D 이미지, 굿즈 목업</dd></div>
+                    <div><dt>도구</dt><dd>AI, Illustrator</dd></div>
+                    <div><dt>AI 사용 범위</dt><dd>시안과 3D 이미지는 AI로 만들고, 마무리는 Illustrator로 했습니다.</dd></div>
+                </dl>
+            </div>
+            <a class="btn" href="../../../index.html#branding"><i class="bi bi-arrow-left" aria-hidden="true"></i> 포트폴리오로 돌아가기</a>
+        </div>
+    </footer>
+
+
+    <!-- ========== 오른쪽 아래를 따라다니는 페이지 메뉴 (css/menu.css, js/menu.js) ========== -->
+    <div class="pm pm-hide pm-face pm-tiger" data-after=".plan">
+        <nav id="pmList" aria-label="페이지 메뉴"><ul>
+                <li><a href="캐릭터.html">친구들</a></li>
+                <li><a href="모모찌.html">모모찌</a></li>
+                <li><a href="뽀리.html">뽀리</a></li>
+                <li><a href="박하.html">박하</a></li>
+                <li><a href="설기.html" class="pm-on" aria-current="page">설기</a></li>
+                <li><a href="#goods">목업</a></li>
+                <li class="pm-home"><a href="../../../index.html">포트폴리오</a></li>
+        </ul></nav>
+        <div class="pm-foot">
+            <button type="button" class="pm-now" aria-expanded="false" aria-controls="pmList"><span>설기</span><i class="bi bi-list" aria-hidden="true"></i></button>
+            <button type="button" id="topBtn" aria-label="맨 위로"><i class="bi bi-arrow-up" aria-hidden="true"></i></button>
+        </div>
+    </div>
+
+    <script src="../../../js/bootstrap.bundle.min.js"></script>
+    <!-- 파일을 더블클릭해서 열 때만 쓰는 그림 자료 -->
+    <script>if (location.protocol === "file:") document.write('<script src="js/data-seolgi.js"><\/script>');</script>
+    <script src="js/parts.js"></script>
+    <script src="js/hero.js"></script>
+    <script src="js/app.js"></script>
+    <script src="../../../js/menu.js"></script>
+</body>
+
+</html>

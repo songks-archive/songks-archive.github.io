@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>경륜·경정 사건 파일 No.1·3 | 송경서</title>
+    <meta name="author" content="송경서">
+    <meta name="description" content="2026 경륜·경정 건전 이용문화 공모전 숏폼 참가작 '사건 파일 No.1·3'을 소개하는 포트폴리오입니다. 60초 영상과 수사극 기획, 캐릭터, 스토리보드, 자막을 담았습니다.">
+    <meta name="keywords" content="송경서, html,css, 영상, 경륜경정">
+    <meta name="robots" content="noindex, nofollow">
+
+    <!-- 글꼴 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="icon" href="../../../images/fav-48.png" sizes="48x48" type="image/png">
+    <link rel="icon" href="../../../images/fav.svg" sizes="any" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../../../images/fav-180.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;700&display=swap">
+
+    <!-- 부트스트랩 5, 부트스트랩 아이콘, AOS(스크롤 애니메이션), 내가 쓴 CSS 순서로 연결 -->
+    <link rel="stylesheet" href="../../../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../../../css/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="./css/aos.css">
+    <link rel="stylesheet" href="./css/app.css">
+    <!-- 모든 작업 페이지 공통 헤더와 메뉴 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="../../../css/menu.css">
+    <link rel="stylesheet" href="../../../css/brief.css">
+</head>
+
+<!-- scrollspy: 지금 보고 있는 구역의 메뉴에 불이 들어옵니다 -->
+<body>
+    <!-- ========== 포트폴리오 헤더 (모든 페이지 공통, css/menu.css) ========== -->
+    <header class="sh">
+        <div>
+            <a class="sh-me" href="../../../index.html" lang="en">Song KyeongSeo</a>
+            <nav aria-label="포트폴리오 메뉴"><ul lang="en">
+                <li><a href="../../../index.html#home">Home</a></li>
+                <li><a href="../../../index.html#branding">Branding</a></li>
+                <li><a href="../../../index.html#video" aria-current="true">Film</a></li>
+                <li><a href="../../../index.html#graphic">Graphic</a></li>
+                <li><a href="../../../index.html#uiux">App &amp; Web</a></li>
+                <li><a href="../../../index.html#about">About</a></li>
+                <li><a href="../../../index.html#contact">Contact</a></li>
+            </ul></nav>
+        </div>
+    </header>
+
+    <!-- 메뉴 -->
+
+    <main>
+
+        <!-- 첫 화면: 전등 불빛이 마우스를 따라다닙니다 -->
+        <section id="home">
+            <img src="./images/hero.webp" class="hero-img" alt="전등이 켜진 취조실에서 두 형사와 마주 선 호랑이, 토끼, 빨간 망토의 뒷모습">
+            <div class="hero-light" aria-hidden="true"></div>
+            <div class="container">
+                <h1>경륜·경정<br>사건 파일 <br>No.1·3</h1>
+                <p>놀이에 빠져 사라진 세 시간을 형사들이 쫓습니다.<br>경륜·경정 건전 이용문화 공모전 숏폼 [참가작]</p>
+                <button type="button" class="brief-btn brief-keirin-btn" data-bs-toggle="collapse" data-bs-target="#brief" aria-expanded="false" aria-controls="brief"><i class="bi bi-plus-lg when-closed" aria-hidden="true"></i><i class="bi bi-dash-lg when-open" aria-hidden="true"></i><span>영상 기획 <span class="when-closed">보기</span><span class="when-open">접기</span></span></button>
+            </div>
+        </section>
+
+        <!-- 첫 화면의 버튼으로 여는 영상기획서 (css/brief.css) -->
+        <section class="planbook">
+            <div class="container">
+                <div class="collapse brief-fold" id="brief">
+                <div class="brief brief-keirin">
+                    <h2 class="brief-line">하지 말라는 말 대신, 멈출 기준을</h2>
+                    <p class="brief-why">건전한 이용을 알리는 공모전에 낸 60초 숏폼의 기획입니다. 웃고 넘기는 영상에 그치지 않도록 바꾸고 싶은 행동을 먼저 정하고, 실제 캠페인으로 쓸 때의 계획을 더했습니다.</p>
+                    <div class="brief-tabs" role="tablist" aria-label="영상기획서 차례">
+                        <button type="button" role="tab" id="briefTab1" class="active" data-bs-toggle="tab" data-bs-target="#briefPane1" aria-controls="briefPane1" aria-selected="true">목적</button>
+                        <button type="button" role="tab" id="briefTab2" class="" data-bs-toggle="tab" data-bs-target="#briefPane2" aria-controls="briefPane2" aria-selected="false" tabindex="-1">시청자</button>
+                        <button type="button" role="tab" id="briefTab3" class="" data-bs-toggle="tab" data-bs-target="#briefPane3" aria-controls="briefPane3" aria-selected="false" tabindex="-1">구성</button>
+                        <button type="button" role="tab" id="briefTab4" class="" data-bs-toggle="tab" data-bs-target="#briefPane4" aria-controls="briefPane4" aria-selected="false" tabindex="-1">제작</button>
+                        <button type="button" role="tab" id="briefTab5" class="" data-bs-toggle="tab" data-bs-target="#briefPane5" aria-controls="briefPane5" aria-selected="false" tabindex="-1">배포</button>
+                    </div>
+                    <div class="tab-content">
+                        <div class="tab-pane active" id="briefPane1" role="tabpanel" aria-labelledby="briefTab1" tabindex="0">
+                            <h3>바꾸고 싶은 행동</h3>
+                            <p class="brief-note">기획 단계에서 세운 가설입니다. 실제 캠페인이라면 예방 상담 전문가의 의견을 먼저 듣습니다.</p>
+                            <ol class="brief-steps" style="--n:3">
+                                <li><i style=--c:#815746></i><b>지금</b><p>시간과 돈을 정하지 않고 시작합니다.</p></li>
+                                <li><i style=--c:#100d0f></i><b>영상을 본 뒤</b><p>시작하기 전에 멈출 때를 떠올립니다.</p></li>
+                                <li><i style=--c:#3d6b8f></i><b>바라는 습관</b><p>스스로 정한 기준에서 자리를 뜹니다.</p></li>
+                            </ol>
+                            <h3>공익 영상이 지킬 균형</h3>
+                            <ul class="brief-rows">
+                                <li class="head"><span>해야 할 일</span><span>넘지 않을 선</span></li>
+                                <li><b>경기의 재미</b><p>즐기는 스포츠로 보여 줍니다.</p><p>돈을 따는 기쁨은 보여 주지 않습니다.</p></li>
+                                <li><b>잘못한 주인공</b><p>누구나 할 수 있는 실수로 그립니다.</p><p>이용자를 비웃거나 범죄자로 만들지 않습니다.</p></li>
+                                <li><b>마지막 약속</b><p>함께 지키는 모습으로 끝냅니다.</p><p>겁을 주어 기억시키지 않습니다.</p></li>
+                            </ul>
+                            <p class="brief-big">재미있어서 끝까지 보고, 끝난 뒤에는 기준 하나가 남는 것이 목표입니다.</p>
+                        </div>
+                        <div class="tab-pane" id="briefPane2" role="tabpanel" aria-labelledby="briefTab2" tabindex="0">
+                            <h3>누구에게 보여 줄까</h3>
+                            <ul class="brief-rows">
+                                <li class="head"><span>빠지기 쉬운 순간</span><span>필요한 말</span></li>
+                                <li class=first><b>가끔 즐기는 성인</b><p>한 번만 더 하고 싶을 때</p><p>지금이 멈출 때라는 신호</p></li>
+                                <li><b>처음 해 보는 성인</b><p>어디까지가 적당한지 모를 때</p><p>시작 전에 정할 기준</p></li>
+                                <li><b>곁에서 지켜보는 가족</b><p>말을 꺼내기 어려울 때</p><p>함께 보며 웃을 수 있는 이야기</p></li>
+                            </ul>
+                            <h3>대표 시청자 한 사람</h3>
+                            <div class="brief-person"><img src="images/s5.webp" alt="" loading="lazy" style="object-position:50% 28%"><div><p class="brief-quote">“딱 한 경주만 더 하고 가려고 했는데요.”</p><p>친구와 주말에 경기장을 찾은 30대 성인 (가상 인물)</p><ul><li><b>보는 곳</b>경기 사이 쉬는 시간에 휴대폰으로 봅니다.</li><li><b>멈추는 이유</b>공익 광고가 아니라 사건 이야기처럼 보입니다.</li><li><b>넘기는 이유</b>첫 문장이 “하지 마세요”면 바로 넘깁니다.</li></ul></div></div>
+                            <h3>말이 필요한 때</h3>
+                            <ol class="brief-steps" style="--n:3">
+                                <li><i style=--c:#815746></i><b>들어가기 전</b><p>기준을 스스로 정하게 합니다.</p></li>
+                                <li><i style=--c:#100d0f></i><b>쉬는 시간</b><p>지금까지 쓴 시간과 돈을 돌아보게 합니다.</p></li>
+                                <li><i style=--c:#3d6b8f></i><b>나온 뒤</b><p>잘 멈춘 일을 칭찬합니다.</p></li>
+                            </ol>
+                        </div>
+                        <div class="tab-pane" id="briefPane3" role="tabpanel" aria-labelledby="briefTab3" tabindex="0">
+                            <h3>웃음과 깨달음의 길</h3>
+                            <p class="brief-note">의도한 흐름을 그린 것으로, 실제로 측정한 값은 아닙니다.</p>
+                            <figure class="brief-curve">
+                                <p><span class="one">웃음</span><span class="two">내 이야기라는 느낌</span><span class="band">사건을 캐묻는 때</span></p>
+                                <svg viewBox="0 0 1000 300" preserveAspectRatio="none" role="img" aria-label="웃음은 심문과 도주 장면에서 크게 오르고, 내 이야기라는 느낌은 뒤로 갈수록 오르는 그래프">
+                                    <rect x="116.7" width="150.0" height="300"/><rect x="433.3" width="316.7" height="300"/>
+                                    <path class="one" d="M0.0 240C58.35 240 58.35 156 116.7 156C175.0 156 175.0 72 233.3 72C283.3 72 283.3 126 333.3 126C416.65 126 416.65 90 500.0 90C566.65 90 566.65 144 633.3 144C700.0 144 700.0 24 766.7 24C883.35 24 883.35 102 1000.0 102"/>
+                                    <path class="two" d="M0.0 270C58.35 270 58.35 234 116.7 234C191.7 234 191.7 180 266.7 180C333.35 180 333.35 192 400.0 192C483.35 192 483.35 114 566.7 114C633.35 114 633.35 54 700.0 54C766.65 54 766.65 78 833.3 78C916.65 78 916.65 24 1000.0 24"/>
+                                </svg>
+                                <div><span style="left:0.0%">0초</span><span style="left:25.0%">15초</span><span style="left:50.0%">30초</span><span style="left:75.0%">45초</span></div>
+                            </figure>
+                            <ul class="brief-rows">
+                                <li class="head"><span>보는 사람의 마음</span><span>이유</span></li>
+                                <li><b>궁금함</b><p>“무슨 일이지?”</p><p>공익 영상인 줄 모르고 보기 시작해야 합니다.</p></li>
+                                <li><b>찔림</b><p>“나도 저런 적 있는데”</p><p>남의 사건이라 편하게 인정할 수 있습니다.</p></li>
+                                <li><b>다짐</b><p>“나는 여기까지만”</p><p>벌보다 약속으로 끝나야 따라 하기 쉽습니다.</p></li>
+                            </ul>
+                            <h3>웃음을 고르는 기준</h3>
+                            <ul class="brief-say">
+                                <li><b>변명이 웃긴가</b>누구나 해 본 핑계에서 웃음이 나옵니다.</li>
+                                <li><b>웃고 난 뒤 기준이 남는가</b>웃음과 숫자가 한 장면에 있어야 합니다.</li>
+                                <li class=no><b>중독을 놀리는 농담</b>실제로 힘든 사람에게 상처가 됩니다.</li>
+                                <li class=no><b>큰돈을 잃는 장면</b>돈이 주인공이 되면 뜻이 흐려집니다.</li>
+                            </ul>
+                        </div>
+                        <div class="tab-pane" id="briefPane4" role="tabpanel" aria-labelledby="briefTab4" tabindex="0">
+                            <h3>60초 세로 영상의 약속</h3>
+                            <ul class="brief-rows">
+                                <li class="head"><span>지킬 것</span><span>이유</span></li>
+                                <li><b>글자 자리</b><p>위아래 끝을 비워 둡니다.</p><p>앱의 버튼과 설명에 가려집니다.</p></li>
+                                <li><b>노래 길이</b><p>한 소절에 한 가지 말만 넣습니다.</p><p>한 번 듣고 따라 부를 수 있어야 합니다.</p></li>
+                                <li><b>얼굴 크기</b><p>표정이 보이게 가까이 잡습니다.</p><p>작은 화면에서는 몸짓보다 표정이 먼저 보입니다.</p></li>
+                            </ul>
+                            <h3>실제 캠페인으로 만든다면</h3>
+                            <ol class="brief-steps" style="--n:4">
+                                <li><i style=--c:#815746></i><b>전문가 확인</b><p>예방 상담 기관에 대본을 먼저 보입니다.</p></li>
+                                <li><i style=--c:#815746></i><b>시험 상영</b><p>이용자 몇 사람에게 보여 주고 불편한 말을 고칩니다.</p></li>
+                                <li><i style=--c:#100d0f></i><b>상담 안내</b><p>마지막 화면에 공식 상담 창구를 넣습니다.</p></li>
+                                <li><i style=--c:#3d6b8f></i><b>자막판</b><p>소리를 듣기 어려운 사람을 위한 판을 함께 만듭니다.</p></li>
+                            </ol>
+                            <h3>미리 살필 위험</h3>
+                            <ul class="brief-rows">
+                                <li class="head"><span>걱정</span><span>대비</span></li>
+                                <li><b>어린 시청자</b><p>캐릭터 때문에 아이들이 볼 수 있습니다.</p><p>성인에게만 보이도록 나이를 정해 내보냅니다.</p></li>
+                                <li><b>바뀌는 기준</b><p>이용수칙의 숫자가 달라질 수 있습니다.</p><p>숫자 장면만 바꿀 수 있게 따로 보관합니다.</p></li>
+                                <li><b>AI 노래</b><p>목소리나 멜로디가 다른 곡과 닮을 수 있습니다.</p><p>사용 조건과 비슷한 곡을 확인합니다.</p></li>
+                            </ul>
+                        </div>
+                        <div class="tab-pane" id="briefPane5" role="tabpanel" aria-labelledby="briefTab5" tabindex="0">
+                            <h3>어디에서 만나게 할까</h3>
+                            <p class="brief-note">60초 영상은 출품한 완성본이고, 나머지는 배포할 때 새로 나눌 계획입니다.</p>
+                            <ul class="brief-rows">
+                                <li class="head"><span>올릴 곳</span><span>맡은 일</span></li>
+                                <li><b>60초</b><p>공식 유튜브 쇼츠, 인스타그램 릴스</p><p>사건 전체를 재미있게 보여 줍니다.</p></li>
+                                <li><b>수칙별 15초</b><p>경기장 화면, 쉬는 시간</p><p>한 번에 기준 하나만 알려 줍니다.</p></li>
+                                <li><b>노래 5초</b><p>입장 안내, 마감 방송</p><p>익숙한 소리로 마칠 때를 알립니다.</p></li>
+                                <li><b>멈춘 그림</b><p>입구 포스터, 이용 안내문</p><p>영상을 못 본 사람에게도 기준을 전합니다.</p></li>
+                            </ul>
+                            <h3>캠페인의 순서</h3>
+                            <ol class="brief-steps" style="--n:3">
+                                <li><i style=--c:#815746></i><b>궁금하게</b><p>캐릭터 수배 포스터로 사건을 예고합니다.</p></li>
+                                <li><i style=--c:#3d6b8f></i><b>이야기하기</b><p>60초 영상을 올리고 현장 화면과 함께 틉니다.</p></li>
+                                <li><i style=--c:#100d0f></i><b>약속하기</b><p>스스로 정한 기준을 적는 카드를 나눕니다.</p></li>
+                            </ol>
+                            <h3>확인할 숫자 (KPI)</h3>
+                            <p class="brief-note">이 영상으로 잰 캠페인 결과는 없습니다. 실제로 쓴다면 시작 전에 같은 질문으로 먼저 조사합니다.</p>
+                            <ul class="brief-rows">
+                                <li class="head"><span>보는 지표</span><span>낮으면 바꿀 것</span></li>
+                                <li><b>기준을 기억하나</b><p>세 수칙을 바르게 답한 비율</p><p>숫자가 머무는 시간을 늘립니다.</p></li>
+                                <li><b>도움을 찾았나</b><p>상담 안내를 연 횟수</p><p>안내를 노래가 끝나기 전에 넣습니다.</p></li>
+                                <li><b>행동이 바뀌었나</b><p>기준을 정하고 시작한 사람의 비율</p><p>약속 카드를 입장할 때 건넵니다.</p></li>
+                            </ul>
+                            <p class="brief-big">조회 수만으로 성공을 말하지 않습니다. 기준을 기억하는 사람이 늘었는지를 가장 먼저 봅니다.</p>
+                        </div>
+                    </div>
+                <button type="button" class="brief-btn brief-keirin-close" data-bs-toggle="collapse" data-bs-target="#brief" aria-expanded="false" aria-controls="brief"><i class="bi bi-plus-lg when-closed" aria-hidden="true"></i><i class="bi bi-dash-lg when-open" aria-hidden="true"></i><span>영상 기획 <span class="when-closed">보기</span><span class="when-open">접기</span></span></button>
+                </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 영상: 장면을 누르면 그 시간으로 이동합니다 -->
+        <section id="film" class="dark">
+            <div class="container">
+                <div class="row align-items-center gx-lg-5 gy-5">
+                    <div class="col-lg-5">
+                        <div class="film"><video id="mainVideo" data-auto src="../../../video/keirin.mp4" poster="./images/s1.webp" controls muted playsinline preload="metadata"></video><button type="button" class="sound"></button></div>
+                    </div>
+
+                    <div class="col-lg-7">
+                        <h2>60초를 열 장면으로</h2>
+                        <p class="lead-text">사건, 심문, 증언, 증거, 검거 순서로 이어지고 중간에 경정과 경륜을 한 줄씩 소개합니다. 장면을 누르면 그 부분부터 재생됩니다.</p>
+                        <ul id="sceneList" class="row row-cols-3 row-cols-sm-5 g-3 list-unstyled">
+                            <li class="col">
+                                <button type="button" class="scene" data-time="0">
+                                    <img src="./images/s1.webp" alt="" loading="lazy">
+                                    <span class="scene-time">0:00</span>
+                                    <span>사건 발생</span>
+                                </button>
+                            </li>
+                            <li class="col">
+                                <button type="button" class="scene" data-time="3">
+                                    <img src="./images/s2.webp" alt="" loading="lazy">
+                                    <span class="scene-time">0:03</span>
+                                    <span>수사 개시</span>
+                                </button>
+                            </li>
+                            <li class="col">
+                                <button type="button" class="scene" data-time="7">
+                                    <img src="./images/s3.webp" alt="" loading="lazy">
+                                    <span class="scene-time">0:07</span>
+                                    <span>호랑이 심문</span>
+                                </button>
+                            </li>
+                            <li class="col">
+                                <button type="button" class="scene" data-time="16">
+                                    <img src="./images/s4.webp" alt="" loading="lazy">
+                                    <span class="scene-time">0:16</span>
+                                    <span>억울한 항변</span>
+                                </button>
+                            </li>
+                            <li class="col">
+                                <button type="button" class="scene" data-time="19">
+                                    <img src="./images/s5.webp" alt="" loading="lazy">
+                                    <span class="scene-time">0:19</span>
+                                    <span>경정과 경륜</span>
+                                </button>
+                            </li>
+                            <li class="col">
+                                <button type="button" class="scene" data-time="26">
+                                    <img src="./images/s6.webp" alt="" loading="lazy">
+                                    <span class="scene-time">0:26</span>
+                                    <span>목격자 진술</span>
+                                </button>
+                            </li>
+                            <li class="col">
+                                <button type="button" class="scene" data-time="34">
+                                    <img src="./images/s7.webp" alt="" loading="lazy">
+                                    <span class="scene-time">0:34</span>
+                                    <span>증거물</span>
+                                </button>
+                            </li>
+                            <li class="col">
+                                <button type="button" class="scene" data-time="38">
+                                    <img src="./images/s8.webp" alt="" loading="lazy">
+                                    <span class="scene-time">0:38</span>
+                                    <span>수칙 안내</span>
+                                </button>
+                            </li>
+                            <li class="col">
+                                <button type="button" class="scene" data-time="45">
+                                    <img src="./images/s9.webp" alt="" loading="lazy">
+                                    <span class="scene-time">0:45</span>
+                                    <span>도주와 검거</span>
+                                </button>
+                            </li>
+                            <li class="col">
+                                <button type="button" class="scene" data-time="50">
+                                    <img src="./images/s10.webp" alt="" loading="lazy">
+                                    <span class="scene-time">0:50</span>
+                                    <span>건전하게</span>
+                                </button>
+                            </li>
+                        </ul>
+
+                        <!-- 60초 중 취조실과 경기장이 차지하는 길이 -->
+                        <div class="progress-stacked" aria-hidden="true">
+                            <div class="progress" style="width: 5%"><div class="progress-bar water"></div></div>
+                            <div class="progress" style="width: 26.67%"><div class="progress-bar room"></div></div>
+                            <div class="progress" style="width: 11.67%"><div class="progress-bar water"></div></div>
+                            <div class="progress" style="width: 40%"><div class="progress-bar room"></div></div>
+                            <div class="progress" style="width: 16.66%"><div class="progress-bar water"></div></div>
+                            <span id="playHead"></span>
+                        </div>
+                        <p class="legend"><span class="room"></span>갈색은 취조실, 표정에 모이는 긴장<br><span class="water"></span>파랑은 경기장, 경륜과 경정의 속도감</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 기획: 스크롤하면 시계가 세 시간을 돕니다 -->
+        <section id="plan" class="light">
+            <div class="container">
+                <div class="row gx-lg-5 gy-5">
+                    <div class="col-lg-4">
+                        <div class="clock-box">
+                            <svg id="clock" viewBox="0 0 200 200" role="img" aria-label="스크롤하면 세 시간이 지나가는 시계">
+                                <circle cx="100" cy="100" r="94"/>
+                                <g class="ticks"><line x1="100" y1="14" x2="100" y2="26" transform="rotate(0 100 100)"/><line x1="100" y1="14" x2="100" y2="20" transform="rotate(30 100 100)"/><line x1="100" y1="14" x2="100" y2="20" transform="rotate(60 100 100)"/><line x1="100" y1="14" x2="100" y2="26" transform="rotate(90 100 100)"/><line x1="100" y1="14" x2="100" y2="20" transform="rotate(120 100 100)"/><line x1="100" y1="14" x2="100" y2="20" transform="rotate(150 100 100)"/><line x1="100" y1="14" x2="100" y2="26" transform="rotate(180 100 100)"/><line x1="100" y1="14" x2="100" y2="20" transform="rotate(210 100 100)"/><line x1="100" y1="14" x2="100" y2="20" transform="rotate(240 100 100)"/><line x1="100" y1="14" x2="100" y2="26" transform="rotate(270 100 100)"/><line x1="100" y1="14" x2="100" y2="20" transform="rotate(300 100 100)"/><line x1="100" y1="14" x2="100" y2="20" transform="rotate(330 100 100)"/></g>
+                                <line id="hourHand" x1="100" y1="106" x2="100" y2="54"/>
+                                <line id="minuteHand" x1="100" y1="110" x2="100" y2="30"/>
+                                <circle class="pin" cx="100" cy="100" r="5"/>
+                            </svg>
+                            <p>사라진 시간 <strong id="lostTime">3시간 00분</strong></p>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-8">
+                        <h2 data-aos="fade-up">왜 수사극으로 만들었나</h2>
+                        <p class="lead-text" data-aos="fade-up">1·3 가이드라인은 과몰입을 막기 위한 이용수칙입니다. 그대로 읽어주면 잔소리로 들리기 쉬워, 누구나 아는 동화 캐릭터가 수칙을 어긴 사건으로 바꿨습니다.</p>
+                        <div class="shifts">
+                            <div class="shift" data-aos="fade-up">
+                                <p class="before">이용 안내</p>
+                                <h3>사라진 세 시간을 쫓는 사건</h3>
+                                <p>시계가 빠르게 돌아가는 사건으로 시작해, 다음 장면이 궁금해지게 했습니다.</p>
+                            </div>
+                            <div class="shift" data-aos="fade-up">
+                                <p class="before">딱딱한 문장</p>
+                                <h3>익숙한 동화의 말투</h3>
+                                <p>“떡 하나 주면 안 잡아먹지”를 “한 판만 더 하게 해주면 안 잡아먹지”로 바꿨습니다.</p>
+                            </div>
+                            <div class="shift" data-aos="fade-up">
+                                <p class="before">세 가지 수칙</p>
+                                <h3>세 번의 수사 장면</h3>
+                                <p>시간, 휴식, 금액을 심문과 증언, 증거 장면에 하나씩 나눠 담았습니다.</p>
+                            </div>
+                            <div class="shift" data-aos="fade-up">
+                                <p class="before">설명하는 내레이션</p>
+                                <h3>노래로 부르는 대사</h3>
+                                <p>대사를 뮤지컬 노래로 만들어, 마지막 “건전하게”가 귀에 남도록 했습니다.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 캐릭터: 탭으로 완성과 처음 디자인을 바꿔 봅니다 -->
+        <section id="character" class="light pt-0">
+            <div class="container">
+                <h2 data-aos="fade-up">동화에서 데려온 다섯 명</h2>
+                <p class="lead-text" data-aos="fade-up">해와 달이 된 오누이, 토끼와 거북이, 빨간 망토에서 캐릭터를 데려와 용의자, 목격자, 형사로 역할을 나눴습니다. 작고 귀여운 비율로 시작해 청소년풍으로 바꿨습니다.</p>
+
+                <ul class="nav nav-pills" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button type="button" class="nav-link active" data-bs-toggle="tab" data-bs-target="#castAfter" role="tab" aria-controls="castAfter" aria-selected="true">완성 디자인</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button type="button" class="nav-link" data-bs-toggle="tab" data-bs-target="#castBefore" role="tab" aria-controls="castBefore" aria-selected="false">처음 디자인</button>
+                    </li>
+                </ul>
+
+                <div class="tab-content lineup">
+                    <div id="castAfter" class="tab-pane fade show active" role="tabpanel">
+                        <div class="row row-cols-3 row-cols-md-5 g-0 justify-content-center">
+                            <div class="col">
+                                <div class="suspect" tabindex="0">
+                                    <div class="wall"><img src="./images/tiger_b.webp" class="img-fluid" width="680" height="1040" alt="호랑이 캐릭터 완성 디자인" loading="lazy"></div>
+                                    <h3>호랑이</h3>
+                                    <p class="role"><i class="bi bi-person-fill" aria-hidden="true"></i> 용의자</p>
+                                    <p>“한 판만 더 하게 해주면!”</p>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="suspect" tabindex="0">
+                                    <div class="wall"><img src="./images/rabbit_b.webp" class="img-fluid" width="680" height="1040" alt="토끼 캐릭터 완성 디자인" loading="lazy"></div>
+                                    <h3>토끼</h3>
+                                    <p class="role"><i class="bi bi-person-fill" aria-hidden="true"></i> 용의자의 친구</p>
+                                    <p>호랑이와 함께 환호했습니다.</p>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="suspect" tabindex="0">
+                                    <div class="wall"><img src="./images/hood_b.webp" class="img-fluid" width="680" height="1040" alt="빨간 망토 캐릭터 완성 디자인" loading="lazy"></div>
+                                    <h3>빨간 망토</h3>
+                                    <p class="role"><i class="bi bi-eye-fill" aria-hidden="true"></i> 목격자</p>
+                                    <p>쉬자고 말린 친구입니다.</p>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="suspect" tabindex="0">
+                                    <div class="wall"><img src="./images/wolf_b.webp" class="img-fluid" width="680" height="1040" alt="늑대 캐릭터 완성 디자인" loading="lazy"></div>
+                                    <h3>늑대</h3>
+                                    <p class="role"><i class="bi bi-shield-fill" aria-hidden="true"></i> 형사</p>
+                                    <p>이용수칙을 알려줍니다.</p>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="suspect" tabindex="0">
+                                    <div class="wall"><img src="./images/turtle_b.webp" class="img-fluid" width="680" height="1040" alt="거북이 캐릭터 완성 디자인" loading="lazy"></div>
+                                    <h3>거북이</h3>
+                                    <p class="role"><i class="bi bi-shield-fill" aria-hidden="true"></i> 형사</p>
+                                    <p>수사를 시작합니다.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="castBefore" class="tab-pane fade" role="tabpanel">
+                        <div class="row row-cols-3 row-cols-md-5 g-0 justify-content-center">
+                            <div class="col">
+                                <div class="suspect" tabindex="0">
+                                    <div class="wall"><img src="./images/tiger_a.webp" class="img-fluid" width="680" height="1040" alt="호랑이 캐릭터 처음 디자인" loading="lazy"></div>
+                                    <h3>호랑이</h3>
+                                    <p class="role"><i class="bi bi-person-fill" aria-hidden="true"></i> 용의자</p>
+                                    <p>“한 판만 더 하게 해주면!”</p>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="suspect" tabindex="0">
+                                    <div class="wall"><img src="./images/rabbit_a.webp" class="img-fluid" width="680" height="1040" alt="토끼 캐릭터 처음 디자인" loading="lazy"></div>
+                                    <h3>토끼</h3>
+                                    <p class="role"><i class="bi bi-person-fill" aria-hidden="true"></i> 용의자의 친구</p>
+                                    <p>호랑이와 함께 환호했습니다.</p>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="suspect" tabindex="0">
+                                    <div class="wall"><img src="./images/hood_a.webp" class="img-fluid" width="680" height="1040" alt="빨간 망토 캐릭터 처음 디자인" loading="lazy"></div>
+                                    <h3>빨간 망토</h3>
+                                    <p class="role"><i class="bi bi-eye-fill" aria-hidden="true"></i> 목격자</p>
+                                    <p>쉬자고 말린 친구입니다.</p>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="suspect" tabindex="0">
+                                    <div class="wall"><img src="./images/wolf_a.webp" class="img-fluid" width="680" height="1040" alt="늑대 캐릭터 처음 디자인" loading="lazy"></div>
+                                    <h3>늑대</h3>
+                                    <p class="role"><i class="bi bi-shield-fill" aria-hidden="true"></i> 형사</p>
+                                    <p>이용수칙을 알려줍니다.</p>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="suspect" tabindex="0">
+                                    <div class="wall"><img src="./images/turtle_a.webp" class="img-fluid" width="680" height="1040" alt="거북이 캐릭터 처음 디자인" loading="lazy"></div>
+                                    <h3>거북이</h3>
+                                    <p class="role"><i class="bi bi-shield-fill" aria-hidden="true"></i> 형사</p>
+                                    <p>수사를 시작합니다.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 거북이 형사 다시 그리기: 손잡이를 움직여 비교 -->
+                <div class="row align-items-center g-4 g-lg-5 turtle">
+                    <div class="col-md-5 order-md-1">
+                        <div class="compare compare-turtle">
+                            <img src="./images/turtle_m.webp" alt="거북이 형사, 처음" loading="lazy">
+                            <img src="./images/turtle_b.webp" class="after" alt="거북이 형사, 다시 그린 뒤" loading="lazy">
+                            <span class="handle" aria-hidden="true"><i class="bi bi-arrows" aria-hidden="true"></i></span>
+                            <input type="range" min="0" max="100" value="50" aria-label="거북이 형사 전후 비교">
+                        </div>
+                        <div class="d-flex justify-content-between mt-2 compare-label"><span>처음</span><span>다시 그린 뒤</span></div>
+                    </div>
+                    <div class="col-md-7 order-md-0" data-aos="fade-right">
+                        <h2>목소리에 맞춰<br>다시 그린 거북이 형사</h2>
+                        <p class="lead-text">완성된 노래에서 거북이 파트가 여성 목소리로 나와, 노래에 맞춰 캐릭터를 바꿨습니다.</p>
+                        <dl>
+                            <dt>유지한 요소</dt>
+                            <dd>등껍질, 안경, 형사 재킷, 신분증은 그대로 두어 같은 역할로 읽히게 했습니다.</dd>
+                            <dt>바꾼 요소</dt>
+                            <dd>머리 모양과 체형, 하의를 바꾸고 머리핀을 더했습니다.</dd>
+                            <dt>표정 확장</dt>
+                            <dd>안경을 만지는 동작과 놀람, 의문 표정을 더해 노래 장면에 쓸 수 있게 했습니다.</dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 스토리보드 -->
+        <section id="board" class="night">
+            <div class="container">
+                <h2>스토리보드에서 완성 장면으로</h2>
+                <ul class="nav nav-pills" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button type="button" class="nav-link active" data-bs-toggle="tab" data-bs-target="#boardTurn" role="tab" aria-controls="boardTurn" aria-selected="true">완성 장면과 비교</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button type="button" class="nav-link" data-bs-toggle="tab" data-bs-target="#boardCut" role="tab" aria-controls="boardCut" aria-selected="false">칸 나누기 세 안</button>
+                    </li>
+                </ul>
+                <div class="tab-content">
+                    <div id="boardTurn" class="tab-pane fade show active" role="tabpanel">
+                        <p class="lead-text">캐릭터 비율은 청소년풍으로, 푸른 조명은 따뜻한 전등빛으로 바꿨습니다. 손잡이를 좌우로 움직여 비교해 보세요.</p>
+                        <div class="row g-4 g-lg-5 turns">
+                            <div class="col-md-4">
+                                <div class="compare">
+                                    <img src="./images/p1.webp" alt="수사 개시, 스토리보드" loading="lazy">
+                                    <img src="./images/q1.webp" class="after" alt="수사 개시, 완성 장면" loading="lazy">
+                                    <span class="handle" aria-hidden="true"><i class="bi bi-arrows" aria-hidden="true"></i></span>
+                                    <input type="range" min="0" max="100" value="50" aria-label="수사 개시 전후 비교">
+                                </div>
+                                <div class="d-flex justify-content-between mt-2 compare-label"><span>스토리보드</span><span>완성 장면</span></div>
+                                <h3 class="mt-4">수사 개시</h3>
+                                <p>정면 구도를 위에서 내려다보는 시점으로 바꿔, 형사와 세 친구가 마주 선 관계를 한눈에 보여줍니다.</p>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="compare">
+                                    <img src="./images/p2.webp" alt="증거물, 스토리보드" loading="lazy">
+                                    <img src="./images/q2.webp" class="after" alt="증거물, 완성 장면" loading="lazy">
+                                    <span class="handle" aria-hidden="true"><i class="bi bi-arrows" aria-hidden="true"></i></span>
+                                    <input type="range" min="0" max="100" value="50" aria-label="증거물 전후 비교">
+                                </div>
+                                <div class="d-flex justify-content-between mt-2 compare-label"><span>스토리보드</span><span>완성 장면</span></div>
+                                <h3 class="mt-4">증거물</h3>
+                                <p>인물을 덜어내고 부재중 전화, 빈 떡 봉지, 경주권만 비춰 사라진 시간을 소품으로 설명합니다.</p>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="compare">
+                                    <img src="./images/p3.webp" alt="검거, 스토리보드" loading="lazy">
+                                    <img src="./images/q3.webp" class="after" alt="검거, 완성 장면" loading="lazy">
+                                    <span class="handle" aria-hidden="true"><i class="bi bi-arrows" aria-hidden="true"></i></span>
+                                    <input type="range" min="0" max="100" value="50" aria-label="검거 전후 비교">
+                                </div>
+                                <div class="d-flex justify-content-between mt-2 compare-label"><span>스토리보드</span><span>완성 장면</span></div>
+                                <h3 class="mt-4">검거</h3>
+                                <p>뻗은 손과 다급한 표정은 살리고, 배경 인물을 줄여 두 캐릭터에 집중시켰습니다.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="boardCut" class="tab-pane fade" role="tabpanel">
+                        <p class="lead-text">같은 여섯 장면을 세 가지 칸으로 나눠 분위기를 비교했습니다. 그림을 누르면 크게 볼 수 있습니다.</p>
+                        <div class="row g-3 g-lg-5 boards">
+                            <div class="col-4">
+                                <!-- 누르면 아래 boardModal 이 열립니다 -->
+                                <button type="button" class="board" data-bs-toggle="modal" data-bs-target="#boardModal" data-img="./images/board_A.webp" data-title="A안, 같은 크기의 칸으로 차분하게">
+                                    <img src="./images/board_A.webp" class="img-fluid" width="720" height="1279" alt="스토리보드 A안" loading="lazy">
+                                    <span class="zoom"><i class="bi bi-zoom-in" aria-hidden="true"></i></span>
+                                </button>
+                                <h3 class="mt-4">A안</h3>
+                                <p>같은 크기의 칸으로 차분하게</p>
+                            </div>
+                            <div class="col-4">
+                                <!-- 누르면 아래 boardModal 이 열립니다 -->
+                                <button type="button" class="board" data-bs-toggle="modal" data-bs-target="#boardModal" data-img="./images/board_B.webp" data-title="B안, 칸 너비를 바꿔 취조실을 넓게">
+                                    <img src="./images/board_B.webp" class="img-fluid" width="720" height="1279" alt="스토리보드 B안" loading="lazy">
+                                    <span class="zoom"><i class="bi bi-zoom-in" aria-hidden="true"></i></span>
+                                </button>
+                                <h3 class="mt-4">B안</h3>
+                                <p>칸 너비를 바꿔 취조실을 넓게</p>
+                            </div>
+                            <div class="col-4">
+                                <!-- 누르면 아래 boardModal 이 열립니다 -->
+                                <button type="button" class="board" data-bs-toggle="modal" data-bs-target="#boardModal" data-img="./images/board_C.webp" data-title="C안, 사선 칸으로 속도감 있게">
+                                    <img src="./images/board_C.webp" class="img-fluid" width="720" height="1279" alt="스토리보드 C안" loading="lazy">
+                                    <span class="zoom"><i class="bi bi-zoom-in" aria-hidden="true"></i></span>
+                                </button>
+                                <h3 class="mt-4">C안</h3>
+                                <p>사선 칸으로 속도감 있게</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 세 가지 수칙 -->
+        <section id="rule" class="light">
+            <div class="container">
+                <h2 data-aos="fade-up">대사가 된 세 가지 수칙</h2>
+                <p class="lead-text" data-aos="fade-up">가이드라인의 핵심 숫자를 대사와 자막에 함께 넣어, 소리를 끄고 보아도 내용이 전달됩니다.</p>
+                <div class="row g-4 g-lg-5">
+                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="0">
+                        <div class="card rule h-100">
+                            <div class="rule-img"><img src="./images/rule1.webp" class="card-img-top" alt="3시간이군요 자막이 나오는 심문 장면" loading="lazy"></div>
+                            <div class="card-body">
+                                <p class="rule-num"><span class="count" data-to="3">3</span>시간</p>
+                                <h3 class="card-title">1일 3시간 이하</h3>
+                                <p class="card-text">형사의 질문에 호랑이가 머문 시간이 드러납니다. 빨간색 “3시간”이 첫 번째 수칙의 기준을 짚어줍니다.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="120">
+                        <div class="card rule h-100">
+                            <div class="rule-img"><img src="./images/rule2.webp" class="card-img-top" alt="한 경주 쉬기 자막과 함께 손가락을 편 늑대 형사" loading="lazy"></div>
+                            <div class="card-body">
+                                <p class="rule-num"><span class="count" data-to="1">1</span>경주</p>
+                                <h3 class="card-title">3경주 연속이면 1경주 쉬기</h3>
+                                <p class="card-text">빨간 망토의 “쉬자고 해도 안 쉬었어요”라는 증언이 형사의 수칙 안내로 이어집니다.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="240">
+                        <div class="card rule h-100">
+                            <div class="rule-img"><img src="./images/rule3.webp" class="card-img-top" alt="3만원 자막과 함께 손가락 세 개를 편 늑대 형사" loading="lazy"></div>
+                            <div class="card-body">
+                                <p class="rule-num"><span class="count" data-to="3">3</span>만원</p>
+                                <h3 class="card-title">1경주 최대 3만원</h3>
+                                <p class="card-text">손가락 세 개와 노란 자막이 동시에 나와 금액을 한 번 더 기억하게 합니다.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 자막 -->
+        <section id="caption" class="dark">
+            <div class="container">
+                <h2 data-aos="fade-up">대사처럼 연기하는 자막</h2>
+                <p class="lead-text" data-aos="fade-up">기본 대사는 굵은 흰색으로 통일하고, 색과 움직임은 꼭 들려야 할 단어에만 썼습니다.</p>
+                <div class="row g-4 g-lg-5">
+                    <div class="col-md-6" data-aos="fade-up" data-aos-delay="0">
+                        <video class="caption-video" src="./images/c_red.mp4" poster="./images/c_red.webp" muted loop playsinline preload="metadata" aria-label="빨강은 사라진 시간"></video>
+                        <h3 class="mt-4">빨강은 사라진 시간</h3>
+                        <p>“사라졌다”, “몇 시간”, “3시간”에 써서 사건의 단서를 표시합니다.</p>
+                    </div>
+                    <div class="col-md-6" data-aos="fade-up" data-aos-delay="120">
+                        <video class="caption-video" src="./images/c_yellow.mp4" poster="./images/c_yellow.webp" muted loop playsinline preload="metadata" aria-label="노랑은 기억할 단어"></video>
+                        <h3 class="mt-4">노랑은 기억할 단어</h3>
+                        <p>“한 판만”, “한 경주 쉬기”, “3만원”처럼 메시지의 핵심을 강조합니다.</p>
+                    </div>
+                    <div class="col-md-6" data-aos="fade-up" data-aos-delay="0">
+                        <video class="caption-video" src="./images/c_tteok.mp4" poster="./images/c_tteok.webp" muted loop playsinline preload="metadata" aria-label="손글씨로 바꾼 한 글자"></video>
+                        <h3 class="mt-4">손글씨로 바꾼 한 글자</h3>
+                        <p>“떡”만 붓글씨 느낌으로 써서 호랑이의 엉뚱한 성격을 살렸습니다.</p>
+                    </div>
+                    <div class="col-md-6" data-aos="fade-up" data-aos-delay="120">
+                        <video class="caption-video" src="./images/c_bend.mp4" poster="./images/c_bend.webp" muted loop playsinline preload="metadata" aria-label="몸짓을 따라가는 글자"></video>
+                        <h3 class="mt-4">몸짓을 따라가는 글자</h3>
+                        <p>달아나는 호랑이의 움직임에 맞춰 글자가 한 자씩 휘어지며 나타납니다.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 색과 제작 정보 -->
+        <section id="info" class="light">
+            <div class="container">
+                <h2 data-aos="fade-up">취조실의 갈색, 경기장의 파랑</h2>
+                <p class="lead-text" data-aos="fade-up">색을 누르면 색상 코드가 복사됩니다.</p>
+                <div class="colors" data-aos="fade-up">
+                    <button type="button" class="color" data-color="#100D0F" style="background-color: #100D0F; color: #fff;"><i class="bi bi-copy" aria-hidden="true"></i><strong>Night Black</strong><span>#100D0F</span></button>
+                    <button type="button" class="color" data-color="#815746" style="background-color: #815746; color: #fff;"><i class="bi bi-copy" aria-hidden="true"></i><strong>Room Brown</strong><span>#815746</span></button>
+                    <button type="button" class="color" data-color="#E4AA78" style="background-color: #E4AA78; color: #100D0F;"><i class="bi bi-copy" aria-hidden="true"></i><strong>Lamp Light</strong><span>#E4AA78</span></button>
+                    <button type="button" class="color" data-color="#3D6B8F" style="background-color: #3D6B8F; color: #fff;"><i class="bi bi-copy" aria-hidden="true"></i><strong>Water Blue</strong><span>#3D6B8F</span></button>
+                    <button type="button" class="color" data-color="#E0EAF3" style="background-color: #E0EAF3; color: #100D0F;"><i class="bi bi-copy" aria-hidden="true"></i><strong>Spray White</strong><span>#E0EAF3</span></button>
+                </div>
+
+                <!-- 작업을 마치고: 모든 작품 페이지가 같은 모양입니다 (css/menu.css) -->
+                <div class="done">
+                    <div>
+                        <h2>작업을 마치고</h2>
+                        <p><span class="sentence">이용수칙을 동화 캐릭터가 나오는 수사극으로 바꿨습니다.</span> <span class="sentence">세 가지 수칙을 심문, 증언, 증거 장면에 하나씩 담았습니다.</span></p>
+                    </div>
+                    <dl>
+                        <div><dt>공모전</dt><dd>2026 경륜·경정 건전 이용문화 공모전, 일반부 숏폼 부문 [참가작]</dd></div>
+                        <div><dt>맡은 일</dt><dd>기획, 대본, 캐릭터 디자인, 스토리보드, AI 영상 제작, 편집, 자막 디자인, 모션그래픽</dd></div>
+                        <div><dt>도구</dt><dd>AI 이미지·영상·음악 생성, After Effects</dd></div>
+                        <div><dt>형식</dt><dd>60초, 세로 9:16, 1080×1920</dd></div>
+                    </dl>
+                </div>
+                <a href="../../../index.html#video" class="btn btn-dark btn-lg nav-home"><i class="bi bi-arrow-left" aria-hidden="true"></i> 포트폴리오로 돌아가기</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 스토리보드 크게 보기 모달 -->
+    <div class="modal fade" id="boardModal" tabindex="-1" aria-labelledby="boardTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="boardTitle">스토리보드</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="닫기"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="./images/board_A.webp" id="boardImg" class="img-fluid" alt="">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 색상 코드 복사 알림 -->
+    <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-4">
+        <div id="copyToast" class="toast text-bg-dark" role="status" data-bs-delay="1500"><div class="toast-body"></div></div>
+    </div>
+
+    <!-- 맨 위로 -->
+
+    <!-- ========== 오른쪽 아래를 따라다니는 페이지 메뉴 (css/menu.css, js/menu.js) ========== -->
+    <div class="pm pm-hide pm-folder" data-after="#plan">
+        <nav id="pmList" aria-label="페이지 메뉴"><ul>
+                <li><a href="#film">영상</a></li>
+                <li><a href="#plan">기획</a></li>
+                <li><a href="#character">캐릭터</a></li>
+                <li><a href="#board">스토리보드</a></li>
+                <li><a href="#rule">수칙</a></li>
+                <li><a href="#caption">자막</a></li>
+                <li class="pm-home"><a href="../../../index.html">포트폴리오</a></li>
+        </ul></nav>
+        <div class="pm-foot">
+            <button type="button" class="pm-now" aria-expanded="false" aria-controls="pmList"><span>메뉴</span><i class="bi bi-list" aria-hidden="true"></i></button>
+            <button type="button" id="topBtn" aria-label="맨 위로"><i class="bi bi-arrow-up" aria-hidden="true"></i></button>
+        </div>
+    </div>
+
+    <script src="../../../js/bootstrap.bundle.min.js"></script>
+    <script src="./js/aos.js"></script>
+    <script src="./js/app.js"></script>
+    <script src="../../../js/more.js"></script>
+    <script src="../../../js/menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,1210 @@
+/* 모든 작업 페이지가 함께 쓰는 헤더와 오른쪽 아래 메뉴
+   - 위: 포트폴리오 헤더 (.sh)
+   - 오른쪽 아래: 페이지 메뉴 (.pm)
+     컴퓨터와 태블릿은 늘 펼쳐져 있고, 휴대폰은 작게 접혀 있습니다 */
+:root {
+    --site-h: 64px;     /* 헤더 높이 */
+}
+
+html {
+    scroll-padding-top: var(--site-h);
+}
+
+body {
+    padding-top: var(--site-h);
+}
+
+/* ========== 포트폴리오 헤더 ========== */
+.sh {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 1010;
+    height: var(--site-h);
+    background: #fffffff5;
+    color: #11131c;
+    font: 600 17px/1.5 "Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif;
+    letter-spacing: 0;
+}
+
+.sh > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    height: 100%;
+    padding: 0 max(20px, 3vw);
+}
+
+.sh nav {
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.sh ul {
+    display: flex;
+    gap: 26px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* 칸이 글자보다 좁아지지 않게 합니다. 자리가 모자라면 메뉴를 옆으로 밀어 봅니다 */
+.sh li {
+    flex: none;
+}
+
+.sh a {
+    display: block;
+    padding: 10px 0;
+    color: #11131c;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.sh .sh-me {
+    font-size: 23px;
+    font-weight: 850;
+    letter-spacing: -.03em;
+}
+
+.sh li a:hover,
+.sh a[aria-current] {
+    box-shadow: inset 0 -4px #ff8080;
+}
+
+/* ========== 페이지 메뉴: 공통 ========== */
+.pm {
+    --bg: #11131c;      /* 바탕 */
+    --fg: #fff;         /* 글자 */
+    --on: #ffcf96;      /* 지금 보는 곳 바탕 */
+    --onfg: #11131c;    /* 지금 보는 곳 글자 */
+    --line: #ffffff59;  /* 포트폴리오 칸 위의 선 */
+    position: fixed;
+    right: clamp(10px, 1.1vw, 22px);
+    bottom: 18px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font: 700 17px/1.4 "Pretendard Variable", sans-serif;
+    letter-spacing: 0;
+    transition: opacity .35s, transform .35s, visibility .35s;
+}
+
+/* 대문사진과 기획을 보는 동안에는 숨깁니다. js/menu.js가 붙였다 뗍니다 */
+.pm.pm-hide {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(24px);
+}
+
+.pm nav {
+    position: relative;
+    width: max-content;
+    min-width: 98px;
+    filter: drop-shadow(0 4px 10px #0000003d);
+}
+
+.pm ul {
+    margin: 0;
+    padding: 8px;
+    background: var(--bg);
+    border-radius: 14px;
+    list-style: none;
+}
+
+.pm li {
+    margin: 0;
+    padding: 0;
+}
+
+.pm a {
+    display: block;
+    padding: 7px 10px;
+    border-radius: 8px;
+    color: var(--fg);
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background .25s, color .25s;
+}
+
+.pm a:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+
+.pm a.pm-on {
+    background: var(--on);
+    color: var(--onfg);
+}
+
+/* 맨 아래 칸: 포트폴리오 첫 장면으로 */
+.pm .pm-home {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid var(--line);
+}
+
+.pm-foot {
+    display: flex;
+    gap: 8px;
+}
+
+.pm button {
+    display: grid;
+    place-items: center;
+    min-width: 50px;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    border-radius: 14px;
+    background: var(--on);
+    color: var(--onfg);
+    font: inherit;
+}
+
+.pm .bi {
+    font-size: 21px;
+    line-height: 1;
+}
+
+.pm .pm-now {
+    display: none;
+}
+
+.sh :focus-visible,
+.pm :focus-visible {
+    outline: 3px solid #1d49d6;
+    outline-offset: 2px;
+}
+
+/* ========== 작업마다 다른 도형과 글씨체 ========== */
+
+/* 젤라또: 둥근 스쿱 아래에 와플 콘 */
+.pm-scoop {
+    --bg: #462920;
+    --fg: #fffdf6;
+    --on: #ead091;
+    --onfg: #462920;
+    font-family: "Hahmlet", serif;
+    font-weight: 600;
+    gap: 0;
+}
+
+.pm-scoop ul {
+    padding: 26px 9px 12px;
+    border-radius: 58px 58px 26px 26px;
+}
+
+.pm-scoop a {
+    border-radius: 99px;
+}
+
+.pm-scoop #topBtn {
+    width: 84px;
+    height: 74px;
+    padding-bottom: 26px;
+    border-radius: 0;
+    background:
+        repeating-linear-gradient(60deg, #8a5a35 0 2px, transparent 2px 13px),
+        repeating-linear-gradient(-60deg, #8a5a35 0 2px, transparent 2px 13px),
+        #dcb07c;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+/* 언제나: 크림이 흘러내리는 케이크 */
+.pm-cake {
+    --bg: #fff;
+    --fg: #4b3040;
+    --on: #4b3040;
+    --onfg: #fff;
+    --line: #4b304059;
+}
+
+.pm-cake #topBtn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+}
+
+/* 캣칭 파이어: 책등과 종이 단면, 갈피끈 */
+.pm-book {
+    --bg: #17100e;
+    --fg: #ebdfd5;
+    --on: #c6a04f;
+    --onfg: #1a0d06;
+    --line: #c6a04f8c;
+    font-family: "Song Myung", serif;
+    font-weight: 400;
+    font-size: 18px;
+}
+
+.pm-book ul {
+    padding: 14px 10px 12px 16px;
+    border: 1px solid #c6a04f;
+    border-left: 9px solid #8f1d15;
+    border-radius: 3px 6px 6px 3px;
+    box-shadow: 3px 3px 0 #ebdfd5, 5px 5px 0 #b79687;
+}
+
+.pm-book a {
+    border-radius: 0;
+}
+
+.pm-book a.pm-on {
+    clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 50%, 100% 100%, 0 100%);
+}
+
+.pm-book #topBtn {
+    border-radius: 3px;
+}
+
+/* 영화의전당 라이브러리: 쌓아 둔 책 */
+.pm-stack {
+    --bg: transparent;
+    --fg: #fff;
+    --on: #f5e616;
+    --onfg: #1a1650;
+    font-family: "Gowun Batang", serif;
+}
+
+.pm-stack ul {
+    padding: 0;
+}
+
+.pm-stack a {
+    padding: 8px 16px;
+    border: 1px solid #ffffff80;
+    border-left: 8px solid #d80088;
+    border-radius: 2px 5px 5px 2px;
+    background: #342d8e;
+}
+
+.pm-stack li:nth-child(odd) {
+    margin: 0 9px 2px 0;
+}
+
+.pm-stack li:nth-child(even) {
+    margin: 0 0 2px 11px;
+}
+
+.pm-stack .pm-home {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.pm-stack .pm-home a {
+    background: #1a1650;
+}
+
+.pm-stack #topBtn {
+    border-radius: 3px;
+}
+
+/* 바이브 빈스: 뚜껑 덮은 종이컵 */
+.pm-cup {
+    --bg: #fff8ea;
+    --fg: #120e0b;
+    --on: #ffe500;
+    --onfg: #120e0b;
+    --line: #120e0b59;
+    font-family: "Black Han Sans", sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+}
+
+.pm-cup nav {
+    min-width: 134px;
+    padding-top: 20px;
+}
+
+.pm-cup nav::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 20px;
+    background: #120e0b;
+    clip-path: polygon(9% 0, 91% 0, 94% 50%, 100% 50%, 100% 100%, 0 100%, 0 50%, 6% 50%);
+}
+
+.pm-cup ul {
+    padding: 10px 22px 14px;
+    border-radius: 0;
+    clip-path: polygon(3% 0, 97% 0, 87% 100%, 13% 100%);
+}
+
+.pm-cup a {
+    padding-inline: 2px;
+    border-radius: 4px;
+}
+
+.pm-cup #topBtn {
+    border-radius: 6px 6px 22px 22px;
+    background: #120e0b;
+    color: #ffe500;
+    box-shadow: 0 0 0 2px #ffe500;
+}
+
+/* 대성에너지: 면접 번호표 */
+.pm-ticket {
+    --bg: #fff7e6;
+    --fg: #10233f;
+    --on: #c8142a;
+    --onfg: #fff;
+    --line: transparent;
+    font-family: "Black Han Sans", sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+}
+
+.pm-ticket ul {
+    padding: 16px 12px 10px;
+    border-top: 9px solid #c8142a;
+    border-radius: 6px;
+    -webkit-mask: radial-gradient(circle 8px at 0 calc(100% - 55px), transparent 97%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 8px at 100% calc(100% - 55px), transparent 97%, #000) 100% 0 / 51% 100% no-repeat;
+    mask: radial-gradient(circle 8px at 0 calc(100% - 55px), transparent 97%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 8px at 100% calc(100% - 55px), transparent 97%, #000) 100% 0 / 51% 100% no-repeat;
+}
+
+.pm-ticket .pm-home {
+    border-top: 2px dashed #10233f80;
+    margin-top: 10px;
+}
+
+.pm-ticket #topBtn {
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+}
+
+/* 닥터지: 선크림 튜브와 뚜껑 */
+.pm-tube {
+    --bg: #fffdfb;
+    --fg: #2b1206;
+    --on: #ee7a12;
+    --onfg: #2b1206;
+    --line: #2b120640;
+    font-family: "IBM Plex Sans KR", sans-serif;
+    gap: 0;
+}
+
+.pm-tube nav {
+    padding-top: 13px;
+}
+
+.pm-tube nav::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 14px;
+    border-radius: 3px 3px 0 0;
+    background: repeating-linear-gradient(90deg, #d9d4cd 0 2px, #fffdfb 2px 6px);
+}
+
+.pm-tube ul {
+    padding: 12px 9px 14px;
+    border-radius: 0 0 30px 30px;
+}
+
+.pm-tube a {
+    border-radius: 99px;
+}
+
+.pm-tube #topBtn {
+    width: 66px;
+    height: 46px;
+    border-radius: 3px 3px 12px 12px;
+    background: repeating-linear-gradient(90deg, #d2670a 0 2px, #ee7a12 2px 7px);
+}
+
+/* 한입조선: 가장자리가 오톨도톨한 우표 */
+.pm-stamp {
+    --bg: #f6f1e5;
+    --fg: #1c243a;
+    --on: #b23428;
+    --onfg: #fff;
+    --line: #1c243a59;
+    font-family: "Gowun Batang", serif;
+}
+
+.pm-stamp ul {
+    padding: 16px 15px;
+    border-radius: 0;
+    -webkit-mask: radial-gradient(50% 50%, #000 66%, #0000) 0 0 / 10px 10px round, linear-gradient(#000 0 0) 50% / calc(100% - 10px) calc(100% - 10px) no-repeat;
+    mask: radial-gradient(50% 50%, #000 66%, #0000) 0 0 / 10px 10px round, linear-gradient(#000 0 0) 50% / calc(100% - 10px) calc(100% - 10px) no-repeat;
+}
+
+.pm-stamp a {
+    border-radius: 2px;
+}
+
+.pm-stamp #topBtn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+}
+
+/* 오늘 한끼: 호랑이가 말을 거는 말풍선 */
+.pm-talk {
+    --bg: transparent;
+    --fg: #2b1407;
+    --on: #fbca04;
+    --onfg: #2b1407;
+    font-family: "Dongle", sans-serif;
+    font-size: 27px;
+    line-height: 1;
+}
+
+.pm-talk ul {
+    display: grid;
+    justify-items: end;
+    gap: 6px;
+    padding: 0;
+}
+
+.pm-talk a {
+    padding: 7px 18px 5px;
+    border: 2px solid #2b1407;
+    border-radius: 22px 22px 4px 22px;
+    background: #fff;
+}
+
+.pm-talk .pm-home {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.pm-talk .pm-home a {
+    background: #2b1407;
+    color: #fff;
+}
+
+.pm-talk #topBtn {
+    width: 52px;
+    height: 52px;
+    border: 2px solid #2b1407;
+    border-radius: 50%;
+}
+
+/* 경륜·경정: 사건 파일 폴더 */
+.pm-folder {
+    --bg: #e4aa78;
+    --fg: #100d0f;
+    --on: #100d0f;
+    --onfg: #e4aa78;
+    --line: #100d0f66;
+    font-family: "Do Hyeon", sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+}
+
+.pm-folder nav {
+    padding-top: 13px;
+}
+
+.pm-folder nav::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 58%;
+    height: 14px;
+    background: #c98d5b;
+    clip-path: polygon(0 0, 84% 0, 100% 100%, 0 100%);
+}
+
+.pm-folder ul {
+    padding: 14px 10px 10px;
+    border-top: 5px solid #e0eaf3;
+    border-radius: 0 6px 6px 6px;
+}
+
+.pm-folder a {
+    border-radius: 2px;
+}
+
+.pm-folder #topBtn {
+    border-radius: 4px;
+    background: #e4aa78;
+    color: #100d0f;
+}
+
+/* 콤부차: 거품이 차오르는 유리병 */
+.pm-bottle {
+    --bg: #d9a93a;
+    --fg: #2a171d;
+    --on: #7a2234;
+    --onfg: #fff;
+    --line: #2a171d59;
+    font-family: "IBM Plex Sans KR", sans-serif;
+}
+
+.pm-bottle nav {
+    padding-top: 40px;
+}
+
+.pm-bottle nav::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 38px;
+    height: 42px;
+    border-radius: 5px 5px 0 0;
+    background: linear-gradient(#2a171d 0 14px, #f0ebe1 14px 24px, #d9a93a 24px);
+    transform: translateX(-50%);
+}
+
+.pm-bottle ul {
+    padding: 26px 10px 12px;
+    border-radius: 46px 46px 14px 14px;
+    background:
+        radial-gradient(circle, #f0ebe1cc 0 3px, transparent 4px) 24% 12px / 40px 30px no-repeat,
+        radial-gradient(circle, #f0ebe1cc 0 4px, transparent 5px) 72% 8px / 40px 30px no-repeat,
+        #d9a93a;
+}
+
+.pm-bottle #topBtn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #7a2234;
+    color: #fff;
+    box-shadow: 0 0 0 2px #f0ebe1;
+}
+
+/* 삼성생명 배드민턴: 셔틀콕이 지나간 듯 기울어진 줄 */
+.pm-slant {
+    --bg: transparent;
+    --fg: #fff;
+    --on: #ffd23c;
+    --onfg: #1c265c;
+    font-family: "Noto Sans KR", sans-serif;
+    font-weight: 900;
+}
+
+.pm-slant ul {
+    display: grid;
+    gap: 5px;
+    padding: 0;
+}
+
+.pm-slant a {
+    padding: 7px 18px;
+    border-radius: 0;
+    background: #24438d;
+    clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+}
+
+.pm-slant .pm-home {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.pm-slant .pm-home a {
+    background: #1c265c;
+}
+
+.pm-slant #topBtn {
+    width: 64px;
+    border-radius: 0;
+    clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+}
+
+/* 스트로커스: 배구 네트 */
+.pm-net {
+    --bg: #0b0a0a;
+    --fg: #f3efe9;
+    --on: #bfca47;
+    --onfg: #0b0a0a;
+    --line: #f3efe980;
+    font-family: "Gothic A1", sans-serif;
+    font-weight: 900;
+}
+
+.pm-net ul {
+    padding: 46px 9px 9px;
+    border: 2px solid #f3efe9;
+    border-radius: 0;
+    background:
+        linear-gradient(#f3efe9 0 0) 0 0 / 100% 6px no-repeat,
+        linear-gradient(#c72c42 0 0) 0 36px / 100% 3px no-repeat,
+        linear-gradient(#0b0a0a 0 0) 0 39px / 100% 100% no-repeat,
+        repeating-linear-gradient(90deg, #f3efe9a6 0 1px, transparent 1px 9px),
+        repeating-linear-gradient(#f3efe9a6 0 1px, transparent 1px 9px),
+        #0b0a0a;
+}
+
+.pm-net a {
+    border-radius: 0;
+}
+
+.pm-net #topBtn {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+}
+
+/* 타이난: 붉은 등과 술 */
+.pm-lantern {
+    --bg: #c8231c;
+    --fg: #fff;
+    --on: #ffc02e;
+    --onfg: #1d1405;
+    --line: #ffffff80;
+    font-family: "Noto Sans KR", sans-serif;
+    font-weight: 900;
+    gap: 0;
+}
+
+.pm-lantern nav {
+    min-width: 124px;
+    padding-block: 12px;
+}
+
+.pm-lantern nav::before,
+.pm-lantern nav::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    width: 58px;
+    height: 13px;
+    border-radius: 3px;
+    background: #1d1405;
+    transform: translateX(-50%);
+}
+
+.pm-lantern nav::before {
+    top: 0;
+}
+
+.pm-lantern nav::after {
+    bottom: 0;
+}
+
+.pm-lantern ul {
+    padding: 18px 14px;
+    border-radius: 46px / 60px;
+    background: repeating-linear-gradient(90deg, #a81a14 0 1px, transparent 1px 15px), #c8231c;
+}
+
+.pm-lantern a {
+    border-radius: 99px;
+}
+
+.pm-lantern #topBtn {
+    width: 46px;
+    height: 58px;
+    padding-bottom: 12px;
+    border-radius: 0;
+    background: linear-gradient(#ffc02e 0 40px, transparent 40px), repeating-linear-gradient(90deg, #ffc02e 0 4px, transparent 4px 7px);
+}
+
+/* 녹두 깨찰떡: 접시에 올린 동글한 떡 */
+.pm-tteok {
+    --bg: transparent;
+    --fg: #2e211d;
+    --on: #4f2450;
+    --onfg: #fff;
+    font-family: "Nanum Myeongjo", serif;
+    font-weight: 800;
+}
+
+.pm-tteok ul {
+    display: grid;
+    gap: 5px;
+    padding: 0;
+}
+
+.pm-tteok a {
+    padding: 10px 14px;
+    border-radius: 48% 52% 50% 50% / 58% 54% 46% 42%;
+    background: #f8eee3;
+    box-shadow: inset 0 -5px 0 #e3cfb6;
+}
+
+.pm-tteok a.pm-on {
+    box-shadow: inset 0 -5px 0 #371838;
+}
+
+.pm-tteok .pm-home {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.pm-tteok .pm-home a {
+    background: #7d4c26;
+    color: #fff;
+    box-shadow: inset 0 -5px 0 #5c3518;
+}
+
+.pm-tteok #topBtn {
+    width: 54px;
+    height: 50px;
+    border-radius: 48% 52% 50% 50% / 58% 54% 46% 42%;
+}
+
+/* 캐릭터: 귀 달린 얼굴. 귀 모양과 색은 캐릭터마다 다릅니다 */
+.pm-face {
+    --bg: #fff;
+    --fg: #1f1a17;
+    --onfg: #1f1a17;
+    --line: #1f1a1759;
+    --ear: #664741;
+    --edge-c: #3d2413;
+    --ear-r: 50%;
+    font-family: "Cafe24 Syongsyong", "Gowun Dodum", sans-serif;
+    font-weight: 400;
+    font-size: 19px;
+}
+
+.pm-face nav {
+    min-width: 112px;
+    padding-top: 16px;
+}
+
+.pm-face nav::before,
+.pm-face nav::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 4px;
+    width: 38px;
+    height: 40px;
+    border: 3px solid var(--edge-c);
+    border-radius: var(--ear-r);
+    background: var(--ear);
+    transform: rotate(-14deg);
+}
+
+.pm-face nav::after {
+    right: 4px;
+    left: auto;
+    transform: scaleX(-1) rotate(-14deg);
+}
+
+.pm-face ul {
+    position: relative;
+    z-index: 1;
+    padding: 18px 9px 12px;
+    border: 3px solid var(--edge-c);
+    border-radius: 40px 40px 26px 26px;
+}
+
+.pm-face a {
+    border-radius: 99px;
+}
+
+.pm-face #topBtn {
+    width: 52px;
+    height: 50px;
+    border: 3px solid var(--edge-c);
+    border-radius: 48% 52% 50% 50%;
+    background: var(--ear);
+    color: #fff;
+}
+
+.pm-panda { --on: #a9dd9b; }
+.pm-redpanda { --bg: #f7c9a0; --on: #fff; --ear: #573826; --edge-c: #242020; --ear-r: 45% 55% 30% 30%; }
+.pm-fox { --bg: #fff; --on: #a5ecd2; --ear: #8fd0b8; --edge-c: #5f7f74; --ear-r: 20% 80% 20% 20%; }
+.pm-tiger { --bg: #faf3e1; --on: #ffc0b0; --ear: #68564f; --edge-c: #5a4238; }
+
+.pm-fox #topBtn {
+    color: #1f1a17;
+}
+
+/* ========== 휴대폰과 태블릿: 작게 접힌 메뉴 ========== */
+@media (max-width: 1199.98px), (max-height: 520px) {
+    .pm {
+        right: 14px;
+        bottom: 14px;
+        align-items: flex-end;
+        gap: 8px;
+    }
+
+    /* 평소에는 목록을 숨기고, 누르면 펼칩니다 */
+    .pm nav {
+        max-height: calc(100svh - var(--site-h) - 90px);
+        visibility: hidden;
+        opacity: 0;
+        transform: translateY(14px);
+        transition: opacity .25s, transform .25s, visibility .25s;
+    }
+
+    .pm.pm-open nav {
+        visibility: visible;
+        opacity: 1;
+        transform: none;
+    }
+
+    .pm:not(.pm-open) nav {
+        pointer-events: none;
+    }
+
+    .pm a {
+        padding-block: 9px;
+    }
+
+    /* 접힌 버튼은 모든 페이지가 같은 모양이고 색과 글씨체만 다릅니다 */
+    .pm button.pm-now,
+    .pm button#topBtn {
+        width: auto;
+        height: 50px;
+        padding: 0;
+        border: 0;
+        border-radius: 14px;
+        clip-path: none;
+        box-shadow: 0 3px 12px #00000047;
+    }
+
+    .pm button#topBtn {
+        width: 50px;
+        background: var(--on);
+        color: var(--onfg);
+    }
+
+    .pm button.pm-now {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 0 16px;
+        background: var(--now, var(--bg));
+        color: var(--nowfg, var(--fg));
+    }
+
+    /* 목록 바탕이 투명한 페이지는 버튼 색을 따로 정합니다 */
+    .pm-stack { --now: #342d8e; }
+    .pm-talk { --now: #2b1407; --nowfg: #fff; }
+    .pm-slant { --now: #1c265c; }
+    .pm-tteok { --now: #7d4c26; --nowfg: #fff; }
+}
+
+@media (max-width: 767.98px) {
+    :root {
+        --site-h: 84px;
+    }
+
+    .sh {
+        font-size: 16px;
+    }
+
+    .sh > div {
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: center;
+        gap: 0;
+        padding: 0 20px;
+    }
+
+    .sh .sh-me {
+        padding: 4px 0 0;
+        font-size: 19px;
+    }
+
+    .sh ul {
+        gap: 15px;
+    }
+
+    .sh li a {
+        padding: 8px 0 9px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pm,
+    .pm * {
+        transition: none !important;
+    }
+}
+
+/* ========== 노트북 크기: 메뉴 자리를 비워 글과 사진이 가려지지 않게 ========== */
+@media (min-width: 1200px) and (max-width: 1479.98px) {
+    body:has(.pm) :is(main, footer, section) .container:not(.hero *, .film *, #home *, #film *),
+    #film.band .container {
+        max-width: 1480px;
+        padding-inline: 160px;
+    }
+}
+
+/* 센텀직업전문학교: 받침대가 있는 모니터 */
+.pm-monitor {
+    --bg: #1b1e23;
+    --fg: #fff;
+    --on: #9fd8ea;
+    --onfg: #14263a;
+    font-family: "IBM Plex Sans KR", sans-serif;
+}
+
+.pm-monitor ul {
+    border-radius: 8px;
+}
+
+.pm-monitor a,
+.pm-monitor button {
+    border-radius: 5px;
+}
+
+/* ========== 다음 카드뉴스: 색 판 위로 카드 세 장이 솟습니다 ========== */
+a.next {
+    display: block;
+    margin-top: clamp(50px, 6vw, 90px);
+    padding: 0 clamp(20px, 3vw, 44px) clamp(22px, 2.6vw, 36px);
+    background: var(--next, #7a1f30);
+    color: var(--next-ink, #fff);
+    text-decoration: none;
+}
+
+.next-cards {
+    display: flex;
+    justify-content: center;
+}
+
+.next-cards img {
+    width: 38%;
+    height: auto;
+    margin: calc(clamp(50px, 6vw, 90px) * -1) -4% 0;
+    box-shadow: 0 10px 26px #0006;
+    transition: transform .35s;
+}
+
+.next-cards img:nth-child(1) { transform: rotate(-7deg) translateY(8%); }
+.next-cards img:nth-child(2) { order: 1; transform: rotate(7deg) translateY(8%); }
+.next-cards img:nth-child(3) { z-index: 1; }
+
+/* 올리면 카드가 부채처럼 펼쳐집니다 */
+a.next:is(:hover, :focus-visible) img:nth-child(1) { transform: rotate(-11deg) translate(-7%, 8%); }
+a.next:is(:hover, :focus-visible) img:nth-child(2) { transform: rotate(11deg) translate(7%, 8%); }
+a.next:is(:hover, :focus-visible) img:nth-child(3) { transform: translateY(-4%); }
+
+.next-text {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    margin-top: calc(6% + 24px);
+}
+
+.next-text strong {
+    grid-row: 2;
+    font-size: clamp(21px, 2.1vw, 32px);
+    line-height: 1.4;
+}
+
+.next-text i {
+    grid-area: 1 / 2 / 3 / 3;
+    font-size: clamp(28px, 2.6vw, 40px);
+}
+
+/* ========== 작업을 마치고: 왼쪽에 소감, 오른쪽에 작업 정보 (모든 작품 페이지 공통) ========== */
+/* 색과 글씨체는 각 페이지 것을 그대로 씁니다 */
+.done {
+    display: grid;
+    gap: 40px clamp(40px, 6vw, 110px);
+    margin-bottom: clamp(36px, 4vw, 60px);
+    text-align: left;
+}
+
+.done h2 {
+    margin: 0 0 22px;
+    font-size: clamp(30px, 3.2vw, 52px);
+    line-height: 1.35;
+}
+
+.done p {
+    max-width: none;
+    margin: 0;
+    color: inherit;
+    font-size: clamp(18px, 1.45vw, 23px);
+    line-height: 1.85;
+}
+
+.done .done-note {
+    margin-top: 18px;
+    font-size: clamp(16px, 1.1vw, 18px);
+}
+
+.done > dl {
+    display: block;
+    margin: 0;
+}
+
+.done > dl > div {
+    display: grid;
+    grid-template-columns: 5.5em 1fr;
+    gap: 16px;
+    margin: 0;
+    padding: 14px 0;
+    border: 0;
+    border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+}
+
+.done > dl > div > :is(dt, dd) {
+    margin: 0;
+    color: inherit;
+    font-size: clamp(16px, 15.08px + .26vw, 20px);
+    line-height: 1.75;
+}
+
+.done > dl > div > dt {
+    font-family: inherit;
+    font-weight: 700;
+}
+
+@media (min-width: 992px) {
+    .done {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .done .sentence {
+        display: block;
+    }
+}
+
+/* ========== 작품 페이지 맨 아래: 같은 카테고리의 다른 작품 (js/more.js) ========== */
+.same {
+    width: 100%;
+    margin: 0;
+    padding: clamp(56px, 6vw, 96px) 0 clamp(40px, 4vw, 60px);
+    background: none;
+    text-align: left;
+}
+
+.same .same-title {
+    margin: 0 0 clamp(18px, 2vw, 30px);
+    color: inherit;
+    font-size: clamp(22px, 2.1vw, 32px);
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.same ul {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(16px, 2vw, 30px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.same li {
+    margin: 0;
+}
+
+.same a {
+    display: grid;
+    gap: 14px;
+    padding: 0;
+    color: inherit;
+    text-decoration: none;
+}
+
+.same .same-photo {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+}
+
+.same .same-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+    object-position: 50% 50%;
+    transition: transform .5s;
+}
+
+.same a:is(:hover, :focus-visible) img {
+    transform: scale(1.05);
+}
+
+.same b,
+.same small {
+    display: block;
+    color: inherit;
+}
+
+.same b {
+    font-size: clamp(18px, 1.4vw, 22px);
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+.same small {
+    margin-top: 2px;
+    font-size: clamp(16px, 1.1vw, 18px);
+    line-height: 1.6;
+}
+
+/* 다른 작품이 하나뿐이면 사진 옆에 글을 놓습니다 */
+.same-1 ul {
+    grid-template-columns: 1fr;
+}
+
+.same-1 a {
+    grid-template-columns: minmax(0, 420px) 1fr;
+    gap: clamp(18px, 3vw, 44px);
+    align-items: center;
+}
+
+/* 휴대폰: 작은 사진 옆에 이름을 놓아 짧게 보여 줍니다 */
+@media (max-width: 767.98px) {
+    .same {
+        padding-bottom: 70px;
+    }
+
+    .same ul {
+        grid-template-columns: 1fr;
+    }
+
+    .same a {
+        grid-template-columns: 112px 1fr;
+        gap: 16px;
+        align-items: center;
+    }
+
+    .same .same-photo {
+        aspect-ratio: 1;
+    }
+}
+
+/* 다른 작품 아래에 이어지는 마무리 글: 위쪽 간격 */
+footer > .same-box .same {
+    padding-top: 0;
+}
+
+footer > .same-box + .container,
+footer .row + .done,
+footer .more + .done {
+    padding-top: clamp(40px, 5vw, 72px);
+}
+
+footer.end > .same-box .same {
+    padding-top: clamp(56px, 6vw, 96px);
+}
+
+/* 휴대폰: 맨 아래 버튼이 떠 있는 메뉴에 가리지 않게 합니다 */
+@media (max-width: 767.98px) {
+    body > footer {
+        padding-bottom: 120px;
+    }
+}
+
+/* 태블릿: 영어 메뉴가 이름과 닿지 않게 사이를 좁힙니다 */
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .sh ul {
+        gap: 14px;
+    }
+
+    .sh .sh-me {
+        font-size: 20px;
+    }
+}

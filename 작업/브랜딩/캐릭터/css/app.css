@@ -1,0 +1,825 @@
+/* 캐릭터 네 페이지가 함께 쓰는 CSS. 색과 무늬는 아래 "캐릭터마다 다른 부분"에서 바꿉니다 */
+@font-face {
+    font-family: "Cafe24 Syongsyong";
+    src: url(fonts/syongsyong.woff2) format("woff2");
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Cafe24 Ssukssuk";
+    src: url(fonts/ssukssuk.woff2) format("woff2");
+    font-display: swap;
+}
+
+:root {
+    --ink: #1f1a17;
+    --point: var(--ink);
+    --top-bg: var(--ink);
+    --top-ink: #fff;
+    --gap: clamp(48px, 5.4vw, 84px);
+    --round: clamp(18px, 2.4vw, 36px);
+    --hand: "Cafe24 Syongsyong", "Gowun Dodum", sans-serif;
+}
+
+/* ========== 캐릭터마다 다른 부분 ========== */
+.momozzi {
+    --dip: -27%;
+    --paw: #664741;
+    --line: #3d2413;
+    --pen: #ffe45c;
+    --deep: #7fb886;
+    --pale: #f3e8ab;
+    --edge: radial-gradient(circle at 50% 0, var(--deep) 68%, transparent 70%) 50% 0 / 56px 28px repeat-x;
+}
+
+.ppori {
+    --dip: -17%;
+    --paw: #573826;
+    --line: #242020;
+    --pen: #ffe9a8;
+    --deep: #eda358;
+    --pale: #fbdcb8;
+    --edge: repeating-linear-gradient(90deg, #573826 0 46px, #cc723c 46px 92px);
+}
+
+.bakha {
+    --dip: -17%;
+    --paw: #bfe6d6;
+    --line: #5f7f74;
+    --pen: #fff3a6;
+    --deep: #8fd0b8;
+    --pale: #e0f1e9;
+    --edge: radial-gradient(ellipse at 50% 100%, var(--pale) 68%, transparent 70%) 50% 0 / 110px 28px repeat-x;
+}
+
+.seolgi {
+    --dip: -21%;
+    --paw: #faf3e1;
+    --line: #5a4238;
+    --pen: #ffe08a;
+    --deep: #f2ad9b;
+    --pale: #fbe3da;
+    --edge: repeating-linear-gradient(115deg, #68564f 0 16px, #faf3e1 16px 52px);
+}
+
+body {
+    background: var(--pale);
+    color: var(--ink);
+    font: clamp(19px, 17.62px + 0.38vw, 25px)/1.65 "Cafe24 Ssukssuk", "Gowun Dodum", sans-serif;
+}
+
+section {
+    padding-block: var(--gap);
+}
+
+img {
+    height: auto;
+}
+
+ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+h1,
+h2,
+h3,
+.say {
+    font-family: var(--hand);
+    font-weight: 400;
+}
+
+section h2,
+footer h2 {
+    margin-bottom: .4em;
+    font-size: clamp(32px, 4.6vw, 72px);
+    line-height: 1.25;
+}
+
+h3 {
+    margin-bottom: .4em;
+    font-size: clamp(26px, 3vw, 46px);
+    line-height: 1.3;
+}
+
+/* ========== 대문사진 ========== */
+.hero {
+    position: relative;
+    height: min(56.25vw, calc(100svh - var(--site-h)));
+    overflow: hidden;
+    background: var(--deep);
+}
+
+.hero img,
+.hero canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 12%;
+}
+
+/* ========== 기획 ========== */
+.plan {
+    position: relative;
+    padding-block: clamp(24px, 3vw, 44px) clamp(58px, 5.6vw, 88px);
+    background: var(--deep);
+}
+
+.plan::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 1;
+    height: 28px;
+    background: var(--edge);
+}
+
+.momozzi .plan::after {
+    bottom: -27px;
+}
+
+.who {
+    text-align: center;
+}
+
+.who img {
+    width: min(100%, 470px);
+    max-height: 74svh;
+    object-fit: contain;
+    transform-origin: 50% 100%;
+    animation: breathe 3.6s ease-in-out infinite;
+}
+
+@keyframes breathe {
+    50% {
+        transform: scale(1.012, .982);
+    }
+}
+
+.write {
+    padding-left: clamp(12px, 4vw, 70px);
+}
+
+.ppori .plan .row,
+.seolgi .plan .row {
+    flex-direction: row-reverse;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(26px, 3vw, 48px);
+    line-height: 1.1;
+}
+
+h1 span {
+    margin-right: .1em;
+    font-size: clamp(60px, 8.6vw, 142px);
+}
+
+.kind {
+    margin-bottom: 1.4em;
+    font-size: clamp(18px, 1.6vw, 26px);
+}
+
+.plan h2 {
+    margin-bottom: .2em;
+    font-size: clamp(22px, 1.9vw, 32px);
+}
+
+.plan .write > p:not(.kind) {
+    max-width: 34em;
+    margin-bottom: 1.1em;
+}
+
+/* 소제목은 기울인 이름표처럼 */
+.plan .write h2 {
+    display: inline-block;
+    margin-bottom: .45em;
+    padding: .12em .7em .16em;
+    border-radius: .5em .9em .4em 1em;
+    background: var(--ink);
+    color: var(--pale);
+    transform: rotate(-2deg);
+}
+
+/* 성격은 캐릭터가 말하는 말풍선으로 */
+.plan .write > .bubble {
+    position: relative;
+    width: fit-content;
+    padding: .8em 1.2em;
+    border: 3px solid var(--ink);
+    border-radius: 28px 34px 26px 36px;
+    background: #fffdf6;
+}
+
+.bubble::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: -14px;
+    width: 24px;
+    height: 24px;
+    border: solid var(--ink);
+    border-width: 0 0 3px 3px;
+    border-radius: 0 0 0 8px;
+    background: #fffdf6;
+    transform: translateY(-50%) rotate(45deg);
+}
+
+.ppori .bubble::before,
+.seolgi .bubble::before {
+    right: -14px;
+    left: auto;
+    transform: translateY(-50%) rotate(225deg);
+}
+
+/* 형광펜: 화면에 들어오면 왼쪽부터 칠해집니다 */
+.pen {
+    padding: 0 .15em;
+    background: linear-gradient(100deg, var(--pen) 97%, transparent) 0 88% / 0 46% no-repeat;
+    color: inherit;
+    transition: background-size .9s .25s ease-out;
+}
+
+.pen.on {
+    background-size: 100% 46%;
+}
+
+.key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.key li {
+    padding: 4px 16px;
+    border-radius: 2em;
+    background: var(--pale);
+}
+
+/* 캐릭터 그림을 모모찌와 같은 높이에서 시작합니다 */
+@media (min-width: 768px) {
+    .ppori .who,
+    .bakha .who,
+    .seolgi .who {
+        align-self: flex-start;
+        padding-top: clamp(40px, 8.8vw, 150px);
+    }
+}
+
+/* ========== 대표 이미지 ========== */
+.visual img {
+    display: block;
+    width: 100%;
+}
+
+/* ========== 특징과 색 ========== */
+.trait {
+    text-align: center;
+}
+
+.say {
+    margin-bottom: 1em;
+    font-size: clamp(30px, 5.2vw, 84px);
+    line-height: 1.35;
+}
+
+.colors {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(24px, 3vw, 48px) clamp(12px, 1.6vw, 26px);
+}
+
+.colors li {
+    flex: 0 1 calc(20% - 26px);
+    transform-origin: 50% 100%;
+    animation: show 3.4s ease-in-out infinite alternate;
+}
+
+.colors li:nth-child(even) {
+    animation-direction: alternate-reverse;
+}
+
+@keyframes show {
+    from {
+        transform: rotate(-1.6deg);
+    }
+
+    to {
+        transform: rotate(1.6deg) translateY(-6px);
+    }
+}
+
+.colors img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: contain;
+    object-position: 50% 100%;
+}
+
+/* 캐릭터가 두 손으로 든 색 카드 */
+.card-color {
+    position: relative;
+    z-index: 1;
+    margin-top: var(--dip);
+    padding: 34% 6px 12%;
+    border: 3px solid var(--line);
+    border-radius: clamp(14px, 1.5vw, 24px);
+    font-size: clamp(16px, 15.08px + 0.26vw, 20px);
+    line-height: 1.4;
+}
+
+.card-color b {
+    display: block;
+    font-size: clamp(17px, 15.62px + 0.38vw, 23px);
+}
+
+/* 이 글씨체는 6과 b가 닮아서 색 번호만 다른 글씨체로 씁니다 */
+.card-color span {
+    font-family: "Gowun Dodum", sans-serif;
+    font-size: clamp(16px, 15.31px + 0.19vw, 19px);
+}
+
+.paw {
+    position: absolute;
+    top: 0;
+    left: 13%;
+    width: 21%;
+    aspect-ratio: 1 / 1.05;
+    border: 3px solid var(--line);
+    border-radius: 48% 52% 50% 50%;
+    background: var(--paw);
+    transform: translateY(-48%) rotate(8deg);
+}
+
+.paw + .paw {
+    right: 13%;
+    left: auto;
+    transform: translateY(-48%) rotate(-8deg);
+}
+
+/* 발가락 선 두 개 */
+.paw::before,
+.paw::after {
+    content: "";
+    position: absolute;
+    bottom: 4%;
+    left: 34%;
+    width: 0;
+    height: 28%;
+    border-left: 2.5px solid var(--line);
+    border-radius: 2px;
+}
+
+.paw::after {
+    left: 62%;
+}
+
+/* ========== 턴어라운드 ========== */
+.turn {
+    padding-top: 0;
+}
+
+.title {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 clamp(20px, 5vw, 80px);
+    align-items: end;
+    margin-bottom: clamp(20px, 2.6vw, 40px);
+}
+
+.title p {
+    margin-bottom: .8em;
+}
+
+/* 2D와 3D: 버튼을 누르면 같은 자리에서 그림이 바뀝니다 */
+.turn-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 32px;
+    margin-bottom: 16px;
+}
+
+.turn-tabs {
+    display: flex;
+    gap: 8px;
+}
+
+.turn-tabs button {
+    min-width: 84px;
+    min-height: 48px;
+    padding: 6px 22px;
+    border: 2px solid var(--ink);
+    border-radius: 2em;
+    background: none;
+    color: var(--ink);
+    font: inherit;
+    line-height: 1.4;
+}
+
+.turn-tabs .active {
+    background: var(--ink);
+    color: #fff;
+}
+
+.turn-text {
+    margin-bottom: clamp(20px, 2.6vw, 40px);
+}
+
+.views,
+.three {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(10px, 3vw, 56px);
+    align-items: end;
+}
+
+.v4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+figcaption {
+    padding-top: .5em;
+    text-align: center;
+}
+
+.views img,
+.three img,
+.poses img {
+    display: block;
+    width: 100%;
+    object-fit: contain;
+    object-position: 50% 100%;
+    transform-origin: 50% 100%;
+}
+
+.views img,
+.three img {
+    aspect-ratio: 4 / 5;
+}
+
+.wide3d img {
+    display: block;
+    width: min(100%, 720px);
+    margin-inline: auto;
+    border-radius: var(--round);
+}
+
+/* ========== 표정 ========== */
+.emotion {
+    background: var(--deep);
+}
+
+.stage {
+    padding: clamp(20px, 3vw, 48px);
+    border-radius: var(--round);
+    background: var(--pale);
+    text-align: center;
+}
+
+.stage img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: contain;
+}
+
+.stage p {
+    margin: .2em 0 0;
+    font: clamp(30px, 3.4vw, 54px)/1.3 var(--hand);
+}
+
+.faces {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(6px, 1vw, 16px);
+    margin-top: 24px;
+}
+
+.f5 {
+    grid-template-columns: repeat(5, 1fr);
+}
+
+.face {
+    width: 100%;
+    height: 100%;
+    padding: clamp(6px, .9vw, 14px) 2px;
+    border: 3px solid transparent;
+    border-radius: calc(var(--round) * .6);
+    background: none;
+    color: var(--ink);
+    font-size: clamp(16px, 15.31px + 0.19vw, 19px);
+    line-height: 1.4;
+}
+
+.face img {
+    width: 88%;
+    aspect-ratio: 1;
+    object-fit: contain;
+    transition: transform .25s cubic-bezier(.2, 1.5, .4, 1);
+}
+
+.face span {
+    display: block;
+}
+
+.face:hover img {
+    transform: scale(1.1);
+}
+
+.face[aria-pressed="true"] {
+    border-color: var(--ink);
+    background: var(--pale);
+}
+
+/* ========== 포즈 ========== */
+.poses {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: clamp(24px, 3vw, 48px) clamp(12px, 2vw, 32px);
+    align-items: end;
+}
+
+.n5 {
+    grid-template-columns: repeat(5, 1fr);
+}
+
+.n3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.poses img {
+    aspect-ratio: 1;
+}
+
+.hop {
+    animation: hop .6s cubic-bezier(.3, .7, .4, 1);
+}
+
+@keyframes hop {
+    25% {
+        transform: scale(1.08, .9);
+    }
+
+    55% {
+        transform: translateY(-9%) scale(.96, 1.05);
+    }
+}
+
+/* ========== 굿즈 ========== */
+.goods {
+    padding-top: 0;
+}
+
+.shelf {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: clamp(18px, 2.4vw, 36px) clamp(10px, 1.6vw, 24px);
+}
+
+.shelf figure {
+    grid-column: span 2;
+}
+
+.shelf figure:nth-child(-n+2),
+.shelf figure:nth-child(n+6) {
+    grid-column: span 3;
+}
+
+.shelf img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: calc(var(--round) * .7);
+    object-fit: cover;
+}
+
+.shelf figure:nth-child(-n+2) img,
+.shelf figure:nth-child(n+6) img {
+    aspect-ratio: 3 / 2;
+}
+
+.bakha .shelf figure:nth-child(-n+2) img,
+.seolgi .shelf figure:nth-child(-n+2) img {
+    aspect-ratio: 16 / 9;
+}
+
+/* ========== 다른 친구들 ========== */
+footer {
+    padding-block: var(--gap) clamp(44px, 5vw, 76px);
+    background: var(--deep);
+    text-align: center;
+}
+
+.more {
+    margin-block: 20px clamp(32px, 3.6vw, 56px);
+}
+
+.more a {
+    display: block;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.more img {
+    display: block;
+    width: min(100%, 240px);
+    margin: 0 auto 14px;
+    aspect-ratio: 5 / 6;
+    object-fit: contain;
+    object-position: 50% 100%;
+    transform-origin: 50% 100%;
+    transition: transform .3s cubic-bezier(.2, 1.5, .4, 1);
+}
+
+.more a:hover img {
+    transform: scale(1.06);
+}
+
+.more b {
+    display: block;
+    font: clamp(26px, 2.8vw, 42px)/1.2 var(--hand);
+}
+
+footer .btn {
+    padding: 12px 26px;
+    border-radius: 2em;
+    background: var(--ink);
+    color: #fff;
+    font-size: clamp(16px, 15.08px + 0.26vw, 20px);
+}
+
+footer .btn:hover {
+    background: #fff;
+    color: var(--ink);
+}
+
+/* ========== 태블릿 ========== */
+@media (max-width: 991.98px) {
+    .title {
+        grid-template-columns: 1fr;
+    }
+
+    .poses.n12 {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .stage {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+    }
+}
+
+/* ========== 휴대폰 ========== */
+@media (max-width: 767.98px) {
+    .who img {
+        width: min(72%, 300px);
+    }
+
+    .write {
+        padding-left: 12px;
+    }
+
+    /* 휴대폰은 세로로 길게 잘라 캐릭터와 이름을 크게 보여 줍니다 */
+    .hero {
+        height: min(125vw, calc(100svh - var(--site-h)));
+    }
+
+    .momozzi .hero img {
+        object-position: 9% 0;
+    }
+
+    .bubble::before,
+    .ppori .bubble::before,
+    .seolgi .bubble::before {
+        top: -14px;
+        right: auto;
+        left: 44px;
+        transform: rotate(135deg);
+    }
+
+    .bakha .bubble::before,
+    .seolgi .bubble::before {
+        top: auto;
+        bottom: -14px;
+        transform: rotate(-45deg);
+    }
+
+    .colors li {
+        flex-basis: calc(50% - 12px);
+    }
+
+    .v4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .poses.n12,
+    .n5 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .n5 figure:last-child {
+        grid-column: span 2;
+        justify-self: center;
+        width: 50%;
+    }
+
+    .n3 {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .n3 figure:first-child {
+        grid-column: span 2;
+        justify-self: center;
+        width: 60%;
+    }
+
+    .faces.f8 {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .faces.f5 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .shelf figure,
+    .shelf figure:nth-child(n+6) {
+        grid-column: span 3;
+    }
+
+    .shelf figure:nth-child(-n+2),
+    .s5 figure:last-child,
+    .s7 figure:nth-child(5) {
+        grid-column: 1 / -1;
+    }
+
+    .shelf figure:nth-child(n+6) img {
+        aspect-ratio: 4 / 3;
+    }
+}
+
+/* ========== 공통 ========== */
+body {
+    word-break: keep-all;
+    overflow-x: clip;
+}
+
+body:focus {
+    outline: 0;
+}
+
+img {
+    max-width: 100%;
+}
+
+figure,
+dl,
+dd {
+    margin: 0;
+}
+
+.container {
+    max-width: 1200px;
+    padding-inline: max(4vw, 24px);
+}
+
+:focus-visible {
+    outline: 3px solid var(--point);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    html {
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ========== PC: 문장마다 줄을 바꾸고 줄 길이를 고르게 (모바일은 그대로) ========== */
+@media (min-width: 992px) {
+    body {
+        text-wrap: balance;
+    }
+
+    .sentence {
+        display: block;
+    }
+}
+
+/* 마무리 글과 친구 소개 사이 간격 */
+footer .done {
+    margin-bottom: clamp(36px, 4.4vw, 68px);
+}

@@ -1,0 +1,461 @@
+/* VIBE BEANS: 크레마 노랑과 다크 로스트 */
+:root {
+    --yellow: #ffe500;
+    --dark: #120e0b;
+    --kraft: #ccb087;
+    --point: #b07a1e;
+    --top-bg: var(--yellow);
+    --top-ink: var(--dark);
+    --gap: clamp(90px, 11vw, 170px);
+}
+
+body {
+    background: var(--dark);
+    color: #fff;
+    font: clamp(16px, 15.08px + 0.26vw, 20px)/1.8 "Noto Sans KR", sans-serif;
+}
+
+section {
+    padding-block: var(--gap);
+}
+
+h1,
+h2,
+.way,
+dt,
+#script button,
+.ways button b {
+    font-family: "Black Han Sans", sans-serif;
+    font-weight: 400;
+    letter-spacing: -.02em;
+}
+
+h2 {
+    margin-bottom: 36px;
+    font-size: clamp(34px, 5.4vw, 78px);
+    line-height: 1.16;
+}
+
+video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+}
+
+/* ========== 첫 화면: 왼쪽은 글씨, 오른쪽은 봉투 ========== */
+.hero {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    align-items: center;
+    gap: 4vw;
+    min-height: clamp(440px, min(68svh, 60vw), 760px);
+    padding: clamp(28px, 3vw, 48px) max(6vw, 24px);
+    overflow: hidden;
+    background: var(--yellow);
+    color: var(--dark);
+}
+
+.way {
+    margin: 0 0 .02em;
+    font-size: min(14.6vw, 27svh);
+    line-height: 1.05;
+    white-space: nowrap;
+}
+
+.way.long {
+    font-size: min(11.6vw, 21.4svh);
+    line-height: 1.322;
+}
+
+.way.swap {
+    animation: pour .5s ease-out;
+}
+
+@keyframes pour {
+    from {
+        clip-path: inset(0 0 100%);
+    }
+
+    to {
+        clip-path: inset(0);
+    }
+}
+
+.hero img {
+    justify-self: center;
+    width: auto;
+    max-width: 100%;
+    height: clamp(360px, min(58svh, 46vw), 660px);
+    object-fit: contain;
+    rotate: calc(-3deg + var(--tilt, .5) * 6deg);
+    filter: drop-shadow(0 20px 22px #120e0b55);
+}
+
+h1 {
+    width: fit-content;
+    margin: 0;
+    padding: .28em .4em;
+    background: var(--dark);
+    color: #fff;
+    font-size: clamp(28px, 3.3vw, 54px);
+    line-height: 1.16;
+}
+
+h1 span {
+    color: var(--yellow);
+}
+
+/* 첫 화면의 영상 기획 버튼과 펼친 기획서 */
+.hero .brief-btn {
+    margin: 18px 0 0;
+    border-color: var(--dark);
+    border-radius: 6px 6px 22px 22px;
+    color: var(--dark);
+}
+
+.planbook {
+    padding: 0;
+    background: var(--yellow);
+}
+
+.planbook .brief-fold {
+    padding-block: clamp(20px, 3vw, 48px) clamp(28px, 4vw, 64px);
+}
+
+.planbook .brief {
+    margin: 0;
+}
+
+.brief-vibe-close {
+    margin-top: 40px;
+    border-radius: 6px 6px 22px 22px;
+}
+
+/* ========== 영상 ========== */
+.screen {
+    padding-top: 0;
+}
+
+.screen .container {
+    padding-top: clamp(50px, 7vw, 100px);
+}
+
+.sound {
+    top: 20px;
+    right: max(4vw, 24px);
+    border-radius: 6px 6px 22px 22px;
+}
+
+.screen video {
+    max-height: calc(100svh - var(--site-h));
+    background: #000;
+}
+
+/* ========== 추출법 ========== */
+.brew {
+    background: var(--kraft);
+    color: var(--dark);
+}
+
+.ways {
+    display: grid;
+    gap: 10px;
+}
+
+.ways button {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 20px 24px;
+    overflow: hidden;
+    border: 0;
+    border-radius: 6px 6px 30px 30px;
+    background: #120e0b1f;
+    color: inherit;
+    text-align: left;
+    line-height: 1.6;
+}
+
+/* 장면이 재생되는 만큼 노란 커피가 차오릅니다 */
+.ways button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--yellow);
+    transform: scaleY(var(--fill, 0));
+    transform-origin: bottom;
+}
+
+.ways span {
+    position: relative;
+    display: block;
+}
+
+.ways b {
+    display: flex;
+    justify-content: space-between;
+    font-size: clamp(27px, 24.92px + 0.58vw, 36px);
+}
+
+/* ========== 문장 ========== */
+.lines #lineImg {
+    position: sticky;
+    top: 110px;
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+#script button {
+    display: block;
+    width: 100%;
+    padding: .12em 0;
+    border: 0;
+    background: none;
+    color: #fff;
+    font-size: clamp(30px, 5vw, 74px);
+    line-height: 1.24;
+    text-align: left;
+    opacity: .38;
+    transition: opacity .2s;
+}
+
+#script .on,
+#script button:hover {
+    opacity: 1;
+}
+
+#script em {
+    color: var(--yellow);
+    font-style: normal;
+}
+
+/* ========== 자막 고치기 ========== */
+.fix {
+    background: #fff;
+    color: var(--dark);
+}
+
+.form-switch {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 48px;
+    margin-bottom: 26px;
+    padding: 0;
+    font-size: clamp(18px, 16.62px + 0.38vw, 24px);
+    font-weight: 700;
+}
+
+.form-switch .form-check-input {
+    width: 84px;
+    height: 44px;
+    margin: 0;
+    border-color: var(--dark);
+}
+
+.form-check-input:checked {
+    background-color: var(--dark);
+}
+
+#pairs .shot {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 12px;
+}
+
+#pairs img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transition: opacity .35s;
+}
+
+.is-after img:first-child,
+:not(.is-after) > .col-md-4 img:last-child {
+    opacity: 0;
+}
+
+/* ========== 패키지 ========== */
+.pack {
+    background: var(--yellow);
+    color: var(--dark);
+}
+
+.pack img {
+    display: block;
+    width: min(100%, 400px);
+    height: auto;
+    margin: auto;
+}
+
+dt {
+    font-size: clamp(24px, 22.15px + 0.51vw, 32px);
+}
+
+dd {
+    margin-bottom: 22px;
+}
+
+/* ========== 색 ========== */
+.colors {
+    padding: 0;
+}
+
+.colors div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px 30px;
+    min-height: calc(var(--tall) * clamp(1px, .1vw, 1.7px));
+    padding: 18px max(4vw, 24px);
+}
+
+@media (min-width: 1200px) {
+    .colors div {
+        padding-right: 180px;
+    }
+}
+
+.colors b {
+    min-width: 8em;
+}
+
+footer {
+    padding: clamp(60px, 8vw, 110px) 0;
+}
+
+footer .btn {
+    --bs-btn-font-size: clamp(16px, 15.08px + 0.26vw, 20px);
+    --bs-btn-padding-y: 12px;
+    --bs-btn-padding-x: 24px;
+    --bs-btn-border-radius: 6px 6px 22px 22px;
+    --bs-btn-bg: var(--yellow);
+    --bs-btn-color: var(--dark);
+    --bs-btn-hover-bg: #fff;
+    --bs-btn-hover-color: var(--dark);
+    margin-top: 12px;
+}
+
+@media (max-width: 991.98px) {
+    .lines #lineImg {
+        top: calc(var(--site-h) + 14px);
+    }
+
+    .lines .order-lg-2 {
+        position: sticky;
+        top: var(--site-h);
+        z-index: 1;
+        padding-block: 14px 10px;
+        background: var(--dark);
+    }
+}
+
+@media (max-width: 767.98px) {
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 26px;
+        min-height: 0;
+        text-align: center;
+    }
+
+    .way {
+        font-size: 23vw;
+    }
+
+    .way.long {
+        font-size: 18.4vw;
+        line-height: 1.3125;
+    }
+
+    h1 {
+        margin-inline: auto;
+    }
+
+    .film .sound {
+        position: static;
+        margin: 14px 24px 0;
+    }
+
+    .hero img {
+        height: 40svh;
+    }
+
+    .colors span {
+        flex-basis: 100%;
+    }
+}
+
+.film {
+    position: relative;
+}
+
+.sound {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 2;
+    min-height: 46px;
+    padding: 0 18px;
+    border: 0;
+    background: var(--top-bg);
+    color: var(--top-ink);
+    font-size: clamp(16px, 15.31px + 0.19vw, 19px);
+    font-weight: 700;
+}
+
+/* ========== 공통 ========== */
+body {
+    word-break: keep-all;
+    overflow-x: clip;
+}
+
+body:focus {
+    outline: 0;
+}
+
+img {
+    max-width: 100%;
+}
+
+figure,
+dl,
+dd {
+    margin: 0;
+}
+
+.container {
+    max-width: 1200px;
+    padding-inline: max(4vw, 24px);
+}
+
+:focus-visible {
+    outline: 3px solid var(--point);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    html {
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ========== PC: 문장마다 줄을 바꾸고 줄 길이를 고르게 (모바일은 그대로) ========== */
+@media (min-width: 992px) {
+    body {
+        text-wrap: balance;
+    }
+
+    .sentence {
+        display: block;
+    }
+}

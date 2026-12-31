@@ -1,0 +1,880 @@
+/* ========== 기본 색과 여백 ========== */
+:root {
+    --night: #100D0F;      /* Night Black */
+    --room: #815746;       /* Room Brown */
+    --lamp: #E4AA78;       /* Lamp Light */
+    --water: #3D6B8F;      /* Water Blue */
+    --spray: #E0EAF3;      /* Spray White */
+    --space: clamp(56px, 6vw, 96px);   /* 구역 위아래 여백 */
+}
+
+html {
+    scroll-padding-top: 84px;
+}
+
+body {
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: clamp(16px, 15.08px + 0.26vw, 20px);
+    line-height: 1.8;
+    color: var(--night);
+    background-color: var(--night);
+    word-break: keep-all;
+    overflow-x: clip;
+}
+
+body:focus {
+    outline: none;
+}
+
+.container {
+    max-width: 1240px;
+    padding-left: clamp(24px, 4vw, 40px);
+    padding-right: clamp(24px, 4vw, 40px);
+}
+
+section {
+    padding: var(--space) 0;
+    overflow: clip;
+}
+
+h1,
+h2,
+h3,
+.modal-title,
+.rule-num {
+    font-family: "Do Hyeon", "Malgun Gothic", sans-serif;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+h2 {
+    font-size: clamp(32px, 3.8vw, 52px);
+    margin-bottom: 16px;
+}
+
+h3 {
+    font-size: clamp(22px, 20.15px + 0.51vw, 30px);
+}
+
+h2.next {
+    margin-top: var(--space);
+}
+
+.lead-text {
+    max-width: 38em;
+    margin-bottom: clamp(24px, 2.6vw, 40px);
+}
+
+.dark {
+    background-color: var(--night);
+    color: #fff;
+}
+
+.night {
+    background-color: #171c33;     /* 스토리보드의 푸른 밤 조명 */
+    color: #fff;
+}
+
+.light {
+    background-color: var(--spray);
+}
+
+a:focus-visible,
+button:focus-visible,
+.suspect:focus-visible,
+.compare:has(input:focus-visible) {
+    outline: 3px solid var(--lamp);
+    outline-offset: 3px;
+}
+
+/* ========== 첫 화면 ========== */
+#home {
+    --x: 68%;     /* 불빛 위치. app.js 가 바꿔 줍니다 */
+    --y: 40%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: min(calc(100svh - var(--site-h)), 940px);
+    padding: 130px 0 90px;
+    background-color: var(--night);
+    color: #fff;
+}
+
+.hero-img {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 62%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 42%;
+    mask-image: linear-gradient(90deg, transparent, #000 38%);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 38%);
+}
+
+.hero-light {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at var(--x) var(--y), rgba(228, 170, 120, .16) 0, rgba(16, 13, 15, .1) 15vw, rgba(16, 13, 15, .9) 36vw);
+}
+
+#home .container {
+    position: relative;
+}
+
+h1 {
+    font-size: clamp(54px, 8.4vw, 118px);
+    line-height: 1.06;
+}
+
+#home p {
+    margin: 32px 0 40px;
+}
+
+.btn-lamp {
+    padding: 14px 32px;
+    background-color: var(--lamp);
+    color: var(--night);
+    border-radius: 0;
+}
+
+.btn-lamp:hover {
+    background-color: #fff;
+    color: var(--night);
+}
+
+/* ========== 영상 ========== */
+#mainVideo {
+    display: block;
+    width: min(100%, 420px, 46svh);     /* 세로 영상이 화면 높이를 넘지 않게 */
+    margin: 0 auto;
+    aspect-ratio: 9 / 16;
+    background-color: #000;
+}
+
+.scene {
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #fff;
+    font-size: clamp(16px, 15.31px + 0.19vw, 19px);
+    line-height: 1.5;
+    text-align: left;
+    opacity: .66;
+    transition: opacity .3s, transform .3s;
+}
+
+.scene img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    margin-bottom: 8px;
+    border-bottom: 4px solid transparent;
+}
+
+.scene-time {
+    display: block;
+    color: var(--lamp);
+}
+
+.scene:hover,
+.scene.on {
+    opacity: 1;
+    transform: translateY(-6px);
+}
+
+.scene.on img {
+    border-color: var(--lamp);
+}
+
+.progress-stacked {
+    position: relative;
+    height: 18px;
+    margin: 36px 0 20px;
+    border-radius: 0;
+    overflow: visible;
+}
+
+.progress-stacked .progress {
+    height: 18px;
+    border-radius: 0;
+}
+
+.progress-bar.room, .legend .room { background-color: var(--room); }
+.progress-bar.water, .legend .water { background-color: #6fa6cd; }
+
+#playHead {
+    position: absolute;
+    top: -6px;
+    bottom: -6px;
+    left: 0;
+    width: 3px;
+    background-color: #fff;
+}
+
+.legend span {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-right: 10px;
+}
+
+/* ========== 기획 ========== */
+.clock-box {
+    position: sticky;
+    top: 130px;
+    max-width: 270px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+#clock {
+    width: 100%;
+    fill: none;
+    stroke: var(--night);
+    stroke-linecap: round;
+}
+
+#clock > circle { fill: #fff; stroke-width: 5; }
+#clock .ticks { stroke-width: 3; }
+#hourHand { stroke-width: 7; }
+#minuteHand { stroke-width: 4; stroke: #c21f2c; }
+#clock > .pin { fill: var(--night); stroke: none; }
+
+.clock-box p {
+    margin: 16px 0 0;
+}
+
+.clock-box strong {
+    display: block;
+    color: #b01825;
+    font: 400 clamp(34px, 31.23px + 0.77vw, 46px)/1.2 "Do Hyeon", sans-serif;
+}
+
+.shift {
+    padding: 18px 0;
+    border-top: 1px solid rgba(16, 13, 15, .25);
+}
+
+.shift .before {
+    margin-bottom: 4px;
+    color: #55606b;
+    text-decoration: line-through;
+}
+
+.shift h3 {
+    font-size: clamp(24px, 22.4px + 0.45vw, 31px);
+}
+
+.shift p:last-child {
+    margin: 0;
+}
+
+/* ========== 캐릭터 ========== */
+.nav-pills {
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.nav-pills .nav-link {
+    padding: 12px 24px;
+    border: 1px solid var(--night);
+    border-radius: 0;
+    color: var(--night);
+}
+
+.nav-pills .nav-link.active {
+    background-color: var(--night);
+}
+
+/* 경찰서 벽의 키 재는 줄 */
+.lineup {
+    padding: clamp(24px, 3vw, 44px);
+    background-color: #fff;
+}
+
+.wall {
+    padding: 12px;
+    background: repeating-linear-gradient(#fff 0 62px, #dbe3ea 62px 64px);
+}
+
+.suspect {
+    height: 100%;
+    padding-bottom: 16px;
+    text-align: center;
+}
+
+.suspect img {
+    mix-blend-mode: multiply;
+    transform-origin: 50% 100%;
+    transition: transform .45s;
+}
+
+.suspect:hover img,
+.suspect:focus img {
+    transform: scale(1.06);
+}
+
+.suspect h3 {
+    margin: 20px 0 2px;
+}
+
+.suspect p {
+    margin: 0;
+    padding: 0 4px;
+    font-size: clamp(16px, 15.31px + 0.19vw, 19px);
+}
+
+.suspect .role {
+    color: #a13e14;
+    font-weight: 700;
+}
+
+.turtle {
+    margin-top: var(--space);
+}
+
+dt {
+    margin-top: 14px;
+    font-size: clamp(16px, 14.62px + 0.38vw, 22px);
+}
+
+/* ========== 전후 비교 손잡이 ========== */
+.compare {
+    --p: 50%;     /* 손잡이 위치. app.js 가 바꿔 줍니다 */
+    position: relative;
+    aspect-ratio: 1;
+    overflow: hidden;
+    touch-action: pan-y;
+}
+
+.compare-turtle {
+    aspect-ratio: 68 / 104;
+    max-width: 290px;
+    margin: 0 auto;
+    background-color: #fff;
+}
+
+.compare img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.compare .after {
+    clip-path: inset(0 0 0 var(--p));
+}
+
+.compare::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--p) - 1px);
+    width: 2px;
+    background-color: var(--lamp);
+}
+
+.handle {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: var(--p);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: var(--lamp);
+    color: var(--night);
+    font-size: clamp(20px, 18.62px + 0.38vw, 26px);
+    line-height: 46px;
+    text-align: center;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.compare input {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+}
+
+.compare-label {
+    font-size: clamp(16px, 15.31px + 0.19vw, 19px);
+}
+
+.turtle .compare-label {
+    max-width: 290px;
+    margin: 0 auto;
+}
+
+/* ========== 스토리보드 ========== */
+.board {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    overflow: hidden;
+}
+
+.board img {
+    transition: transform .6s;
+}
+
+.board:hover img {
+    transform: scale(1.04);
+}
+
+.modal-content {
+    border-radius: 0;
+    background-color: var(--night);
+    color: #fff;
+}
+
+.modal-header {
+    border-color: rgba(255, 255, 255, .2);
+}
+
+.modal-body {
+    text-align: center;
+}
+
+.modal-body img {
+    max-height: 78svh;
+}
+
+/* ========== 수칙 ========== */
+.rule {
+    border: 0;
+    border-radius: 0;
+}
+
+.rule-img {
+    overflow: hidden;
+}
+
+.rule-img img {
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+    object-position: 50% 74%;
+    border-radius: 0;
+    transition: transform .6s;
+}
+
+.rule:hover img {
+    transform: scale(1.05);
+}
+
+.rule .card-body {
+    padding: 22px 26px 26px;
+}
+
+.rule-num {
+    margin-bottom: 6px;
+    color: #b01825;
+    font-size: clamp(27px, 24.92px + 0.58vw, 36px);
+}
+
+.rule-num .count {
+    margin-right: 4px;
+    font-size: clamp(54px, 50px + 1.1vw, 72px);
+    line-height: 1;
+}
+
+/* ========== 자막 ========== */
+.caption-video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 864 / 320;
+    object-fit: cover;
+}
+
+#caption .col-md-6 {
+    margin-bottom: 0;
+}
+
+/* ========== 색 ========== */
+.colors {
+    display: flex;
+    height: 170px;
+}
+
+.color {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 24px;
+    border: 0;
+    text-align: left;
+    transition: flex-grow .5s;
+}
+
+.color:hover {
+    flex-grow: 2.2;
+}
+
+#info .colors {
+    box-shadow: 0 0 0 1px rgba(16, 13, 15, .15);
+}
+
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--night);
+    border-color: rgba(16, 13, 15, .25);
+}
+
+.table th, .table td {
+    padding: 22px 12px 22px 0;
+}
+
+.table th {
+    width: 7em;
+}
+
+.nav-home {
+    margin-top: 40px;
+    padding: 14px 30px;
+    border-radius: 0;
+}
+
+/* ========== 화면 크기별 (반응형) ========== */
+@media (max-width: 991px) {
+    .clock-box {
+        position: static;
+        max-width: 280px;
+    }
+
+}
+
+@media (max-width: 767px) {
+    body {
+        font-size: clamp(16px, 15.31px + 0.19vw, 19px);
+    }
+
+    #home {
+        align-items: flex-end;
+        padding-bottom: 72px;
+    }
+
+    .hero-img {
+        width: 100%;
+        height: 72%;
+        mask-image: linear-gradient(#000 50%, transparent);
+        -webkit-mask-image: linear-gradient(#000 50%, transparent);
+    }
+
+    .hero-light {
+        background: radial-gradient(circle at var(--x) var(--y), rgba(228, 170, 120, .14) 0, rgba(16, 13, 15, .1) 34vw, rgba(16, 13, 15, .82) 88vw);
+    }
+
+    #home br + br, #home p br {
+        display: none;
+    }
+
+    .rule-num .count {
+        font-size: 46px;
+    }
+
+    .colors {
+        flex-wrap: wrap;
+        height: auto;
+    }
+
+    .color {
+        flex: 1 0 50%;
+        min-height: 104px;
+        padding: 14px 18px;
+    }
+
+    .lineup {
+        padding: 16px 8px;
+    }
+
+}
+
+/* 움직임을 줄이도록 설정한 사람에게는 애니메이션을 끕니다 */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ========== 부트스트랩 아이콘 ========== */
+.handle {
+    display: grid;
+    place-items: center;
+}
+
+.handle .bi {
+    font-size: clamp(21px, 19.38px + 0.45vw, 28px);
+    line-height: 1;
+}
+
+.board {
+    position: relative;
+}
+
+.zoom {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background-color: var(--lamp);
+    color: var(--night);
+    font-size: clamp(18px, 16.62px + 0.38vw, 24px);
+    line-height: 1;
+}
+
+.color .bi {
+    margin-bottom: auto;
+    font-size: clamp(18px, 16.62px + 0.38vw, 24px);
+}
+
+.table th {
+    width: 8em;
+    white-space: nowrap;
+}
+
+.table .bi {
+    margin-right: 8px;
+}
+
+/* ========== 결과 영상의 소리 단추 ========== */
+.film {
+    position: relative;
+}
+
+.sound {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 2;
+    min-height: 46px;
+    padding: 0 18px;
+    border: 0;
+    background: #111;
+    color: #fff;
+    font-size: clamp(16px, 15.31px + 0.19vw, 19px);
+    font-weight: 700;
+}
+
+.btn-lg {
+    --bs-btn-font-size: clamp(17px, 15.6px + .4vw, 23px);
+}
+
+.modal-title {
+    font-size: clamp(18px, 16.6px + .4vw, 24px);
+}
+
+/* ========== PC: 문장마다 줄을 바꾸고 줄 길이를 고르게 (모바일은 그대로) ========== */
+@media (min-width: 992px) {
+    body {
+        text-wrap: balance;
+    }
+
+    .sentence {
+        display: block;
+    }
+}
+
+/* 색상표와 마무리 글 사이 간격 */
+#info .done {
+    margin-top: clamp(64px, 7vw, 110px);
+}
+
+/* ========== 첫 화면의 영상 기획 버튼과 펼친 기획서 ========== */
+#home .brief-btn {
+    margin: 0;
+    padding: 14px 32px;
+    border-color: var(--lamp);
+    background-color: var(--lamp);
+    color: var(--night);
+}
+
+#home .brief-btn:hover {
+    border-color: #fff;
+    background-color: #fff;
+}
+
+.planbook {
+    padding: 0;
+    background-color: var(--night);
+}
+
+.planbook .brief-fold {
+    padding-block: clamp(28px, 4vw, 56px);
+}
+
+.planbook .brief {
+    margin: 0;
+}
+
+.brief-keirin-close {
+    margin-top: 40px;
+}
+
+/* ========== 길이를 줄인 배치 ========== */
+.night .nav-link {
+    border-color: #ffffff80;
+    color: #fff;
+}
+
+.night .nav-pills .nav-link.active {
+    border-color: var(--lamp);
+    background-color: var(--lamp);
+    color: var(--night);
+}
+
+.compare + .compare-label + h3,
+.board + h3,
+.caption-video + h3 {
+    margin: 14px 0 4px !important;
+}
+
+#board p:last-child,
+#caption .col-md-6 p {
+    margin-bottom: 0;
+}
+
+.boards {
+    max-width: 900px;
+}
+
+/* 소리 단추가 세로 영상 안에 머물게 */
+.film {
+    width: min(100%, 420px, 46svh);
+    margin: 0 auto;
+}
+
+#mainVideo {
+    width: 100%;
+}
+
+@media (min-width: 768px) {
+    .shifts {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 40px;
+    }
+}
+
+@media (max-width: 991.98px) {
+    /* 시계와 시간을 한 줄에 */
+    .clock-box {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        max-width: none;
+        text-align: left;
+    }
+
+    #clock {
+        width: 130px;
+    }
+
+    .clock-box p {
+        margin: 0;
+    }
+}
+
+@media (max-width: 767.98px) {
+    /* 열 장면은 옆으로 넘겨 봅니다 */
+    #sceneList {
+        flex-wrap: nowrap;
+        margin-right: -24px;
+        padding: 0 24px 6px 0;
+        overflow-x: auto;
+        scroll-snap-type: x proximity;
+    }
+
+    #sceneList .col {
+        flex: 0 0 31%;
+        scroll-snap-align: start;
+    }
+
+    .scene:hover,
+    .scene.on {
+        transform: none;
+    }
+
+    .progress-stacked {
+        margin-top: 18px;
+    }
+
+    .nav-pills .nav-link {
+        padding: 10px 16px;
+    }
+
+    /* 그림 옆에 글을 놓아 짧게 */
+    .turns > div {
+        display: grid;
+        grid-template-columns: 44% 1fr;
+        grid-template-rows: auto auto 1fr;
+        column-gap: 16px;
+    }
+
+    .turns .compare {
+        grid-row: span 3;
+        aspect-ratio: auto;
+        min-height: 210px;
+    }
+
+    .turns .compare-label {
+        margin-top: 0 !important;
+        opacity: .8;
+    }
+
+    .turns h3 {
+        margin-top: 6px !important;
+    }
+
+    .rule {
+        flex-direction: row;
+    }
+
+    .rule-img {
+        flex: 0 0 44%;
+    }
+
+    .rule-img img {
+        width: 100%;
+        height: 100%;
+        aspect-ratio: auto;
+        object-fit: contain;
+        object-position: 50% 0;
+    }
+
+    .rule .card-body {
+        padding: 14px 16px 18px;
+    }
+
+    .compare-turtle,
+    .turtle .compare-label {
+        max-width: 210px;
+    }
+
+    .suspect p:last-child {
+        display: none;
+    }
+
+    .zoom {
+        right: 6px;
+        bottom: 6px;
+        width: 36px;
+        height: 36px;
+    }
+}

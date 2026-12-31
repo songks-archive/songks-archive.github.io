@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>VIBE BEANS 원두 광고 | 송경서</title>
+    <meta name="author" content="송경서">
+    <meta name="description" content="가상의 원두 브랜드 VIBE BEANS의 31초 광고를 소개하는 포트폴리오입니다. 핸드드립, 모카포트, 에스프레소를 골라 보는 장면, 자막 문장, 자막 수정 전후, 패키지 디자인을 담았습니다.">
+    <meta name="keywords" content="송경서, html,css, 영상, 원두광고">
+    <meta name="robots" content="noindex, nofollow">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="icon" href="../../../images/fav-48.png" sizes="48x48" type="image/png">
+    <link rel="icon" href="../../../images/fav.svg" sizes="any" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../../../images/fav-180.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700&display=swap">
+    <!-- 부트스트랩 5, 부트스트랩 아이콘, 내가 쓴 CSS 순서 -->
+    <link rel="stylesheet" href="../../../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../../../css/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/app.css">
+    <!-- 모든 작업 페이지 공통 헤더와 메뉴 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="../../../css/menu.css">
+    <link rel="stylesheet" href="../../../css/brief.css">
+</head>
+
+<body>
+    <!-- ========== 포트폴리오 헤더 (모든 페이지 공통, css/menu.css) ========== -->
+    <header class="sh">
+        <div>
+            <a class="sh-me" href="../../../index.html" lang="en">Song KyeongSeo</a>
+            <nav aria-label="포트폴리오 메뉴"><ul lang="en">
+                <li><a href="../../../index.html#home">Home</a></li>
+                <li><a href="../../../index.html#branding">Branding</a></li>
+                <li><a href="../../../index.html#video" aria-current="true">Film</a></li>
+                <li><a href="../../../index.html#graphic">Graphic</a></li>
+                <li><a href="../../../index.html#uiux">App &amp; Web</a></li>
+                <li><a href="../../../index.html#about">About</a></li>
+                <li><a href="../../../index.html#contact">Contact</a></li>
+            </ul></nav>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- ========== 첫 화면: 봉투 뒤에서 추출법이 바뀝니다 ========== -->
+        <section class="hero" id="hero">
+            <div class="words">
+                <p class="way" id="way" aria-hidden="true">핸드드립</p>
+                <h1>어떻게 내려도,<br><span lang="en">VIBE BEANS</span></h1>
+                <button type="button" class="brief-btn brief-vibe-btn" data-bs-toggle="collapse" data-bs-target="#brief" aria-expanded="false" aria-controls="brief"><i class="bi bi-plus-lg when-closed" aria-hidden="true"></i><i class="bi bi-dash-lg when-open" aria-hidden="true"></i><span>영상 기획 <span class="when-closed">보기</span><span class="when-open">접기</span></span></button>
+            </div>
+            <img src="images/pack.webp" width="737" height="1166" alt="VIBE BEANS 크라프트 원두 봉투">
+        </section>
+
+        <!-- ========== 첫 화면의 버튼으로 여는 영상기획서 (css/brief.css) ========== -->
+        <section class="planbook">
+            <div class="container">
+                <div class="collapse brief-fold" id="brief">
+                <div class="brief brief-vibe">
+                    <h2 class="brief-line">장비는 달라도, 원두는 바꾸지 않게</h2>
+                    <p class="brief-why">집과 야외에서 커피를 내리는 사람을 위한 가상 브랜드 VIBE BEANS의 광고 기획입니다. 31초 영상의 의도와, 브랜드가 실제로 문을 연다면 어떻게 팔지 계획을 담았습니다.</p>
+                    <div class="brief-tabs" role="tablist" aria-label="영상기획서 차례">
+                        <button type="button" role="tab" id="briefTab1" class="active" data-bs-toggle="tab" data-bs-target="#briefPane1" aria-controls="briefPane1" aria-selected="true">목적</button>
+                        <button type="button" role="tab" id="briefTab2" class="" data-bs-toggle="tab" data-bs-target="#briefPane2" aria-controls="briefPane2" aria-selected="false" tabindex="-1">시청자</button>
+                        <button type="button" role="tab" id="briefTab3" class="" data-bs-toggle="tab" data-bs-target="#briefPane3" aria-controls="briefPane3" aria-selected="false" tabindex="-1">구성</button>
+                        <button type="button" role="tab" id="briefTab4" class="" data-bs-toggle="tab" data-bs-target="#briefPane4" aria-controls="briefPane4" aria-selected="false" tabindex="-1">제작</button>
+                        <button type="button" role="tab" id="briefTab5" class="" data-bs-toggle="tab" data-bs-target="#briefPane5" aria-controls="briefPane5" aria-selected="false" tabindex="-1">배포</button>
+                    </div>
+                    <div class="tab-content">
+                        <div class="tab-pane active" id="briefPane1" role="tabpanel" aria-labelledby="briefTab1" tabindex="0">
+                            <h3>브랜드가 차지할 한마디</h3>
+                            <p class="brief-note">가상 브랜드의 가설입니다. 실제로 판매한다면 시음과 인터뷰로 먼저 확인합니다.</p>
+                            <ol class="brief-steps" style="--n:3">
+                                <li><i style=--c:#ccb087></i><b>문제</b><p>원두를 살 때 내 도구에 맞는지 몰라 망설입니다.</p></li>
+                                <li><i style=--c:#120e0b></i><b>제안</b><p>어떤 도구로 내려도 고를 수 있는 한 봉지를 내놓습니다.</p></li>
+                                <li><i style=--c:#ffd000></i><b>기억할 말</b><p>“커피는 VIBE BEANS로 시작한다.”</p></li>
+                            </ol>
+                            <h3>맛을 화면으로 바꾸기</h3>
+                            <ul class="brief-rows">
+                                <li class="head"><span>보이지 않는 것</span><span>대신 보여 줄 것</span></li>
+                                <li><b>향</b><p>코로 맡아야 압니다.</p><p>피어오르는 김과 부푸는 커피</p></li>
+                                <li><b>진하기</b><p>마셔 봐야 압니다.</p><p>물줄기의 굵기와 색</p></li>
+                                <li><b>기분</b><p>사람마다 다릅니다.</p><p>첫 모금 뒤의 표정</p></li>
+                            </ul>
+                            <p class="brief-big">산지와 볶은 정도는 봉투와 상품 페이지가 맡습니다. 영상은 “마시고 싶다”까지만 책임집니다.</p>
+                        </div>
+                        <div class="tab-pane" id="briefPane2" role="tabpanel" aria-labelledby="briefTab2" tabindex="0">
+                            <h3>누구에게 보여 줄까</h3>
+                            <ul class="brief-rows">
+                                <li class="head"><span>커피를 내리는 까닭</span><span>건넬 말</span></li>
+                                <li class=first><b>도구를 여러 개 가진 사람</b><p>기분에 따라 바꿔 내립니다.</p><p>원두를 따로 사지 않아도 됩니다.</p></li>
+                                <li><b>캠핑에서 내리는 사람</b><p>짐을 줄이고 싶습니다.</p><p>한 봉지만 챙기면 됩니다.</p></li>
+                                <li><b>이제 막 시작한 사람</b><p>무엇을 사야 할지 모릅니다.</p><p>어떤 도구를 골라도 괜찮습니다.</p></li>
+                            </ul>
+                            <h3>대표 시청자 한 사람</h3>
+                            <div class="brief-person"><img src="images/brief_cup.webp" alt="" loading="lazy"><div><p class="brief-quote">“집에 있는 원두, 모카포트에 써도 되나요?”</p><p>주말마다 가까운 곳으로 캠핑을 가는 30대 (가상 인물)</p><ul><li><b>보는 곳</b>캠핑 짐을 싸며 짧은 영상을 봅니다.</li><li><b>멈추는 이유</b>커피가 차오르는 소리와 김이 나옵니다.</li><li><b>넘기는 이유</b>전문 용어가 이어지면 내 이야기가 아닙니다.</li></ul></div></div>
+                            <h3>한 봉지를 고르기까지</h3>
+                            <ol class="brief-steps" style="--n:4">
+                                <li><i style=--c:#ccb087></i><b>눈길</b><p>커피가 떨어지는 장면에 멈춥니다.</p></li>
+                                <li><i style=--c:#ccb087></i><b>공감</b><p>내가 쓰는 도구가 나옵니다.</p></li>
+                                <li><i style=--c:#120e0b></i><b>확인</b><p>도구별로 내리는 법을 읽습니다.</p></li>
+                                <li><i style=--c:#ffd000></i><b>첫 구매</b><p>작은 봉지로 시작합니다.</p></li>
+                            </ol>
+                        </div>
+                        <div class="tab-pane" id="briefPane3" role="tabpanel" aria-labelledby="briefTab3" tabindex="0">
+                            <h3>급해지는 박자, 짙어지는 향</h3>
+                            <p class="brief-note">의도한 흐름을 그린 것으로, 실제로 측정한 값은 아닙니다.</p>
+                            <figure class="brief-curve">
+                                <p><span class="one">화면의 빠르기</span><span class="two">마시고 싶은 마음</span><span class="band">커피를 내리는 때</span></p>
+                                <svg viewBox="0 0 1000 300" preserveAspectRatio="none" role="img" aria-label="화면은 에스프레소 장면에서 가장 빨라졌다가 느려지고, 마시고 싶은 마음은 끝까지 오르는 그래프">
+                                    <rect x="309.7" width="396.8" height="300"/>
+                                    <path class="one" d="M0.0 234C96.75 234 96.75 210 193.5 210C290.3 210 290.3 222 387.1 222C483.85 222 483.85 132 580.6 132C629.0 132 629.0 24 677.4 24C741.95 24 741.95 150 806.5 150C903.25 150 903.25 240 1000.0 240"/>
+                                    <path class="two" d="M0.0 264C96.75 264 96.75 228 193.5 228C290.3 228 290.3 156 387.1 156C483.85 156 483.85 108 580.6 108C629.0 108 629.0 78 677.4 78C758.05 78 758.05 30 838.7 30C919.35 30 919.35 12 1000.0 12"/>
+                                </svg>
+                                <div><span style="left:0.0%">0초</span><span style="left:32.3%">10초</span><span style="left:64.5%">20초</span><span style="left:96.8%">30초</span></div>
+                            </figure>
+                            <ul class="brief-rows">
+                                <li class="head"><span>보는 사람의 마음</span><span>이유</span></li>
+                                <li><b>처음</b><p>“나도 매일 하는 고민인데”</p><p>선택을 물으면 스스로 답을 떠올립니다.</p></li>
+                                <li><b>가운데</b><p>“내 도구도 나왔다”</p><p>자기 도구를 찾는 재미로 계속 봅니다.</p></li>
+                                <li><b>끝</b><p>“저 봉투를 사면 되는구나”</p><p>고민을 원두 하나로 줄여 줍니다.</p></li>
+                            </ul>
+                            <h3>광고 문장의 기준</h3>
+                            <ul class="brief-say">
+                                <li><b>소리 내어 읽기 좋은가</b>커피가 떨어지는 박자에 맞아야 합니다.</li>
+                                <li><b>도구를 몰라도 이해되는가</b>전문 용어 없이 느낌으로 말합니다.</li>
+                                <li class=no><b>“최고급 원두”</b>확인할 수 없는 등급은 말하지 않습니다.</li>
+                                <li class=no><b>“이렇게 내려야 맛있다”</b>내리는 방법의 정답을 정하지 않습니다.</li>
+                            </ul>
+                        </div>
+                        <div class="tab-pane" id="briefPane4" role="tabpanel" aria-labelledby="briefTab4" tabindex="0">
+                            <h3>화면을 고르고 잇는 기준</h3>
+                            <ul class="brief-rows">
+                                <li class="head"><span>고르는 것</span><span>버리는 것</span></li>
+                                <li><b>빛</b><p>창가처럼 한쪽에서 들어오는 빛</p><p>하얗게 날아간 밝은 주방</p></li>
+                                <li><b>색</b><p>갈색과 검정이 남는 장면</p><p>파란빛이 도는 차가운 화면</p></li>
+                                <li><b>손</b><p>자연스럽게 내리는 동작</p><p>카메라를 보며 웃는 연출</p></li>
+                                <li><b>로고</b><p>다른 브랜드가 보이지 않는 장면</p><p>잔과 기계에 상표가 보이는 장면</p></li>
+                            </ul>
+                            <h3>실제 광고로 다시 찍는다면</h3>
+                            <p class="brief-note">지금 영상은 픽사베이의 영상과 음악으로 만들었습니다. 브랜드가 생긴다면 직접 촬영으로 바꿉니다.</p>
+                            <ol class="brief-steps" style="--n:4">
+                                <li><i style=--c:#ccb087></i><b>원두 정하기</b><p>세 가지 도구로 모두 내려 보고 맛을 확인합니다.</p></li>
+                                <li><i style=--c:#ccb087></i><b>봉투 만들기</b><p>실제 봉투를 인쇄해 화면에 놓습니다.</p></li>
+                                <li><i style=--c:#120e0b></i><b>소리 녹음</b><p>갈고 붓고 끓는 소리를 따로 담습니다.</p></li>
+                                <li><i style=--c:#ffd000></i><b>같은 식탁</b><p>한 자리에서 세 도구를 찍어 원두가 같다는 점을 보여 줍니다.</p></li>
+                            </ol>
+                            <h3>미리 살필 위험</h3>
+                            <ul class="brief-rows">
+                                <li class="head"><span>걱정</span><span>대비</span></li>
+                                <li><b>이름</b><p>이미 쓰는 브랜드일 수 있습니다.</p><p>상표 검색을 마친 뒤 정합니다.</p></li>
+                                <li><b>무료 소스</b><p>다른 광고에도 같은 장면이 나옵니다.</p><p>대표 장면은 직접 찍습니다.</p></li>
+                                <li><b>맛의 약속</b><p>모든 도구에 다 맞지 않을 수 있습니다.</p><p>시음 결과에 맞춰 문장을 고칩니다.</p></li>
+                            </ul>
+                        </div>
+                        <div class="tab-pane" id="briefPane5" role="tabpanel" aria-labelledby="briefTab5" tabindex="0">
+                            <h3>길이마다 맡은 일</h3>
+                            <p class="brief-note">31초 영상은 완성본이고, 나머지는 배포할 때 새로 나눌 계획입니다.</p>
+                            <ul class="brief-rows">
+                                <li class="head"><span>올릴 곳</span><span>맡은 일</span></li>
+                                <li><b>31초</b><p>유튜브, 브랜드 홈페이지</p><p>브랜드의 첫인상을 만듭니다.</p></li>
+                                <li><b>도구별 10초</b><p>인스타그램 릴스, 유튜브 쇼츠</p><p>내가 쓰는 도구의 영상만 골라 봅니다.</p></li>
+                                <li><b>6초</b><p>커피 관련 영상 앞 광고</p><p>떨어지는 커피와 봉투만 보여 줍니다.</p></li>
+                                <li><b>봉투의 QR</b><p>집에 도착한 원두 봉투</p><p>산 뒤에도 내리는 법으로 다시 만납니다.</p></li>
+                            </ul>
+                            <h3>처음 팔 때의 순서</h3>
+                            <ol class="brief-steps" style="--n:3">
+                                <li><i style=--c:#ccb087></i><b>맛보기</b><p>작은 봉지로 부담 없이 시작하게 합니다.</p></li>
+                                <li><i style=--c:#120e0b></i><b>함께 내리기</b><p>손님이 자기 도구로 내린 영상을 모읍니다.</p></li>
+                                <li><i style=--c:#ffd000></i><b>다시 사기</b><p>다 마실 무렵에 다음 봉지를 알려 줍니다.</p></li>
+                            </ol>
+                            <h3>확인할 숫자 (KPI)</h3>
+                            <p class="brief-note">가상 브랜드라 판매 기록은 없습니다. 실제로 시작한다면 첫 달 기록을 기준선으로 삼습니다.</p>
+                            <ul class="brief-rows">
+                                <li class="head"><span>보는 지표</span><span>낮으면 바꿀 것</span></li>
+                                <li><b>끝까지 봤나</b><p>31초를 다 본 비율</p><p>에스프레소 장면을 더 앞에 둡니다.</p></li>
+                                <li><b>한번 사 봤나</b><p>작은 봉지를 산 비율</p><p>도구별 안내를 상품 첫 화면에 둡니다.</p></li>
+                                <li><b>다시 샀나</b><p>두 달 안에 다시 산 비율</p><p>봉투의 안내와 알림 시기를 고칩니다.</p></li>
+                            </ul>
+                        </div>
+                    </div>
+                <button type="button" class="brief-btn brief-vibe-close" data-bs-toggle="collapse" data-bs-target="#brief" aria-expanded="false" aria-controls="brief"><i class="bi bi-plus-lg when-closed" aria-hidden="true"></i><i class="bi bi-dash-lg when-open" aria-hidden="true"></i><span>영상 기획 <span class="when-closed">보기</span><span class="when-open">접기</span></span></button>
+                </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 영상 ========== -->
+        <section class="screen" id="film">
+            <div class="film">
+                <video data-auto src="../../../video/vibe.mp4" poster="images/21.webp" controls muted playsinline preload="metadata" aria-label="VIBE BEANS 원두 광고 31초"></video>
+                <button type="button" class="sound"></button>
+            </div>
+            <div class="container">
+                <div class="row gy-4">
+                    <div class="col-lg-6"><h2>내리는 법은 달라도<br>시작은 같은 원두</h2></div>
+                    <p class="col-lg-6">집과 야외에서 직접 커피를 내려 마시는 사람에게 건네는 가상 브랜드 광고입니다. 질문으로 시작해 브랜드로 답합니다. 픽사베이의 영상과 음악을 골라 프리미어로 엮고, 추출법마다 컷의 길이와 문장의 속도를 다르게 했습니다.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 추출법 고르기 ========== -->
+        <section class="brew" id="brew">
+            <div class="container">
+                <h2>추출이 빠를수록<br>컷도 짧아집니다</h2>
+                <div class="row g-4 g-lg-5 align-items-center">
+                    <div class="col-lg-7"><video id="clip" src="../../../video/vibe.mp4" poster="images/7.webp" muted playsinline preload="metadata" aria-label="고른 추출법의 장면"></video></div>
+                    <div class="col-lg-5"><div class="ways" id="ways" role="group" aria-label="추출법 고르기"></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 문장 ========== -->
+        <section class="lines" id="lines">
+            <div class="container">
+                <h2>질문에서 답까지 31초</h2>
+                <div class="row g-4">
+                    <div class="col-lg-5 order-lg-2"><img id="lineImg" src="images/10.webp" width="800" height="450" alt=""></div>
+                    <div class="col-lg-7"><div id="script"></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 자막 고치기 ========== -->
+        <section class="fix" id="fix">
+            <div class="container">
+                <h2>화면을 가리지 않게<br>자막을 옮겼습니다</h2>
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" role="switch" id="after" checked>
+                    <label class="form-check-label" for="after" id="afterText">수정 후</label>
+                </div>
+                <div class="row g-3 g-lg-4" id="pairs"></div>
+            </div>
+        </section>
+
+        <!-- ========== 패키지 ========== -->
+        <section class="pack" id="pack">
+            <div class="container">
+                <div class="row align-items-center gy-5">
+                    <div class="col-md-5"><img src="images/pack.webp" width="737" height="1166" alt="노란 원두 심볼을 붙인 크라프트 봉투" loading="lazy"></div>
+                    <div class="col-md-6 offset-md-1">
+                        <h2>영상 속 약속을<br>패키지까지</h2>
+                        <dl>
+                            <dt>크라프트 봉투</dt><dd>원두 본연의 색과 가까운 소재감을 골랐습니다.</dd>
+                            <dt>노란 원두 심볼</dt><dd>자막에 쓴 노란색을 라벨로 옮겨 영상과 제품을 이었습니다.</dd>
+                            <dt>단순한 형태</dt><dd>작은 화면에서도 알아보기 쉽게 줄였습니다.</dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 색: 잔에 층층이 담았습니다 ========== -->
+        <section class="colors" id="colors" aria-label="영상에 쓴 색"></section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <!-- 작업을 마치고: 모든 작품 페이지가 같은 모양입니다 (css/menu.css) -->
+            <div class="done">
+                <div>
+                    <h2>작업을 마치고</h2>
+                    <p><span class="sentence">추출법마다 컷의 길이와 문장의 속도를 다르게 했습니다.</span> <span class="sentence">영상에 쓴 노란색을 패키지까지 이었습니다.</span></p>
+                </div>
+                <dl>
+                    <div><dt>작업</dt><dd>가상 브랜드 광고</dd></div>
+                    <div><dt>맡은 일</dt><dd>기획, 카피, 소스 선정, 편집, 자막, 패키지 목업</dd></div>
+                    <div><dt>도구</dt><dd>Premiere Pro, Pixabay 영상·음악, AI(카피, 자막 교체, 패키지 목업)</dd></div>
+                    <div><dt>형식</dt><dd>가로 16:9, 31초</dd></div>
+                </dl>
+            </div>
+            <a class="btn" href="../../../index.html#video"><i class="bi bi-arrow-left" aria-hidden="true"></i> 포트폴리오로 돌아가기</a>
+        </div>
+    </footer>
+
+
+    <!-- ========== 오른쪽 아래를 따라다니는 페이지 메뉴 (css/menu.css, js/menu.js) ========== -->
+    <div class="pm pm-hide pm-cup" data-after="#film">
+        <nav id="pmList" aria-label="페이지 메뉴"><ul>
+                <li><a href="#film">영상</a></li>
+                <li><a href="#brew">추출</a></li>
+                <li><a href="#lines">문장</a></li>
+                <li><a href="#fix">자막 고치기</a></li>
+                <li><a href="#pack">목업</a></li>
+                <li class="pm-home"><a href="../../../index.html">포트폴리오</a></li>
+        </ul></nav>
+        <div class="pm-foot">
+            <button type="button" class="pm-now" aria-expanded="false" aria-controls="pmList"><span>메뉴</span><i class="bi bi-list" aria-hidden="true"></i></button>
+            <button type="button" id="topBtn" aria-label="맨 위로"><i class="bi bi-arrow-up" aria-hidden="true"></i></button>
+        </div>
+    </div>
+
+    <script src="../../../js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    <script src="../../../js/more.js"></script>
+    <script src="../../../js/menu.js"></script>
+</body>
+
+</html>

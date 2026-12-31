@@ -1,0 +1,530 @@
+/* 브랜딩 페이지가 함께 쓰는 "브랜딩 기획 보기" 버튼과 펼쳐지는 기획서
+   색은 페이지마다 .brief의 --paper(바탕), --ink(글자), --mark(강조)로 바꿉니다 */
+.brief-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 50px;
+    margin-top: 28px;
+    padding: 10px 22px;
+    border: 1px solid currentColor;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: clamp(16px, 15.08px + .26vw, 20px);
+    line-height: 1.4;
+}
+
+/* 펼치면 + 가 - 로, "보기"가 "접기"로 바뀝니다 */
+.brief-btn[aria-expanded="true"] .when-closed,
+.brief-btn[aria-expanded="false"] .when-open {
+    display: none;
+}
+
+.brief {
+    margin-top: clamp(28px, 3vw, 44px);
+    padding: clamp(28px, 5vw, 76px) clamp(20px, 5vw, 76px);
+    background: var(--paper);
+    color: var(--ink);
+    text-align: left;
+}
+
+.brief :is(h2, h3, p, dl, dd, ol, ul, figure) {
+    margin: 0;
+    padding: 0;
+    color: inherit;
+}
+
+.brief ol,
+.brief ul {
+    list-style: none;
+}
+
+.brief .brief-line {
+    max-width: 17em;
+    font-size: clamp(27px, 3.5vw, 50px);
+    line-height: 1.38;
+}
+
+.brief .brief-why {
+    max-width: 38em;
+    margin-top: clamp(16px, 1.8vw, 26px);
+}
+
+.brief h3 {
+    margin-bottom: clamp(16px, 1.6vw, 24px);
+    font-size: clamp(21px, 1.9vw, 28px);
+    line-height: 1.4;
+}
+
+.brief-part {
+    margin-top: clamp(48px, 5.4vw, 84px);
+}
+
+.brief-two {
+    display: grid;
+    gap: clamp(48px, 5vw, 80px);
+}
+
+/* ---------- 기획서 차례 (탭) ---------- */
+.brief-tabs {
+    display: flex;
+    margin-top: clamp(32px, 3.6vw, 56px);
+    border-bottom: 2px solid var(--ink);
+}
+
+.brief-tabs button {
+    flex: 1;
+    min-height: 52px;
+    padding: 8px 4px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: clamp(17px, 1.5vw, 21px);
+}
+
+.brief-tabs button:hover {
+    background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+.brief-tabs button.active {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+/* 페이지에 다른 탭이 있어도 기획서는 위에서 아래로 놓습니다 */
+.brief .tab-pane.active {
+    display: block;
+}
+
+.brief .tab-pane {
+    padding-top: clamp(36px, 4vw, 60px);
+}
+
+.brief .tab-pane > * + h3,
+.brief .tab-pane > * + .brief-big,
+.brief .tab-pane > .brief-two {
+    margin-top: clamp(48px, 5vw, 78px);
+}
+
+.brief .brief-note {
+    max-width: 40em;
+    margin: calc(-1 * clamp(8px, .8vw, 12px)) 0 clamp(18px, 1.8vw, 28px);
+}
+
+/* 결론 한 문장 */
+.brief .brief-big {
+    max-width: 30em;
+    padding-left: clamp(18px, 2vw, 30px);
+    border-left: 6px solid var(--mark);
+    font-size: clamp(20px, 1.9vw, 28px);
+    line-height: 1.6;
+}
+
+/* 강점, 약점, 기회, 위협 */
+.brief-swot {
+    display: grid;
+    gap: 2px;
+    background: color-mix(in srgb, var(--ink) 30%, transparent);
+    border: 2px solid color-mix(in srgb, var(--ink) 30%, transparent);
+}
+
+.brief-swot li {
+    padding: clamp(20px, 2.2vw, 32px);
+    background: var(--paper);
+}
+
+.brief-swot b,
+.brief-rows b {
+    font-size: clamp(18px, 1.5vw, 22px);
+}
+
+/* 표처럼 읽는 목록 */
+.brief-rows {
+    border-top: 1px solid var(--ink);
+}
+
+.brief-rows li {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--ink) 25%, transparent);
+}
+
+.brief-rows b {
+    grid-column: 1 / -1;
+}
+
+/* 맨 위에 한 번만 나오는 칸 이름 */
+.brief-rows .head {
+    padding: 10px 0;
+    font-size: 16px;
+}
+
+.brief-rows .head span {
+    opacity: .78;
+}
+
+.brief-rows .first b::after {
+    content: "첫 번째";
+    display: inline-block;
+    margin-left: 10px;
+    padding: 2px 10px;
+    border-radius: 20px;
+    background: var(--mark);
+    color: var(--on-mark, #fff);
+    font-size: 16px;
+    font-weight: 400;
+}
+
+/* 대표 고객 */
+.brief-person {
+    display: grid;
+    gap: clamp(20px, 3vw, 48px);
+    align-items: center;
+}
+
+.brief-person > img {
+    width: 100%;
+    height: 100%;
+    max-height: 440px;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.brief .brief-quote {
+    margin-bottom: 10px;
+    font-size: clamp(21px, 2vw, 30px);
+    line-height: 1.5;
+}
+
+.brief-person ul {
+    margin-top: 18px !important;
+}
+
+.brief-person li {
+    padding: 11px 0;
+    border-top: 1px solid color-mix(in srgb, var(--ink) 25%, transparent);
+}
+
+.brief-person li b {
+    display: block;
+}
+
+@media (min-width: 768px) {
+    /* 지도는 작게, 말투는 그 옆에 넓게 */
+    .brief .brief-two {
+        grid-template-columns: 340px 1fr;
+    }
+
+    .brief-swot {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .brief-rows li {
+        grid-template-columns: 1fr 1.3fr 1.3fr;
+        column-gap: 28px;
+    }
+
+    .brief-rows b {
+        grid-column: auto;
+    }
+
+    .brief-rows .head span:first-child {
+        grid-column: 2;
+    }
+
+    .brief-person:not(.no-pic) {
+        grid-template-columns: 5fr 7fr;
+    }
+
+    .brief-person li {
+        display: grid;
+        grid-template-columns: 8em 1fr;
+    }
+}
+
+/* 자리 잡기: 두 가지 기준으로 나눈 지도 */
+.brief-map {
+    position: relative;
+    display: grid;
+    aspect-ratio: 1;
+    max-width: 340px;
+    border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent);
+    background:
+        linear-gradient(color-mix(in srgb, var(--ink) 35%, transparent) 0 0) 50% 0 / 1px 100% no-repeat,
+        linear-gradient(color-mix(in srgb, var(--ink) 35%, transparent) 0 0) 0 50% / 100% 1px no-repeat;
+    font-size: 16px;
+    line-height: 1.35;
+}
+
+.brief-map > span {
+    position: absolute;
+    padding: 4px 8px;
+    background: var(--paper);
+    white-space: nowrap;
+}
+
+.brief-map > span:nth-child(1) { top: 0; left: 50%; translate: -50% -50%; }
+.brief-map > span:nth-child(2) { bottom: 0; left: 50%; translate: -50% 50%; }
+.brief-map > span:nth-child(3) { top: 50%; left: 6px; translate: 0 -50%; }
+.brief-map > span:nth-child(4) { top: 50%; right: 6px; translate: 0 -50%; }
+
+.brief-map > b {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    padding: 7px 12px;
+    border: 1px solid var(--ink);
+    border-radius: 40px;
+    background: var(--paper);
+    font-weight: 400;
+    white-space: nowrap;
+    translate: -50% -50%;
+}
+
+.brief-map > b.here {
+    border-color: var(--mark);
+    background: var(--mark);
+    color: var(--on-mark, #fff);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* 말투: 쓰는 말과 쓰지 않는 말 */
+.brief-say li {
+    padding: 13px 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
+}
+
+.brief-say li b {
+    display: block;
+    font-size: clamp(18px, 1.5vw, 22px);
+}
+
+.brief-say li.no b {
+    font-weight: 400;
+    text-decoration: line-through;
+    text-decoration-color: var(--mark);
+    text-decoration-thickness: 2px;
+}
+
+/* 순서대로 이어지는 칸 */
+.brief-steps {
+    display: grid;
+    gap: clamp(20px, 2vw, 30px);
+}
+
+.brief-steps img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    margin-bottom: 14px;
+    object-fit: cover;
+}
+
+.brief-steps i {
+    display: block;
+    height: 12px;
+    margin-bottom: 14px;
+    background: var(--c, var(--mark));
+}
+
+.brief-steps b {
+    display: block;
+    font-size: clamp(18px, 1.5vw, 22px);
+}
+
+@media (min-width: 992px) {
+    .brief-steps {
+        grid-template-columns: repeat(var(--n), 1fr);
+    }
+}
+
+@media (min-width: 576px) and (max-width: 991.98px) {
+    .brief-steps {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* 휴대폰: 사진 옆에 글을 놓아 짧게 */
+@media (max-width: 575.98px) {
+    .folds .btn {
+        flex: 1 1 auto;
+        justify-content: center;
+    }
+
+    .brief-map > b {
+        padding: 5px 9px;
+    }
+
+    .brief-steps li:has(img) {
+        display: grid;
+        grid-template-columns: 116px 1fr;
+        gap: 0 16px;
+        align-items: center;
+    }
+
+    .brief-steps li:has(img) img {
+        grid-row: span 2;
+        aspect-ratio: 1;
+        margin: 0;
+    }
+
+    .brief-steps li:has(img) b {
+        align-self: end;
+    }
+
+    .brief-steps li:has(img) p {
+        align-self: start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .brief-fold.collapsing {
+        transition: none;
+    }
+}
+
+/* ========== 가운데 정렬 ========== */
+.brief {
+    text-align: center;
+}
+
+.brief :is(.brief-line, .brief-why, .brief-note, .brief-big) {
+    margin-inline: auto;
+}
+
+.brief .brief-big {
+    padding: clamp(16px, 1.8vw, 26px) 0 0;
+    border-left: 0;
+    border-top: 6px solid var(--mark);
+}
+
+/* 한 단어만 다음 줄로 떨어지지 않게 */
+.brief :is(h2, h3, p, b) {
+    text-wrap: balance;
+}
+
+.brief-rows li {
+    align-items: center;
+}
+
+.brief-map {
+    width: 100%;
+    margin-inline: auto;
+}
+
+.brief-curve > p {
+    justify-content: center;
+}
+
+/* 접기 버튼도 가운데 */
+.brief > .brief-btn {
+    display: flex;
+    width: fit-content;
+    margin-inline: auto;
+}
+
+/* ========== 페이지마다 다른 색 ========== */
+.brief-hanip { --paper: #f6f1e5; --ink: #1c243a; --mark: #b23428; }
+.brief-soleil { --paper: #dbe6f0; --ink: #462920; --mark: #462920; --on-mark: #ead091; }
+.brief-always { --paper: #fff; --ink: #2f1c27; --mark: #831b4f; }
+.brief-friends { --paper: #fffdf6; --ink: #1f1a17; --mark: var(--deep); --on-mark: #1f1a17; border-radius: clamp(18px, 2.4vw, 36px); }
+
+.brief-soleil-btn { border-radius: 50px; }
+.brief-always-btn { border-color: #4b3040; color: #4b3040; }
+.brief-friends-btn { border: 3px solid #1f1a17; border-radius: 22px 28px 20px 30px; background: #fffdf6; }
+
+/* ========== 영상기획서: 보는 사람의 마음을 그린 곡선 ========== */
+.brief-curve {
+    margin-bottom: clamp(36px, 4vw, 60px) !important;
+}
+
+.brief-curve > p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 24px;
+    margin-bottom: 14px !important;
+}
+
+.brief-curve > p span::before {
+    content: "";
+    display: inline-block;
+    width: 26px;
+    height: 5px;
+    margin-right: 9px;
+    background: var(--mark);
+    vertical-align: middle;
+}
+
+.brief-curve > p .two::before { background: var(--ink); }
+.brief-curve > p .band::before { height: 16px; background: color-mix(in srgb, var(--ink) 12%, transparent); }
+
+.brief-curve svg {
+    display: block;
+    width: 100%;
+    height: clamp(170px, 20vw, 280px);
+    border-bottom: 1px solid var(--ink);
+}
+
+.brief-curve rect { fill: color-mix(in srgb, var(--ink) 9%, transparent); }
+
+.brief-curve path {
+    fill: none;
+    stroke: var(--mark);
+    stroke-width: 5px;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+}
+
+.brief-curve path.two { stroke: var(--ink); }
+
+.brief-curve > div {
+    position: relative;
+    height: 34px;
+    font-size: 16px;
+}
+
+.brief-curve > div span {
+    position: absolute;
+    top: 6px;
+    line-height: 1.4;
+}
+
+.brief-curve > div span:not(:first-child) { translate: -50% 0; }
+
+/* 영상 페이지마다 다른 색 */
+.brief-strokus { --paper: #f3efe9; --ink: #0b0a0a; --mark: #c72c42; }
+.brief-strokus h2, .brief-strokus h3, .brief-strokus b { font-weight: 800; letter-spacing: -.03em; }
+.brief-strokus-btn { border-color: #f3efe9; color: #f3efe9; font-weight: 700; }
+
+.brief-daesung { --paper: #fffaf1; --ink: #10233f; --mark: #c4182b; }
+.brief-daesung :is(h3, b) { font-weight: 700; }
+
+.brief-drg { --paper: #fffdfb; --ink: #2b1206; --mark: #c85503; }
+.brief-drg :is(h3, b) { font-weight: 700; }
+
+.brief-cinema { --paper: #ffffff; --ink: #1a1650; --mark: #d80088; }
+.brief-cinema :is(h3, b) { font-weight: 700; }
+
+.brief-vibe { --paper: #fff7c7; --ink: #120e0b; --mark: #8a4b12; }
+.brief-vibe :is(h3, b) { font-weight: 700; }
+
+.brief-keirin { --paper: #fbf6f1; --ink: #100d0f; --mark: #815746; }
+.brief-keirin :is(h3, b) { font-weight: 700; }
+
+.brief-centum { --paper: #eef1f9; --ink: #14263a; --mark: #0b5a9e; }
+.brief-centum :is(h3, b) { font-weight: 700; }
+
+/* 앱 기획서 */
+.brief-hankki { --paper: #fff; --ink: #2b1407; --mark: #b8470d; }
+.brief-hankki b { font-weight: 700; }
+
+/* 상세페이지 기획서 */
+.brief-tteok { --paper: #fffaf2; --ink: #2e211d; --mark: #4f2450; }
+.brief-tteok :is(h2, h3) { font-weight: 800; }
+.brief-tteok b { font-weight: 700; }
